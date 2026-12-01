@@ -133,53 +133,13 @@
 }
 
 .project-arrow {
-    display: block;
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    color: var(--muted);
-    transition: transform 0.25s ease, color 0.25s ease;
-}
-
-.tile:hover .project-arrow {
-    transform: translate(3px, -3px);
-    color: var(--text);
-}
-
-.tile h3 {
-    align-items: center;
-}
-
-.project-arrow {
-    position: relative;
     display: inline-block;
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
+    vertical-align: middle;
     color: var(--muted);
     transition: transform 0.25s ease, color 0.25s ease;
-}
-
-.project-arrow::before {
-    content: "";
-    position: absolute;
-    top: 1px;
-    right: 1px;
-    width: 10px;
-    height: 10px;
-    border-top: 1.5px solid currentColor;
-    border-right: 1.5px solid currentColor;
-}
-
-.project-arrow::after {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 0;
-    width: 19px;
-    height: 1.5px;
-    background: currentColor;
-    transform: rotate(-45deg);
 }
 
 .tile:hover .project-arrow {
