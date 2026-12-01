@@ -18,3 +18,38 @@ document.addEventListener('dragstart', function(event) {
         event.preventDefault();
     }
 });
+/* Portfolio project filtering */
+
+document.querySelectorAll('.portfolio-gallery').forEach(function(gallery) {
+
+    const filterButtons = gallery.querySelectorAll('.filter-button');
+    const projectCards = gallery.querySelectorAll('.project-card');
+
+    filterButtons.forEach(function(button) {
+
+        button.addEventListener('click', function() {
+
+            const selectedCategory = button.dataset.filter;
+
+            filterButtons.forEach(function(item) {
+                item.classList.remove('active');
+                item.setAttribute('aria-pressed', 'false');
+            });
+
+            button.classList.add('active');
+            button.setAttribute('aria-pressed', 'true');
+
+            projectCards.forEach(function(card) {
+
+                const matches = selectedCategory === 'all' ||
+                    card.dataset.category === selectedCategory;
+
+                card.hidden = !matches;
+
+            });
+
+        });
+
+    });
+
+});
