@@ -298,3 +298,11 @@ img {
         margin-top: 40px;
     }
 }
+/* Image protection on desktop and mobile */
+
+img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
