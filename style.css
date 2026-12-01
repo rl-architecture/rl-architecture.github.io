@@ -183,3 +183,118 @@ img {
     -webkit-user-select: none;
     user-select: none;
 }
+/* Interior portfolio pages */
+
+.portfolio-intro {
+    padding: 90px 0 50px;
+    border-bottom: 1px solid var(--line);
+}
+
+.portfolio-intro h1 {
+    font-size: clamp(46px, 7vw, 100px);
+    margin: 24px 0 28px;
+}
+
+.portfolio-description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 850px;
+}
+
+.portfolio-gallery {
+    padding: 35px 0 90px;
+}
+
+/* Project category filters */
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-bottom: 40px;
+}
+
+.filter-button {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    padding: 8px 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.filter-button:hover {
+    color: var(--text);
+}
+
+.filter-button.active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+}
+
+.filter-button:focus-visible {
+    outline: 1px solid var(--text);
+    outline-offset: 4px;
+}
+
+/* Project gallery */
+
+.project-card[hidden] {
+    display: none;
+}
+
+.project-placeholder {
+    background: #222222;
+}
+
+.project-card h3 {
+    line-height: 1.4;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 65px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: var(--text);
+}
+
+/* Current navigation page */
+
+.work-dropdown a[aria-current="page"] {
+    color: var(--text);
+    background: #292929;
+}
+
+/* Mobile portfolio pages */
+
+@media (max-width: 650px) {
+    .portfolio-intro {
+        padding: 65px 0 35px;
+    }
+
+    .portfolio-gallery {
+        padding: 25px 0 60px;
+    }
+
+    .project-filters {
+        gap: 10px 20px;
+        margin-bottom: 30px;
+    }
+
+    .filter-button {
+        font-size: 13px;
+    }
+
+    .back-link {
+        margin-top: 40px;
+    }
+}
