@@ -171,14 +171,6 @@
     transition: transform 0.5s ease;
 }/* Individual cover image positioning */
 
-.art.b img {
-    object-position: center 55%;
-}
-
-.art.d img {
-    object-position: center 65%;
-}
-
 .tile:hover .art img {
     transform: scale(1.03);
 }
