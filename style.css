@@ -133,6 +133,24 @@
 }
 
 .project-arrow {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.tile:hover .project-arrow {
+    transform: translate(3px, -3px);
+    color: var(--text);
+}
+
+.tile h3 {
+    align-items: center;
+}
+
+.project-arrow {
     position: relative;
     display: inline-block;
     width: 16px;
