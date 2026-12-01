@@ -158,3 +158,26 @@
     width: 100%;
     height: auto;
 }
+/* Portfolio cover images */
+
+.art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.tile:hover .art img {
+    transform: scale(1.03);
+}
+
+/* Image download deterrents */
+
+img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
