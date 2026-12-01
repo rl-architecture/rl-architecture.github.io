@@ -146,3 +146,15 @@
     transform: translate(3px, -3px);
     color: var(--text);
 }
+/* Homepage hero artwork */
+
+.hero-art {
+    aspect-ratio: 2048 / 1262;
+    height: auto;
+}
+
+.hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
