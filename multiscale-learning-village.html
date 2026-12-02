@@ -13,7 +13,9 @@
 
     <title>Multiscale Learning Village — RL Architecture</title>
 
-    <link rel="stylesheet" href="style.css?v=19">
+    <!-- Shared stylesheet and JavaScript -->
+
+    <link rel="stylesheet" href="style.css?v=20">
     <script src="script.js?v=18" defer></script>
 </head>
 
@@ -22,16 +24,21 @@
 
 <!-- ==================================================
      02. HEADER & NAVIGATION
+
      Shared navigation across all portfolio pages.
      ================================================== -->
 
 <header class="header wrap">
+
+    <!-- Website logo -->
 
     <a class="brand" href="index.html" aria-label="RL Architecture home">
         <img src="assets/logo.webp" alt="RL Architecture">
     </a>
 
     <nav aria-label="Main navigation">
+
+        <!-- Work dropdown menu -->
 
         <details class="work-menu">
 
@@ -57,6 +64,10 @@
 </header>
 
 
+<!-- ==================================================
+     MAIN PROJECT CONTENT
+     ================================================== -->
+
 <main class="wrap case-study">
 
 
@@ -70,21 +81,47 @@
 
     <section class="case-header">
 
+
+        <!-- Back to Architecture gallery
+             SVG arrow ensures consistent alignment
+             across desktop and mobile devices. -->
+
         <a class="case-breadcrumb" href="architecture.html">
-            &larr; Architecture
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M20 12H4M10 6L4 12L10 18"/>
+            </svg>
+
+            <span>Architecture</span>
+
         </a>
+
+
+        <!-- Project category and title -->
 
         <p class="eyebrow">01 / Architectural Design</p>
 
         <h1>Multiscale Learning Village.</h1>
 
+
+        <!-- Project information -->
+
         <p class="case-meta">
             RMIT Urban High School Campus &middot; Arden–Macaulay, Melbourne &middot; 2019
         </p>
 
+
+        <!-- Collaborative project credits -->
+
         <p class="case-meta">
             Collaborative project with Roman Tay &amp; Priscilla Langi
         </p>
+
 
         <!-- Project awards and recognition -->
 
@@ -96,134 +133,208 @@
     </section>
 
 
+    <!-- ==============================================
+         03.1 PROJECT INTRODUCTION
 
-<!-- ==============================================
-     04. PROJECT HERO SLIDESHOW
+         Introduces the architectural concept before
+         the hero image and project film.
 
-     Slide 01: Masterplan perspective
-     Slide 02: Project film
+         Styling: Sections 22.2 and 24.1 of style.css.
+         ============================================== -->
 
-     Automatic transition after six seconds.
-     Visitors can also switch slides manually.
+    <div class="case-narrative case-opening">
 
-     Styling: Section 23 of style.css.
-     Functionality: Section 05 of script.js.
-     ============================================== -->
+        <h2>Reimagining the learning environment.</h2>
 
-<div class="case-hero-slider">
+        <p class="case-copy">
+            This project envisions a transformative learning village centered on student-centric pedagogy, capable of evolving in response to student and community needs.
+        </p>
 
-    <div class="case-hero-frame">
+    </div>
 
-        <!-- SLIDE 01: MASTERPLAN PERSPECTIVE -->
 
-        <div class="case-hero-slide is-active">
+    <!-- ==============================================
+         04. PROJECT HERO SLIDESHOW
 
-            <a class="case-image-link"
-               href="assets/multiscale-learning-village.webp"
+         Slide 01: Masterplan perspective
+         Slide 02: Project film
+
+         Automatic transition after six seconds.
+         Visitors can also switch slides manually.
+
+         The slideshow stops automatically on the
+         film to avoid interrupting video playback.
+
+         Styling: Sections 23 and 24 of style.css.
+         Functionality: Section 05 of script.js.
+         ============================================== -->
+
+    <div class="case-hero-slider">
+
+        <div class="case-hero-frame">
+
+
+            <!-- ======================================
+                 SLIDE 01: MASTERPLAN PERSPECTIVE
+
+                 First visual displayed when the
+                 project page opens.
+
+                 EDIT HERE:
+                 Update both href and img src if
+                 replacing the hero image.
+                 ====================================== -->
+
+            <div class="case-hero-slide is-active">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge masterplan perspective">
+
+                    <img src="assets/multiscale-learning-village.webp"
+                         alt="Masterplan perspective"
+                         draggable="false">
+
+                </a>
+
+            </div>
+
+
+            <!-- ======================================
+                 SLIDE 02: PROJECT FILM
+
+                 YouTube video loads when this
+                 slide becomes active.
+
+                 EDIT HERE:
+                 Replace the YouTube video ID
+                 if the original film changes.
+                 ====================================== -->
+
+            <div class="case-hero-slide" hidden>
+
+                <iframe
+                    data-src="https://www.youtube-nocookie.com/embed/8rljuj-YPxM"
+                    title="Multiscale Learning Village — Project film"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             04.1 SLIDESHOW NAVIGATION
+
+             SVG arrows prevent emoji rendering
+             and ensure consistent alignment.
+
+             Keep existing button classes because
+             script.js uses them to change slides.
+             ========================================== -->
+
+        <div class="case-hero-controls">
+
+
+            <!-- Previous slide arrow -->
+
+            <button type="button"
+                    class="case-hero-prev"
+                    aria-label="Previous slide">
+
+                <svg class="case-nav-arrow"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+                    <path d="M20 12H4M10 6L4 12L10 18"/>
+                </svg>
+
+            </button>
+
+
+            <!-- Slide indicators -->
+
+            <div class="case-hero-dots">
+
+                <button type="button"
+                        class="case-hero-dot is-active"
+                        data-slide="0"
+                        aria-label="Masterplan perspective"
+                        aria-pressed="true">
+                </button>
+
+                <button type="button"
+                        class="case-hero-dot"
+                        data-slide="1"
+                        aria-label="Project film"
+                        aria-pressed="false">
+                </button>
+
+            </div>
+
+
+            <!-- Next slide arrow -->
+
+            <button type="button"
+                    class="case-hero-next"
+                    aria-label="Next slide">
+
+                <svg class="case-nav-arrow"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+                    <path d="M4 12H20M14 6L20 12L14 18"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+
+        <!-- ==========================================
+             04.2 SLIDE CAPTION & EXTERNAL VIDEO LINK
+
+             Caption changes automatically with
+             the selected slideshow image.
+
+             SVG external link arrow prevents the
+             blue emoji appearance on iPhones.
+             ========================================== -->
+
+        <div class="case-film-caption">
+
+            <span class="eyebrow case-hero-caption">
+                01 / Masterplan perspective
+            </span>
+
+            <a href="https://youtu.be/8rljuj-YPxM"
                target="_blank"
-               rel="noopener"
-               aria-label="Enlarge masterplan perspective">
+               rel="noopener">
 
-                <img src="assets/multiscale-learning-village.webp"
-                     alt="Masterplan perspective"
-                     draggable="false">
+                <span>Watch on YouTube</span>
+
+                <svg class="case-nav-arrow"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+                    <path d="M5 19L19 5M5 5H19V19"/>
+                </svg>
 
             </a>
 
         </div>
 
-
-        <!-- SLIDE 02: PROJECT FILM -->
-
-        <div class="case-hero-slide" hidden>
-
-            <iframe
-                data-src="https://www.youtube-nocookie.com/embed/8rljuj-YPxM"
-                title="Multiscale Learning Village — Project film"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-
-        </div>
-
     </div>
-
-
-    <!-- SLIDESHOW NAVIGATION -->
-
-    <div class="case-hero-controls">
-
-        <!-- Previous slide -->
-
-        <button type="button"
-                class="case-hero-prev"
-                aria-label="Previous slide">
-            &#8592;
-        </button>
-
-
-        <!-- Slide indicators -->
-
-        <div class="case-hero-dots">
-
-            <button type="button"
-                    class="case-hero-dot is-active"
-                    data-slide="0"
-                    aria-label="Masterplan perspective"
-                    aria-pressed="true">
-            </button>
-
-            <button type="button"
-                    class="case-hero-dot"
-                    data-slide="1"
-                    aria-label="Project film"
-                    aria-pressed="false">
-            </button>
-
-        </div>
-
-
-        <!-- Next slide -->
-
-        <button type="button"
-                class="case-hero-next"
-                aria-label="Next slide">
-            &#8594;
-        </button>
-
-    </div>
-
-
-    <!-- Slide caption and external video link -->
-
-    <div class="case-film-caption">
-
-        <span class="eyebrow case-hero-caption">
-            01 / Masterplan perspective
-        </span>
-<!-- External video link with SVG arrow
-     Prevents emoji rendering on mobile devices. -->
-
-<a href="https://youtu.be/8rljuj-YPxM"
-   target="_blank"
-   rel="noopener">
-
-    <span>Watch on YouTube</span>
-
-    <svg class="case-nav-arrow"
-         viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="1.5"
-         aria-hidden="true">
-        <path d="M5 19L19 5M5 5H19V19"/>
-    </svg>
-
-</a>
-
-    </div>
-
-</div>
 
 
     <!-- ==============================================
@@ -239,28 +350,16 @@
 
          When replacing an image, update both the
          href and img src to the new image path.
+
+         Styling: Section 22 of style.css.
          ============================================== -->
 
     <section class="case-composition" aria-label="Project narrative and drawings">
 
 
         <!-- ==========================================
-             05.1 PROJECT INTRODUCTION
-             ========================================== -->
+             05.1 DESIGN APPROACH
 
-        <div class="case-narrative">
-
-            <h2>Reimagining the learning environment.</h2>
-
-            <p class="case-copy">
-                This project envisions a transformative learning village centered on student-centric pedagogy, capable of evolving in response to student and community needs.
-            </p>
-
-        </div>
-
-
-        <!-- ==========================================
-             05.2 DESIGN APPROACH
              Original description and learning taxonomy.
              ========================================== -->
 
@@ -297,7 +396,7 @@
 
 
         <!-- ==========================================
-             05.3 CIVIC VALUE & COMMUNITY
+             05.2 CIVIC VALUE & COMMUNITY
 
              Original description followed by the
              architectural floor plan and long section.
@@ -360,13 +459,18 @@
              06. ARCHITECTURAL RENDER GALLERY
 
              Desktop: 4 columns, 2 rows
-             Mobile: 2 columns, 4 rows
+             Mobile: 4 columns, 2 rows
 
              Retains the eight-image arrangement
              of the original Webnode portfolio.
 
+             Each image can be enlarged individually.
+
+             EDIT HERE:
              Move complete figures to reorder images.
-             Styling: Section 22 of style.css.
+
+             Styling: Sections 22.4 and 22.6
+             of style.css.
              ========================================== -->
 
         <div class="case-render-grid">
@@ -546,6 +650,7 @@
 
         <!-- ==========================================
              07. DESIGN PHILOSOPHY
+
              Original concluding project description.
              ========================================== -->
 
@@ -565,21 +670,29 @@
 
              Original asymmetrical Webnode composition.
 
-             LEFT COLUMN: Approximately 66.7%
+             LEFT COLUMN:
              - Three preliminary design ideas
              - Design development iterations
 
-             RIGHT COLUMN: Approximately 33.3%
-             - Research board
+             RIGHT COLUMN:
+             - Vertical research board
+
+             Column widths are calculated in CSS
+             to align the top and bottom edges
+             without distorting the original images.
 
              Mobile: Images stack vertically.
-             Styling: Section 22 of style.css.
+
+             Styling: Sections 22.5 and 22.6
+             of style.css.
              ========================================== -->
 
         <div class="case-research-composition">
 
 
-            <!-- LEFT COLUMN: TWO STACKED IMAGES -->
+            <!-- ======================================
+                 LEFT COLUMN: TWO STACKED IMAGES
+                 ====================================== -->
 
             <div class="case-research-stack">
 
@@ -628,7 +741,9 @@
             </div>
 
 
-            <!-- RIGHT COLUMN: VERTICAL RESEARCH BOARD -->
+            <!-- ======================================
+                 RIGHT COLUMN: VERTICAL RESEARCH BOARD
+                 ====================================== -->
 
             <figure class="case-figure">
 
@@ -652,6 +767,8 @@
 
     </section>
 
+    <!-- END OF PROJECT NARRATIVE & IMAGE COMPOSITION -->
+
 
     <!-- ==============================================
          09. PROJECT NAVIGATION
@@ -661,16 +778,49 @@
 
          Once its individual page exists, replace
          the href with kowloon-city-2-0.html.
+
+         SVG arrows ensure consistent appearance
+         and vertical alignment on all devices.
+
+         Styling: Sections 20 and 24 of style.css.
          ============================================== -->
 
     <nav class="case-navigation" aria-label="Project navigation">
 
+
+        <!-- Return to Architecture gallery -->
+
         <a href="architecture.html">
-            &larr; All Architecture Projects
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M20 12H4M10 6L4 12L10 18"/>
+            </svg>
+
+            <span>All Architecture Projects</span>
+
         </a>
 
+
+        <!-- Continue to next project -->
+
         <a href="architecture.html#kowloon-city-2-0">
-            Next project: Kowloon City 2.0 &rarr;
+
+            <span>Next project: Kowloon City 2.0</span>
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M4 12H20M14 6L20 12L14 18"/>
+            </svg>
+
         </a>
 
     </nav>
@@ -680,24 +830,40 @@
 
 <!-- ==================================================
      10. FOOTER
+
      Shared closing section across portfolio pages.
+
+     Keep this consistent across the website.
      ================================================== -->
 
 <footer class="footer wrap">
 
+    <!-- Closing statement -->
+
     <h2>Always exploring.</h2>
 
+    <!-- Current location -->
+
     <p>Sydney, Australia</p>
+
+    <!-- Professional profile -->
 
     <a href="https://www.linkedin.com/in/racheljhlow/">
         LinkedIn
     </a>
+
+    <!-- Copyright information -->
 
     <div class="footnote">
         &copy; 2026 Rachel Low · Personal portfolio
     </div>
 
 </footer>
+
+
+<!-- ==================================================
+     END OF MULTISCALE LEARNING VILLAGE PROJECT PAGE
+     ================================================== -->
 
 </body>
 </html>
