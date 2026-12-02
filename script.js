@@ -8,6 +8,8 @@
    01. Scroll Reveal Animations
    02. Image Download Deterrents
    03. Project Category Filtering
+   04. INDIVIDUAL PROJECT IMAGE VIEWER
+   05. Project Hero Slideshow
 
    EDITING NOTES
    --------------------------------------------------
@@ -366,3 +368,177 @@ document.querySelectorAll('.portfolio-gallery').forEach(function(gallery) {
 
 })();
 
+
+/* ==================================================
+   05. PROJECT HERO SLIDESHOW
+
+   Displays the masterplan first, then automatically
+   transitions to the project film.
+
+   Visitors can manually navigate between slides.
+
+   Automatic transitions stop when the visitor
+   interacts with the slideshow.
+
+   Video playback is never interrupted by a timer.
+   ================================================== */
+
+document.querySelectorAll('.case-hero-slider').forEach(function(slider) {
+
+    /* Identify slideshow elements */
+
+    const slides = slider.querySelectorAll('.case-hero-slide');
+    const dots = slider.querySelectorAll('.case-hero-dot');
+    const previous = slider.querySelector('.case-hero-prev');
+    const next = slider.querySelector('.case-hero-next');
+    const caption = slider.querySelector('.case-hero-caption');
+
+    const captions = [
+        '01 / Masterplan perspective',
+        '02 / Project film'
+    ];
+
+    let currentSlide = 0;
+    let slideTimer;
+
+
+    /* --------------------------------------------------
+       05.1 DISPLAY THE SELECTED SLIDE
+       -------------------------------------------------- */
+
+    function showSlide(index) {
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach(function(slide, i) {
+
+            const active = i === currentSlide;
+
+            slide.classList.toggle('is-active', active);
+            slide.hidden = !active;
+
+            const iframe = slide.querySelector('iframe');
+
+            /* Load the film only when its slide is visible.
+               Stop playback when returning to the image. */
+
+            if (iframe) {
+
+                if (active && !iframe.hasAttribute('src')) {
+                    iframe.src = iframe.dataset.src;
+                }
+
+                if (!active) {
+                    iframe.removeAttribute('src');
+                }
+
+            }
+
+        });
+
+
+        /* Update slide indicators */
+
+        dots.forEach(function(dot, i) {
+
+            dot.classList.toggle('is-active', i === currentSlide);
+
+            dot.setAttribute(
+                'aria-pressed',
+                String(i === currentSlide)
+            );
+
+        });
+
+
+        /* Update caption */
+
+        caption.textContent = captions[currentSlide];
+
+    }
+
+
+    /* --------------------------------------------------
+       05.2 STOP AUTOMATIC TRANSITION
+
+       Manual navigation takes priority.
+       -------------------------------------------------- */
+
+    function stopAutomaticSlide() {
+        clearTimeout(slideTimer);
+    }
+
+
+    /* Previous slide */
+
+    previous.addEventListener('click', function() {
+
+        stopAutomaticSlide();
+        showSlide(currentSlide - 1);
+
+    });
+
+
+    /* Next slide */
+
+    next.addEventListener('click', function() {
+
+        stopAutomaticSlide();
+        showSlide(currentSlide + 1);
+
+    });
+
+
+    /* Select a slide directly using its indicator */
+
+    dots.forEach(function(dot) {
+
+        dot.addEventListener('click', function() {
+
+            stopAutomaticSlide();
+            showSlide(Number(dot.dataset.slide));
+
+        });
+
+    });
+
+
+    /* Stop the automatic transition if the visitor
+       interacts with the hero image or controls. */
+
+    slider.addEventListener('pointerdown', stopAutomaticSlide);
+    slider.addEventListener('focusin', stopAutomaticSlide);
+
+
+    /* --------------------------------------------------
+       05.3 AUTOMATIC TRANSITION
+
+       EDIT HERE:
+       6000 = 6 seconds
+       8000 = 8 seconds
+       10000 = 10 seconds
+
+       Automatically transitions once, from the hero
+       image to the film, then stops.
+
+       Reduced motion preferences are respected.
+       -------------------------------------------------- */
+
+    showSlide(0);
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+        slideTimer = setTimeout(function() {
+
+            showSlide(1);
+
+        }, 6000);
+
+    }
+
+});
+
+
+/* ==================================================
+   END OF SECTION 05
+   ================================================== */
