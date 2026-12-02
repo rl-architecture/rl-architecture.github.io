@@ -1143,7 +1143,11 @@ img {
     margin: 0;
     text-align: left;
 }
+/* Reduce spacing between consecutive text sections */
 
+.case-narrative + .case-narrative {
+    margin-top: 28px;
+}
 
 /* --------------------------------------------------
    22.3 FULL-WIDTH ARCHITECTURAL IMAGES
