@@ -272,14 +272,97 @@ document.querySelectorAll('.portfolio-gallery').forEach(function(gallery) {
 
 
 /* ==================================================
-   END OF CURRENT JAVASCRIPT
-
-   Potential future additions:
-
-   04. Individual Project Image Galleries
-   05. Fullscreen Image Viewer
-   06. Architectural Drawing Zoom
-   07. Additional Interactive Features
-
-   Add these only when required.
+   04. INDIVIDUAL PROJECT IMAGE VIEWER
+   Enhances image links with a fullscreen-style dialog.
+   Original links still work if JavaScript is unavailable.
    ================================================== */
+
+(function () {
+    const links = document.querySelectorAll('.case-image-link');
+
+    if (!links.length || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+
+    const dialog = document.createElement('dialog');
+
+    dialog.className = 'case-image-dialog';
+    dialog.setAttribute('aria-label', 'Enlarged architectural image');
+
+    dialog.innerHTML = `<div class="case-viewer-bar">
+        <span class="case-viewer-label"></span>
+        <div><button type="button" class="case-viewer-zoom" aria-pressed="false">Actual size</button>
+        <button type="button" class="case-viewer-close">Close ×</button></div>
+        </div><div class="case-viewer-stage"><img alt=""></div>`;
+
+    document.body.appendChild(dialog);
+
+    const stage = dialog.querySelector('.case-viewer-stage');
+    const picture = stage.querySelector('img');
+    const zoom = dialog.querySelector('.case-viewer-zoom');
+    const close = dialog.querySelector('.case-viewer-close');
+
+    let opener;
+
+    /* Reset image zoom and scroll position */
+
+    function resetZoom() {
+        stage.classList.remove('is-zoomed');
+        stage.scrollTop = 0;
+        stage.scrollLeft = 0;
+        zoom.textContent = 'Actual size';
+        zoom.setAttribute('aria-pressed', 'false');
+    }
+
+    /* Open the image viewer when an image is clicked */
+
+    links.forEach(link => link.addEventListener('click', function (event) {
+
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+
+        opener = link;
+        picture.src = link.href;
+        picture.alt = link.querySelector('img').alt;
+
+        dialog.querySelector('.case-viewer-label').textContent = picture.alt;
+
+        resetZoom();
+        dialog.showModal();
+        close.focus();
+
+    }));
+
+    /* Switch between actual size and fit-to-screen */
+
+    zoom.addEventListener('click', function () {
+
+        const active = stage.classList.toggle('is-zoomed');
+
+        zoom.textContent = active ? 'Fit to screen' : 'Actual size';
+        zoom.setAttribute('aria-pressed', String(active));
+
+        if (!active) {
+            stage.scrollTop = 0;
+            stage.scrollLeft = 0;
+        }
+
+    });
+
+    /* Close the image viewer */
+
+    close.addEventListener('click', () => dialog.close());
+
+    /* Escape is handled by the native dialog.
+       Restore keyboard focus when the viewer closes. */
+
+    dialog.addEventListener('close', function () {
+
+        resetZoom();
+        picture.removeAttribute('src');
+
+        if (opener) opener.focus();
+
+    });
+
+})();
+
