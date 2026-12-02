@@ -1244,9 +1244,12 @@ img {
         margin: 40px 0 22px;
     }
 
-    .case-render-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+/* Maintain four-column render composition on mobile */
+
+.case-render-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+}
     }
 
     .case-research-composition {
@@ -1291,10 +1294,12 @@ img {
     width: 100%;
 }
 
+/* Shared hero frame matching the masterplan proportions */
+
 .case-hero-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     background: var(--bg);
 }
@@ -1331,10 +1336,17 @@ img {
     object-fit: contain;
 }
 
+/* Centre the widescreen film within the hero frame */
+
 .case-hero-slide iframe {
+    position: absolute;
+    top: 50%;
+    left: 0;
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    transform: translateY(-50%);
     border: 0;
 }
 
