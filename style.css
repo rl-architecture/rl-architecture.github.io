@@ -1127,8 +1127,9 @@ img {
    -------------------------------------------------- */
 
 .case-narrative {
-    max-width: 820px;
-    margin: 64px 0 30px;
+    width: 100%;
+    max-width: none;
+    margin: 48px 0 30px;
 }
 
 .case-narrative h2 {
@@ -1137,7 +1138,10 @@ img {
 }
 
 .case-narrative .case-copy {
+    width: 100%;
+    max-width: none;
     margin: 0;
+    text-align: left;
 }
 
 
