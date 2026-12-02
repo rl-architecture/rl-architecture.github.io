@@ -1,21 +1,44 @@
+
 <!doctype html>
 <html lang="en">
+
+<!-- ==================================================
+     01. PAGE SETTINGS
+     ================================================== -->
+
 <head>
-    <!-- 01. PAGE SETTINGS -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Multiscale Learning Village — a collaborative educational architecture project at RMIT University, 2019.">
+
     <title>Multiscale Learning Village — RL Architecture</title>
-    <link rel="stylesheet" href="style.css?v=16">
+
+    <link rel="stylesheet" href="style.css?v=17">
     <script src="script.js?v=16" defer></script>
 </head>
+
 <body>
-<!-- 02. SHARED HEADER & NAVIGATION -->
+
+
+<!-- ==================================================
+     02. HEADER & NAVIGATION
+     Shared navigation across all portfolio pages.
+     ================================================== -->
+
 <header class="header wrap">
-    <a class="brand" href="index.html" aria-label="RL Architecture home"><img src="assets/logo.webp" alt="RL Architecture"></a>
+
+    <a class="brand" href="index.html" aria-label="RL Architecture home">
+        <img src="assets/logo.webp" alt="RL Architecture">
+    </a>
+
     <nav aria-label="Main navigation">
+
         <details class="work-menu">
-            <summary>Work <span class="nav-chevron" aria-hidden="true"></span></summary>
+
+            <summary>
+                Work <span class="nav-chevron" aria-hidden="true"></span>
+            </summary>
+
             <div class="work-dropdown">
                 <a href="index.html#work">All Work</a>
                 <a href="architecture.html">Architecture</a>
@@ -23,192 +46,580 @@
                 <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
                 <a href="creative-work.html">Creating with Love</a>
             </div>
+
         </details>
+
         <a href="index.html#about">About</a>
         <a href="index.html#contact">Contact</a>
+
     </nav>
+
 </header>
+
+
 <main class="wrap case-study">
-    <!-- 03. PROJECT TITLE, TEAM CREDIT & RECOGNITION
-         EDIT HERE: update the project metadata and awards. -->
+
+
+    <!-- ==============================================
+         03. PROJECT TITLE & INFORMATION
+
+         EDIT HERE:
+         Project name, studio, location, year,
+         collaborative credits and academic awards.
+         ============================================== -->
+
     <section class="case-header">
-        <a class="case-breadcrumb" href="architecture.html">&larr; Architecture</a>
+
+        <a class="case-breadcrumb" href="architecture.html">
+            &larr; Architecture
+        </a>
+
         <p class="eyebrow">01 / Architectural Design</p>
+
         <h1>Multiscale Learning Village.</h1>
-        <p class="case-meta">RMIT Urban High School Campus &middot; Arden–Macaulay, Melbourne &middot; 2019</p>
-        <p class="case-meta">Collaborative project with Roman Tay &amp; Priscilla Langi</p>
+
+        <p class="case-meta">
+            RMIT Urban High School Campus &middot; Arden–Macaulay, Melbourne &middot; 2019
+        </p>
+
+        <p class="case-meta">
+            Collaborative project with Roman Tay &amp; Priscilla Langi
+        </p>
+
+        <!-- Project awards and recognition -->
+
         <div class="case-awards">
             <p>Awarded ARM Architecture Prize</p>
             <p>Shortlisted Kirrill Kosloff Design Excellence Award</p>
         </div>
+
     </section>
-    <!-- 04. PROJECT FILM — first media on the page.
-         EDIT HERE: replace the YouTube ID if the film changes. -->
+
+
+    <!-- ==============================================
+         04. PROJECT FILM
+
+         First visual element on the project page.
+         Replace the YouTube ID if the video changes.
+         ============================================== -->
+
     <div class="case-film">
-        <iframe src="https://www.youtube-nocookie.com/embed/8rljuj-YPxM" title="Multiscale Learning Village — Project film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+        <iframe
+            src="https://www.youtube-nocookie.com/embed/8rljuj-YPxM"
+            title="Multiscale Learning Village — Project film"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+
     </div>
-    <div class="case-film-caption"><span class="eyebrow">Project film</span><a href="https://youtu.be/8rljuj-YPxM" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
-    <!-- 05. EDITORIAL CONTENT
-         Each figure links to its original image as a fallback.
-         JavaScript enhances the link with an image viewer.
-         Add case-grid around figures to make a two-column gallery. -->
-    <!-- 01. PROJECT OVERVIEW -->
-    <section class="case-section">
-        <p class="eyebrow">01 / Project overview</p>
-        <h2>Reimagining learning.</h2>
-        <p class="case-copy">The proposal imagines a learning village that adapts to students and the wider community. Its student-centred approach brings distinct learning environments together within a shared campus.</p>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-street-perspective.webp" target="_blank" rel="noopener" aria-label="Enlarge Campus street perspective">
-                <img src="assets/multiscale-learning-village/render-street-perspective.webp" alt="Campus street perspective" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Campus street perspective <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-    </section>
-    <!-- 02. DESIGN FRAMEWORK -->
-    <section class="case-section">
-        <p class="eyebrow">02 / Design framework</p>
-        <h2>From micro to macro.</h2>
-        <p class="case-copy">Year-level clusters respond to different educational needs. Three complementary strategies connect the learning villages, spatial programming and a porous civic layer.</p>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/design-concept.webp" target="_blank" rel="noopener" aria-label="Enlarge Three design strategies">
-                <img src="assets/multiscale-learning-village/design-concept.webp" alt="Three design strategies" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Three design strategies <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/design-development.webp" target="_blank" rel="noopener" aria-label="Enlarge Design development iterations">
-                <img src="assets/multiscale-learning-village/design-development.webp" alt="Design development iterations" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Design development iterations <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-    </section>
-    <!-- 03. SPATIAL STRATEGIES -->
-    <section class="case-section">
-        <p class="eyebrow">03 / Spatial strategies</p>
-        <h2>A taxonomy of learning modes.</h2>
-        <p class="case-copy">Experiments with spatial fragmentation explore how individual, collaborative, formal and informal learning can coexist within a larger architectural composition.</p>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/learning-taxonomy.webp" target="_blank" rel="noopener" aria-label="Enlarge Taxonomy of learning modes">
-                <img src="assets/multiscale-learning-village/learning-taxonomy.webp" alt="Taxonomy of learning modes" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Taxonomy of learning modes <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <div class="case-grid">
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-interior.webp" target="_blank" rel="noopener" aria-label="Enlarge Interior gathering space">
-                <img src="assets/multiscale-learning-village/render-interior.webp" alt="Interior gathering space" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Interior gathering space <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-sheltered-space.webp" target="_blank" rel="noopener" aria-label="Enlarge Sheltered space">
-                <img src="assets/multiscale-learning-village/render-sheltered-space.webp" alt="Sheltered space" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Sheltered space <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-roof-landscape.webp" target="_blank" rel="noopener" aria-label="Enlarge Outdoor learning landscape">
-                <img src="assets/multiscale-learning-village/render-roof-landscape.webp" alt="Outdoor learning landscape" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Outdoor learning landscape <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-research-village.webp" target="_blank" rel="noopener" aria-label="Enlarge Research village">
-                <img src="assets/multiscale-learning-village/render-research-village.webp" alt="Research village" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Research village <span aria-hidden="true">↗</span></figcaption>
-        </figure>
+
+    <div class="case-film-caption">
+
+        <span class="eyebrow">Project film</span>
+
+        <a href="https://youtu.be/8rljuj-YPxM"
+           target="_blank"
+           rel="noopener">
+            Watch on YouTube ↗
+        </a>
+
+    </div>
+
+
+    <!-- ==============================================
+         05. PROJECT NARRATIVE & IMAGE COMPOSITION
+
+         Image sequence and relative proportions are
+         based on the original Webnode portfolio.
+
+         EDITING GUIDE:
+         - case-narrative = project text section
+         - case-figure = individual image
+         - case-image-link = clickable image enlargement
+
+         When replacing an image, update both the
+         href and img src to the new image path.
+         ============================================== -->
+
+    <section class="case-composition" aria-label="Project narrative and drawings">
+
+
+        <!-- ==========================================
+             05.1 PROJECT INTRODUCTION
+             ========================================== -->
+
+        <div class="case-narrative">
+
+            <h2>Reimagining the learning environment.</h2>
+
+            <p class="case-copy">
+                This project envisions a transformative learning village centered on student-centric pedagogy, capable of evolving in response to student and community needs.
+            </p>
+
         </div>
-    </section>
-    <!-- 04. CIVIC ENGAGEMENT -->
-    <section class="case-section">
-        <p class="eyebrow">04 / Civic engagement</p>
-        <h2>Beyond the classroom.</h2>
-        <p class="case-copy">Flexible shared spaces extend the educational experience beyond the classroom and encourage connections between the school and its surrounding community.</p>
+
+
+        <!-- FULL-WIDTH MASTERPLAN PERSPECTIVE -->
+
         <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-civic-plaza.webp" target="_blank" rel="noopener" aria-label="Enlarge RMIT Connect — civic plaza">
-                <img src="assets/multiscale-learning-village/render-civic-plaza.webp" alt="RMIT Connect — civic plaza" loading="lazy" decoding="async" draggable="false">
+
+            <a class="case-image-link"
+               href="assets/multiscale-learning-village.webp"
+               target="_blank"
+               rel="noopener"
+               aria-label="Enlarge Masterplan perspective">
+
+                <img src="assets/multiscale-learning-village.webp"
+                     alt="Masterplan perspective"
+                     loading="lazy"
+                     decoding="async"
+                     draggable="false">
+
             </a>
-            <figcaption>RMIT Connect — civic plaza <span aria-hidden="true">↗</span></figcaption>
+
         </figure>
-        <div class="case-grid">
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-entrance.webp" target="_blank" rel="noopener" aria-label="Enlarge Campus entrance">
-                <img src="assets/multiscale-learning-village/render-entrance.webp" alt="Campus entrance" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Campus entrance <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-library-connection.webp" target="_blank" rel="noopener" aria-label="Enlarge Library connection">
-                <img src="assets/multiscale-learning-village/render-library-connection.webp" alt="Library connection" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Library connection <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-circulation.webp" target="_blank" rel="noopener" aria-label="Enlarge Internal circulation">
-                <img src="assets/multiscale-learning-village/render-circulation.webp" alt="Internal circulation" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Internal circulation <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-elevated-plaza.webp" target="_blank" rel="noopener" aria-label="Enlarge Elevated civic perspective">
-                <img src="assets/multiscale-learning-village/render-elevated-plaza.webp" alt="Elevated civic perspective" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Elevated civic perspective <span aria-hidden="true">↗</span></figcaption>
-        </figure>
+
+
+        <!-- ==========================================
+             05.2 DESIGN APPROACH
+             Original description and learning taxonomy.
+             ========================================== -->
+
+        <div class="case-narrative">
+
+            <h2>From micro to macro.</h2>
+
+            <p class="case-copy">
+                The village comprises independent clusters for different year levels, each featuring a tailored programmatic scheme achieved through a &quot;micro-to-macro&quot; approach. An in-depth study of programmatic qualities at each level facilitates the design process, which involved experimenting with &quot;fracturing spatial conditions,&quot; resulting in a taxonomy of multiscale learning spaces seamlessly integrated within a macro composition.
+            </p>
+
         </div>
+
+
+        <!-- FULL-WIDTH TAXONOMY OF LEARNING MODES -->
+
+        <figure class="case-figure">
+
+            <a class="case-image-link"
+               href="assets/multiscale-learning-village/learning-taxonomy.webp"
+               target="_blank"
+               rel="noopener"
+               aria-label="Enlarge Taxonomy of learning modes">
+
+                <img src="assets/multiscale-learning-village/learning-taxonomy.webp"
+                     alt="Taxonomy of learning modes"
+                     loading="lazy"
+                     decoding="async"
+                     draggable="false">
+
+            </a>
+
+        </figure>
+
+
+        <!-- ==========================================
+             05.3 CIVIC VALUE & COMMUNITY
+
+             Original description followed by the
+             architectural floor plan and long section.
+             ========================================== -->
+
+        <div class="case-narrative">
+
+            <h2>Beyond the classroom.</h2>
+
+            <p class="case-copy">
+                The &quot;micro-to-macro&quot; approach adds significant civic value, with flexible, multi-purpose spaces supporting communal extracurricular programs and fostering strong connections between the school and the community.
+            </p>
+
+        </div>
+
+
+        <!-- FULL-WIDTH ARCHITECTURAL FLOOR PLAN -->
+
+        <figure class="case-figure">
+
+            <a class="case-image-link"
+               href="assets/multiscale-learning-village/floor-plan.webp"
+               target="_blank"
+               rel="noopener"
+               aria-label="Enlarge Architectural floor plan">
+
+                <img src="assets/multiscale-learning-village/floor-plan.webp"
+                     alt="Architectural floor plan"
+                     loading="lazy"
+                     decoding="async"
+                     draggable="false">
+
+            </a>
+
+        </figure>
+
+
+        <!-- FULL-WIDTH LONGITUDINAL SECTION -->
+
+        <figure class="case-figure">
+
+            <a class="case-image-link"
+               href="assets/multiscale-learning-village/long-section.webp"
+               target="_blank"
+               rel="noopener"
+               aria-label="Enlarge Longitudinal section">
+
+                <img src="assets/multiscale-learning-village/long-section.webp"
+                     alt="Longitudinal section"
+                     loading="lazy"
+                     decoding="async"
+                     draggable="false">
+
+            </a>
+
+        </figure>
+
+
+        <!-- ==========================================
+             06. ARCHITECTURAL RENDER GALLERY
+
+             Desktop: 4 columns, 2 rows
+             Mobile: 2 columns, 4 rows
+
+             Retains the eight-image arrangement
+             of the original Webnode portfolio.
+
+             Move complete figures to reorder images.
+             Styling: Section 22 of style.css.
+             ========================================== -->
+
+        <div class="case-render-grid">
+
+
+            <!-- RENDER 01: Civic plaza -->
+
+            <figure class="case-figure">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village/render-civic-plaza.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge Civic plaza">
+
+                    <img src="assets/multiscale-learning-village/render-civic-plaza.webp"
+                         alt="Civic plaza"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+            </figure>
+
+
+            <!-- RENDER 02: Internal circulation -->
+
+            <figure class="case-figure">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village/render-circulation.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge Internal circulation">
+
+                    <img src="assets/multiscale-learning-village/render-circulation.webp"
+                         alt="Internal circulation"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+            </figure>
+
+
+            <!-- RENDER 03: Interior gathering space -->
+
+            <figure class="case-figure">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village/render-interior.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge Interior gathering space">
+
+                    <img src="assets/multiscale-learning-village/render-interior.webp"
+                         alt="Interior gathering space"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+            </figure>
+
+
+            <!-- RENDER 04: Campus entrance -->
+
+            <figure class="case-figure">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village/render-entrance.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge Campus entrance">
+
+                    <img src="assets/multiscale-learning-village/render-entrance.webp"
+                         alt="Campus entrance"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+            </figure>
+
+
+            <!-- RENDER 05: Research village -->
+
+            <figure class="case-figure">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village/render-research-village.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge Research village">
+
+                    <img src="assets/multiscale-learning-village/render-research-village.webp"
+                         alt="Research village"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+            </figure>
+
+
+            <!-- RENDER 06: Outdoor learning landscape -->
+
+            <figure class="case-figure">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village/render-roof-landscape.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge Outdoor learning landscape">
+
+                    <img src="assets/multiscale-learning-village/render-roof-landscape.webp"
+                         alt="Outdoor learning landscape"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+            </figure>
+
+
+            <!-- RENDER 07: Sheltered space -->
+
+            <figure class="case-figure">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village/render-sheltered-space.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge Sheltered space">
+
+                    <img src="assets/multiscale-learning-village/render-sheltered-space.webp"
+                         alt="Sheltered space"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+            </figure>
+
+
+            <!-- RENDER 08: Street perspective -->
+
+            <figure class="case-figure">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village/render-street-perspective.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge Street perspective">
+
+                    <img src="assets/multiscale-learning-village/render-street-perspective.webp"
+                         alt="Street perspective"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+            </figure>
+
+        </div>
+
+        <!-- END OF RENDER GALLERY -->
+
+
+        <!-- ==========================================
+             07. DESIGN PHILOSOPHY
+             Original concluding project description.
+             ========================================== -->
+
+        <div class="case-narrative">
+
+            <h2>Celebrating diversity.</h2>
+
+            <p class="case-copy">
+                Celebrating diversity, the village's multiscale spaces break down traditional barriers, accommodating various learning styles and fostering inclusivity. By embracing individual differences, the project aims to create equal opportunities for all students, ultimately contributing to a more equitable society through innovative education.
+            </p>
+
+        </div>
+
+
+        <!-- ==========================================
+             08. DESIGN DEVELOPMENT & RESEARCH
+
+             Original asymmetrical Webnode composition.
+
+             LEFT COLUMN: Approximately 66.7%
+             - Three preliminary design ideas
+             - Design development iterations
+
+             RIGHT COLUMN: Approximately 33.3%
+             - Research board
+
+             Mobile: Images stack vertically.
+             Styling: Section 22 of style.css.
+             ========================================== -->
+
+        <div class="case-research-composition">
+
+
+            <!-- LEFT COLUMN: TWO STACKED IMAGES -->
+
+            <div class="case-research-stack">
+
+
+                <!-- Three preliminary design ideas -->
+
+                <figure class="case-figure">
+
+                    <a class="case-image-link"
+                       href="assets/multiscale-learning-village/design-concept.webp"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="Enlarge Three preliminary design ideas">
+
+                        <img src="assets/multiscale-learning-village/design-concept.webp"
+                             alt="Three preliminary design ideas"
+                             loading="lazy"
+                             decoding="async"
+                             draggable="false">
+
+                    </a>
+
+                </figure>
+
+
+                <!-- Design development iterations -->
+
+                <figure class="case-figure">
+
+                    <a class="case-image-link"
+                       href="assets/multiscale-learning-village/design-development.webp"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="Enlarge Design development iterations">
+
+                        <img src="assets/multiscale-learning-village/design-development.webp"
+                             alt="Design development iterations"
+                             loading="lazy"
+                             decoding="async"
+                             draggable="false">
+
+                    </a>
+
+                </figure>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN: VERTICAL RESEARCH BOARD -->
+
+            <figure class="case-figure">
+
+                <a class="case-image-link"
+                   href="assets/multiscale-learning-village/research.webp"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Enlarge Site and learning research board">
+
+                    <img src="assets/multiscale-learning-village/research.webp"
+                         alt="Site and learning research board"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+            </figure>
+
+        </div>
+
     </section>
-    <!-- 05. ARCHITECTURAL RESOLUTION -->
-    <section class="case-section">
-        <p class="eyebrow">05 / Architectural resolution</p>
-        <h2>A village of learning environments.</h2>
-        <p class="case-copy">The plan and section bring together teaching spaces, specialist facilities, outdoor areas and circulation. Spatial variety supports different ways of learning and opportunities for inclusion.</p>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/floor-plan.webp" target="_blank" rel="noopener" aria-label="Enlarge Architectural floor plan">
-                <img src="assets/multiscale-learning-village/floor-plan.webp" alt="Architectural floor plan" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Architectural floor plan <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/long-section.webp" target="_blank" rel="noopener" aria-label="Enlarge Longitudinal section">
-                <img src="assets/multiscale-learning-village/long-section.webp" alt="Longitudinal section" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Longitudinal section <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/render-aerial.webp" target="_blank" rel="noopener" aria-label="Enlarge Elevated view of the learning landscape">
-                <img src="assets/multiscale-learning-village/render-aerial.webp" alt="Elevated view of the learning landscape" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Elevated view of the learning landscape <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-    </section>
-    <!-- 06. SUPPORTING RESEARCH — expandable to keep the page concise -->
-    <section class="case-section">
-        <details class="case-research">
-            <summary>Supporting research <span aria-hidden="true"></span></summary>
-            <p class="case-copy">Site analysis, educational programming, precedents and facade studies.</p>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/multiscale-learning-village/research.webp" target="_blank" rel="noopener" aria-label="Enlarge Site and learning research board">
-                <img src="assets/multiscale-learning-village/research.webp" alt="Site and learning research board" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <figcaption>Site and learning research board <span aria-hidden="true">↗</span></figcaption>
-        </figure>
-        </details>
-    </section>
-    <!-- 07. PROJECT NAVIGATION
-         The next project link currently returns to its gallery card.
-         Replace href with kowloon-city-2-0.html once that page exists. -->
+
+
+    <!-- ==============================================
+         09. PROJECT NAVIGATION
+
+         The next project link temporarily returns
+         to the Kowloon City project card.
+
+         Once its individual page exists, replace
+         the href with kowloon-city-2-0.html.
+         ============================================== -->
+
     <nav class="case-navigation" aria-label="Project navigation">
-        <a href="architecture.html">&larr; All Architecture Projects</a>
-        <a href="architecture.html#kowloon-city-2-0">Next project: Kowloon City 2.0 &rarr;</a>
+
+        <a href="architecture.html">
+            &larr; All Architecture Projects
+        </a>
+
+        <a href="architecture.html#kowloon-city-2-0">
+            Next project: Kowloon City 2.0 &rarr;
+        </a>
+
     </nav>
+
 </main>
-<!-- 08. SHARED FOOTER -->
+
+
+<!-- ==================================================
+     10. FOOTER
+     Shared closing section across portfolio pages.
+     ================================================== -->
+
 <footer class="footer wrap">
+
     <h2>Always exploring.</h2>
+
     <p>Sydney, Australia</p>
-    <a href="https://www.linkedin.com/in/racheljhlow/">LinkedIn</a>
-    <div class="footnote">&copy; 2026 Rachel Low · Personal portfolio</div>
+
+    <a href="https://www.linkedin.com/in/racheljhlow/">
+        LinkedIn
+    </a>
+
+    <div class="footnote">
+        &copy; 2026 Rachel Low · Personal portfolio
+    </div>
+
 </footer>
+
 </body>
 </html>
