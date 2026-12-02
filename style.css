@@ -26,8 +26,9 @@
    19. Film, Editorial Sections & Drawings
    20. Project Navigation & Image Viewer
    21. Mobile Project Layout
-   22. Original Portfolio Compositions
-23. Project Hero Slideshow
+     22. Original Portfolio Compositions
+   23. Project Hero Slideshow
+   24. Project Introduction & Navigation Refinements
 
    EDITING NOTES
    --------------------------------------------------
@@ -1225,13 +1226,15 @@ img {
 }
 
 
+
 /* --------------------------------------------------
    22.6 MOBILE PORTFOLIO COMPOSITIONS
 
    Applies to screens 650px wide or smaller.
 
-   Reduces spacing, changes render galleries to
-   two columns and stacks research images vertically.
+   - Maintains four-column render galleries.
+   - Stacks research images vertically.
+   - Reduces spacing for smaller screens.
    -------------------------------------------------- */
 
 @media (max-width: 650px) {
@@ -1244,13 +1247,14 @@ img {
         margin: 40px 0 22px;
     }
 
-/* Maintain four-column render composition on mobile */
+    /* Four columns and two rows on mobile */
 
-.case-render-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 5px;
-}
+    .case-render-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
     }
+
+    /* Stack research boards on mobile only */
 
     .case-research-composition {
         grid-template-columns: 1fr;
@@ -1266,6 +1270,7 @@ img {
     }
 
 }
+
 
 
 /* ==================================================
@@ -1485,3 +1490,167 @@ img {
    END OF SECTION 23
    ================================================== */
 
+
+/* ==================================================
+   24. PROJECT INTRODUCTION & NAVIGATION REFINEMENTS
+
+   Controls:
+   - Opening project description spacing
+   - SVG navigation arrow alignment
+   - Slideshow navigation controls
+   - YouTube link appearance
+   - Mobile slideshow captions
+
+   Reusable across individual project pages.
+   ================================================== */
+
+
+/* --------------------------------------------------
+   24.1 OPENING PROJECT DESCRIPTION
+
+   Positions the introductory description before
+   the project hero image and film.
+
+   EDIT HERE:
+   margin-bottom controls the spacing before
+   the hero slideshow.
+   -------------------------------------------------- */
+
+.case-opening {
+    margin: 0 0 32px;
+}
+
+
+/* --------------------------------------------------
+   24.2 NAVIGATION ARROW ALIGNMENT
+
+   Uses flex alignment to vertically centre the
+   SVG arrows with their accompanying text.
+
+   Applies to:
+   - Architecture breadcrumb
+   - Previous and next project links
+   - Watch on YouTube link
+   -------------------------------------------------- */
+
+.case-breadcrumb,
+.case-navigation a,
+.case-film-caption a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* EDIT HERE: Standard navigation arrow dimensions */
+
+.case-nav-arrow {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+
+/* Vertically align previous and next project links */
+
+.case-navigation {
+    align-items: center;
+}
+
+
+/* --------------------------------------------------
+   24.3 SLIDESHOW ARROW ALIGNMENT
+
+   Centres arrows inside the slideshow buttons
+   and aligns them with the slide indicators.
+   -------------------------------------------------- */
+
+.case-hero-prev,
+.case-hero-next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+}
+
+.case-hero-controls .case-nav-arrow {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* --------------------------------------------------
+   24.4 NAVIGATION HOVER EFFECT
+
+   Maintains the existing monochromatic theme.
+   -------------------------------------------------- */
+
+.case-breadcrumb,
+.case-navigation a,
+.case-film-caption a {
+    transition: color 0.2s ease;
+}
+
+.case-breadcrumb:hover,
+.case-navigation a:hover,
+.case-film-caption a:hover {
+    color: var(--text);
+}
+
+
+/* --------------------------------------------------
+   24.5 MOBILE INTRODUCTION & NAVIGATION
+
+   Applies to screens 650px wide or smaller.
+
+   Reduces spacing and keeps the slideshow caption
+   and external video link aligned.
+   -------------------------------------------------- */
+
+@media (max-width: 650px) {
+
+    /* Opening description spacing */
+
+    .case-opening {
+        margin: 0 0 24px;
+    }
+
+    /* Smaller navigation arrows */
+
+    .case-nav-arrow {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Compact slideshow caption */
+
+    .case-film-caption {
+        gap: 8px;
+        align-items: center;
+        font-size: 11px;
+    }
+
+    .case-film-caption .eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.08em;
+    }
+
+    /* Keep YouTube link on one line */
+
+    .case-film-caption a {
+        gap: 4px;
+        white-space: nowrap;
+    }
+
+    .case-film-caption .case-nav-arrow {
+        width: 12px;
+        height: 12px;
+    }
+
+}
+
+
+/* ==================================================
+   END OF SECTION 24
+   ================================================== */
