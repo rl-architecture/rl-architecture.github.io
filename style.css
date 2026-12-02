@@ -1,7 +1,247 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap');:root{--bg:#141414;--panel:#222;--text:#f2f0ed;--muted:#a3a3a3;--line:#383838}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'Manrope',Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid white;outline-offset:5px}.wrap{width:min(88%,1320px);margin:auto}.header{display:flex;align-items:center;justify-content:space-between;padding:28px 0;border-bottom:1px solid var(--line)}.brand img{width:72px;height:58px;object-fit:contain;display:block}nav{display:flex;gap:35px;font-size:14px;color:var(--muted)}nav a:hover,.footer a:hover{color:white}.hero{padding-top:clamp(64px,10vw,150px)}.eyebrow,.hero-caption,.footnote{text-transform:uppercase;font-size:11px;letter-spacing:.15em;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,7.5vw,111px);font-weight:300;line-height:.99;letter-spacing:-.065em;margin:24px 0 28px}.subtitle{color:var(--muted);font-size:clamp(14px,1.6vw,20px)}.hero-art{margin-top:58px;overflow:hidden;aspect-ratio: 2.5/1;background:var(--panel)}.hero-art svg{width:100%;height:100%;display:block}.hero-caption{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.hero-caption a{font-size:25px}.intro {
+
+/* ==================================================
+   RL ARCHITECTURE — MAIN STYLESHEET
+   Personal Portfolio Website
+
+   CONTENTS
+   --------------------------------------------------
+   01. Fonts & Colour Palette
+   02. Global Settings
+   03. Header & Navigation
+   04. Homepage Hero
+   05. Typography & Introduction
+   06. Selected Work & Project Grid
+   07. Footer
+   08. Basic Detail Pages
+   09. Scroll Animations
+   10. General Mobile Settings & Accessibility
+   11. Work Dropdown Navigation
+   12. Portfolio Arrows
+   13. Hero Artwork Override
+   14. Portfolio Cover Images
+   15. Interior Portfolio Pages & Filters
+   16. Mobile Portfolio Pages
+
+   EDITING NOTES
+   --------------------------------------------------
+   - All colours are written in HEX format.
+   - px = fixed pixel measurement.
+   - vw = percentage of browser viewport width.
+   - clamp(minimum, preferred, maximum)
+     allows responsive sizing.
+   - Later CSS rules can override earlier rules.
+   ================================================== */
+
+
+/* ==================================================
+   01. FONTS & COLOUR PALETTE
+   ================================================== */
+
+/* Google Fonts: Manrope */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap');
+
+/* EDIT HERE: Main website colour palette */
+
+:root {
+    --bg: #141414;       /* Main website background */
+    --panel: #222;       /* Image and panel background */
+    --text: #f2f0ed;     /* Primary text */
+    --muted: #a3a3a3;    /* Secondary text */
+    --line: #383838;     /* Divider and border colour */
+}
+
+
+/* ==================================================
+   02. GLOBAL SETTINGS
+   Applies across all website pages.
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling between sections */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Main website font, background and text colour */
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Remove default hyperlink styling */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Visible outline for keyboard navigation */
+a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+/* EDIT HERE: Overall website content width
+   88% = proportion of browser width
+   1320px = maximum content width */
+
+.wrap {
+    width: min(88%, 1320px);
+    margin: auto;
+}
+
+
+/* ==================================================
+   03. HEADER & NAVIGATION
+   Controls logo, menu alignment and header spacing.
+   Additional dropdown settings are in Section 11.
+   ================================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+/* EDIT HERE: Desktop logo dimensions */
+
+.brand img {
+    width: 72px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Navigation spacing and font size */
+nav {
+    display: flex;
+    gap: 35px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Navigation and footer link hover colour */
+nav a:hover,
+.footer a:hover {
+    color: white;
+}
+
+
+/* ==================================================
+   04. HOMEPAGE HERO
+   Controls the main homepage introduction and artwork.
+   ================================================== */
+
+/* Space above the homepage hero */
+.hero {
+    padding-top: clamp(64px, 10vw, 150px);
+}
+
+/* Small uppercase labels used across the website */
+.eyebrow,
+.hero-caption,
+.footnote {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .15em;
+    color: var(--muted);
+}
+
+/* Remove default heading and paragraph margins */
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+/* EDIT HERE: Main homepage heading
+   "Beyond Architecture."
+
+   clamp(54px, 7.5vw, 111px):
+   Minimum size: 54px
+   Responsive size: 7.5% of viewport width
+   Maximum size: 111px
+
+   font-weight: 300 = light font weight
+   letter-spacing: negative values tighten the letters
+*/
+
+h1 {
+    font-size: clamp(54px, 7.5vw, 111px);
+    font-weight: 300;
+    line-height: .99;
+    letter-spacing: -.065em;
+    margin: 24px 0 28px;
+}
+
+/* Subtitle below the main heading */
+.subtitle {
+    color: var(--muted);
+    font-size: clamp(14px, 1.6vw, 20px);
+}
+
+/* Original hero artwork container
+   NOTE: The aspect ratio is overridden in Section 13.
+   Edit Section 13 to change the current artwork ratio.
+*/
+
+.hero-art {
+    margin-top: 58px;
+    overflow: hidden;
+    aspect-ratio: 2.5 / 1;
+    background: var(--panel);
+}
+
+/* Original SVG artwork settings */
+.hero-art svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Caption below the hero artwork */
+.hero-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+}
+
+/* Hero caption link size */
+.hero-caption a {
+    font-size: 25px;
+}
+
+
+/* ==================================================
+   05. TYPOGRAPHY & INTRODUCTION
+   ================================================== */
+
+/* Homepage introduction section spacing */
+.intro {
     padding: 60px 0;
     border-bottom: 1px solid var(--line);
-}h2{font-size:clamp(32px,4vw,58px);font-weight:300;letter-spacing:-.035em;line-height:1.15}.intro h2 {
+}
+
+/* EDIT HERE: General secondary heading size */
+
+h2 {
+    font-size: clamp(32px, 4vw, 58px);
+    font-weight: 300;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+}
+
+/* Homepage introduction statement */
+.intro h2 {
     max-width: 100%;
     font-size: clamp(28px, 3.2vw, 44px);
     line-height: 1.2;
@@ -9,6 +249,7 @@
     margin: 24px 0;
 }
 
+/* Supporting paragraph below introduction */
 .intro > p:last-child {
     max-width: 100%;
     color: var(--muted);
@@ -16,23 +257,354 @@
     line-height: 1.8;
 }
 
-.work{padding:80px 0 110px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px;gap:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 28px}.tile{display:block}.art{aspect-ratio:4/3;position:relative;overflow:hidden;background:#222;display:grid;place-items:center}.art>span{position:absolute;top:18px;left:20px;color:#aaa;font-size:12px;letter-spacing:.15em}.art i{display:block;width:42%;height:48%;border:1px solid #777;transform:skewY(-18deg);box-shadow:16px 16px 0 -1px #222,16px 16px 0 0 #777;transition:transform .5s}.b i{width:30%;height:70%;transform:skewY(-10deg);background:repeating-linear-gradient(90deg,transparent 0 12px,#555 13px 14px)}.c i{transform:rotate(45deg);border-radius:50%;box-shadow:0 0 0 16px #222,0 0 0 17px #666,0 0 0 32px #222,0 0 0 33px #555}.d i{transform:rotate(-8deg);width:35%;height:55%;box-shadow:8px 8px 0 #333;border:2px solid #aaa}.tile:hover .art i{transform:scale(1.06)}.tile .eyebrow{margin-top:20px}.tile h3{font-size:clamp(19px,2.1vw,30px);font-weight:400;display:flex;justify-content:space-between;gap:10px;margin:5px 0}.tile>p:last-child,.footer p{color:var(--muted);font-size:15px}.footer{border-top:1px solid var(--line);padding:60px 0 30px}.footer p{margin:18px 0 8px}.footnote{border-top:1px solid var(--line);margin-top:50px;padding-top:20px}.detail{min-height:65vh;padding:90px 0}.detail h1{font-size:clamp(46px,7vw,100px)}.detail p:not(.eyebrow){color:var(--muted);max-width:720px;margin:24px 0}.detail ul{padding-left:20px;color:var(--muted)}.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.reveal.visible{opacity:1;transform:none}@media(max-width:650px){.wrap{width:90%}.header{padding:16px 0}nav{gap:18px}.brand img{width:55px;height:48px}.grid{grid-template-columns:1fr;gap:40px}.intro{padding:65px 0}.work{padding:55px 0}.hero-art{aspect-ratio: 1.6/1;margin-top:32px}.section-heading{align-items:start}.section-heading .eyebrow{white-space:nowrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 
-/* Work dropdown navigation */
+/* ==================================================
+   06. SELECTED WORK & PROJECT GRID
+   Shared by homepage and portfolio listing pages.
+   ================================================== */
 
+/* Homepage Selected Work section spacing */
+.work {
+    padding: 80px 0 110px;
+}
+
+/* Section title and supporting label alignment */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 38px;
+    gap: 20px;
+}
+
+/* EDIT HERE: Desktop project grid
+
+   1fr 1fr = two equal-width columns
+   56px = vertical gap between rows
+   28px = horizontal gap between columns
+
+   Mobile column settings are in Section 10.
+*/
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px 28px;
+}
+
+/* Individual project tile */
+.tile {
+    display: block;
+}
+
+/* EDIT HERE: Project cover image proportions
+
+   4 / 3 = current landscape proportion
+   16 / 9 = wider cinematic proportion
+   1 / 1 = square proportion
+   3 / 4 = portrait proportion
+
+   Changing this affects all containers using .art.
+*/
+
+.art {
+    aspect-ratio: 4 / 3;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+    display: grid;
+    place-items: center;
+}
+
+/* Label positioned over placeholder artwork */
+.art > span {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: .15em;
+}
+
+
+/* --------------------------------------------------
+   06.1 ORIGINAL GEOMETRIC PLACEHOLDER ARTWORK
+
+   These rules create the original abstract graphics
+   using CSS instead of image files.
+
+   Retained in case other pages still use them.
+   -------------------------------------------------- */
+
+.art i {
+    display: block;
+    width: 42%;
+    height: 48%;
+    border: 1px solid #777;
+    transform: skewY(-18deg);
+    box-shadow:
+        16px 16px 0 -1px #222,
+        16px 16px 0 0 #777;
+    transition: transform .5s;
+}
+
+/* Placeholder variation B */
+.b i {
+    width: 30%;
+    height: 70%;
+    transform: skewY(-10deg);
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 12px,
+        #555 13px 14px
+    );
+}
+
+/* Placeholder variation C */
+.c i {
+    transform: rotate(45deg);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 16px #222,
+        0 0 0 17px #666,
+        0 0 0 32px #222,
+        0 0 0 33px #555;
+}
+
+/* Placeholder variation D */
+.d i {
+    transform: rotate(-8deg);
+    width: 35%;
+    height: 55%;
+    box-shadow: 8px 8px 0 #333;
+    border: 2px solid #aaa;
+}
+
+/* Hover animation for geometric placeholders */
+.tile:hover .art i {
+    transform: scale(1.06);
+}
+
+
+/* --------------------------------------------------
+   06.2 PROJECT CARD TYPOGRAPHY
+   -------------------------------------------------- */
+
+/* Space between cover image and category label */
+.tile .eyebrow {
+    margin-top: 20px;
+}
+
+/* EDIT HERE: Project title size and spacing */
+
+.tile h3 {
+    font-size: clamp(19px, 2.1vw, 30px);
+    font-weight: 400;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 5px 0;
+}
+
+/* Project descriptions and footer paragraphs */
+.tile > p:last-child,
+.footer p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* ==================================================
+   07. FOOTER
+   Shared closing section across website pages.
+   ================================================== */
+
+.footer {
+    border-top: 1px solid var(--line);
+    padding: 60px 0 30px;
+}
+
+.footer p {
+    margin: 18px 0 8px;
+}
+
+/* Copyright and bottom divider */
+.footnote {
+    border-top: 1px solid var(--line);
+    margin-top: 50px;
+    padding-top: 20px;
+}
+
+
+/* ==================================================
+   08. BASIC DETAIL PAGES
+
+   Original styling for pages using the .detail class.
+   Retained for compatibility with existing pages.
+
+   More detailed individual project layouts can be
+   introduced in a separate section in the future.
+   ================================================== */
+
+.detail {
+    min-height: 65vh;
+    padding: 90px 0;
+}
+
+/* Detail page title */
+.detail h1 {
+    font-size: clamp(46px, 7vw, 100px);
+}
+
+/* Detail page paragraph width and spacing */
+.detail p:not(.eyebrow) {
+    color: var(--muted);
+    max-width: 720px;
+    margin: 24px 0;
+}
+
+/* Detail page bullet lists */
+.detail ul {
+    padding-left: 20px;
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   09. SCROLL ANIMATIONS
+
+   Works with script.js to reveal content when
+   visitors scroll through the website.
+   ================================================== */
+
+/* Initial hidden state */
+.reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .6s, transform .6s;
+}
+
+/* Visible state activated by JavaScript */
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ==================================================
+   10. GENERAL MOBILE SETTINGS & ACCESSIBILITY
+
+   Applies to screens 650px wide or smaller.
+   ================================================== */
+
+@media (max-width: 650px) {
+
+    /* Mobile content width */
+    .wrap {
+        width: 90%;
+    }
+
+    /* Smaller header spacing */
+    .header {
+        padding: 16px 0;
+    }
+
+    /* Smaller navigation spacing */
+    nav {
+        gap: 18px;
+    }
+
+    /* Mobile logo size */
+    .brand img {
+        width: 55px;
+        height: 48px;
+    }
+
+    /* EDIT HERE: Mobile project grid
+       Changes two desktop columns into one column */
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* Mobile introduction spacing */
+    .intro {
+        padding: 65px 0;
+    }
+
+    /* Mobile Selected Work spacing */
+    .work {
+        padding: 55px 0;
+    }
+
+    /* Original mobile hero artwork ratio
+       NOTE: Ratio overridden later in Section 13. */
+
+    .hero-art {
+        aspect-ratio: 1.6 / 1;
+        margin-top: 32px;
+    }
+
+    .section-heading {
+        align-items: start;
+    }
+
+    /* Prevent small section labels from wrapping */
+    .section-heading .eyebrow {
+        white-space: nowrap;
+    }
+}
+
+
+/* --------------------------------------------------
+   10.1 REDUCED MOTION ACCESSIBILITY
+
+   Respects visitors who have requested reduced
+   animation in their device accessibility settings.
+   -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ==================================================
+   11. WORK DROPDOWN NAVIGATION
+   ================================================== */
+
+/* Keeps dropdown above other page content */
 .header {
     position: relative;
     z-index: 100;
 }
 
+/* Vertically align navigation items */
 .header nav {
     align-items: center;
 }
 
+/* Dropdown positioning reference */
 .work-menu {
     position: relative;
 }
 
+/* Work menu label */
 .work-menu > summary {
     display: flex;
     align-items: center;
@@ -43,6 +615,7 @@
     font-size: 14px;
 }
 
+/* Remove browser default dropdown arrows */
 .work-menu > summary::marker {
     content: "";
 }
@@ -51,9 +624,18 @@
     display: none;
 }
 
+/* Work label hover colour */
 .work-menu > summary:hover {
     color: var(--text);
 }
+
+
+/* --------------------------------------------------
+   11.1 WORK MENU CHEVRON
+
+   CSS-generated arrow instead of an emoji.
+   Designed to display consistently across devices.
+   -------------------------------------------------- */
 
 .nav-chevron {
     display: inline-block;
@@ -66,9 +648,22 @@
     flex-shrink: 0;
 }
 
+/* Rotate arrow when dropdown is open */
 .work-menu[open] .nav-chevron {
     transform: translateY(2px) rotate(225deg);
 }
+
+
+/* --------------------------------------------------
+   11.2 DROPDOWN PANEL
+   -------------------------------------------------- */
+
+/* EDIT HERE: Dropdown size, position and colour
+
+   top = distance below Work label
+   right = horizontal alignment
+   min-width = minimum dropdown width
+*/
 
 .work-dropdown {
     position: absolute;
@@ -81,16 +676,19 @@
     z-index: 9999;
 }
 
+/* Display dropdown items vertically when open */
 .work-menu[open] .work-dropdown {
     display: flex;
     flex-direction: column;
     gap: 0;
 }
 
+/* Hide dropdown when closed */
 .work-menu:not([open]) .work-dropdown {
     display: none;
 }
 
+/* Dropdown item text and spacing */
 .work-dropdown a {
     display: block;
     padding: 14px 20px;
@@ -101,16 +699,25 @@
     transition: background 0.2s;
 }
 
+/* Dropdown item hover appearance */
 .work-dropdown a:hover {
     background: #292929;
     color: var(--text);
 }
 
+/* Divider below the All Work link */
 .work-dropdown a:first-child {
     border-bottom: 1px solid #333333;
 }
 
+
+/* --------------------------------------------------
+   11.3 MOBILE DROPDOWN SETTINGS
+   Prevents the dropdown from extending off-screen.
+   -------------------------------------------------- */
+
 @media (max-width: 650px) {
+
     .work-menu {
         position: static;
     }
@@ -126,11 +733,21 @@
         white-space: normal;
     }
 }
-/* Minimalist portfolio arrows */
 
+
+/* ==================================================
+   12. PORTFOLIO ARROWS
+
+   Controls the small directional arrows used beside
+   project or category titles.
+   ================================================== */
+
+/* Vertically align arrow with project title */
 .tile h3 {
     align-items: center;
 }
+
+/* EDIT HERE: Arrow dimensions and animation speed */
 
 .project-arrow {
     display: inline-block;
@@ -139,26 +756,63 @@
     flex-shrink: 0;
     vertical-align: middle;
     color: var(--muted);
-    transition: transform 0.25s ease, color 0.25s ease;
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease;
 }
 
+/* Move arrow diagonally on hover */
 .tile:hover .project-arrow {
     transform: translate(3px, -3px);
     color: var(--text);
 }
-/* Homepage hero artwork */
+
+
+/* ==================================================
+   13. HOMEPAGE HERO ARTWORK OVERRIDE
+
+   Current image-based hero artwork settings.
+   These override the original aspect ratios in
+   Sections 04 and 10.
+   ================================================== */
+
+/* EDIT HERE: Current hero artwork proportions
+   2048 / 1245 corresponds to the image dimensions.
+
+   This currently applies to desktop and mobile.
+*/
 
 .hero-art {
     aspect-ratio: 2048 / 1245;
     height: auto;
 }
 
+/* Display hero image at full container width
+   while preserving its natural proportions. */
+
 .hero-art img {
     display: block;
     width: 100%;
     height: auto;
 }
-/* Portfolio cover images */
+
+
+/* ==================================================
+   14. PORTFOLIO COVER IMAGES
+   ================================================== */
+
+/* Fill the project cover container with an image.
+
+   object-fit: cover
+   Fills the frame while preserving image proportions.
+   Some parts of the image may be cropped.
+
+   object-fit: contain
+   Displays the entire image but may leave empty space.
+
+   object-position: center
+   Keeps the centre of the image visible.
+*/
 
 .art img {
     position: absolute;
@@ -169,13 +823,31 @@
     object-fit: cover;
     object-position: center;
     transition: transform 0.5s ease;
-}/* Individual cover image positioning */
+}
+
+
+/* --------------------------------------------------
+   14.1 PROJECT COVER HOVER EFFECT
+   -------------------------------------------------- */
+
+/* EDIT HERE: Image zoom intensity
+   1.03 = 3% enlargement
+   1.05 = 5% enlargement
+   1.00 = no enlargement
+*/
 
 .tile:hover .art img {
     transform: scale(1.03);
 }
 
-/* Image download deterrents */
+
+/* --------------------------------------------------
+   14.2 IMAGE DOWNLOAD DETERRENTS
+
+   Discourages casual image dragging and selection.
+   Does not completely prevent image downloading,
+   screenshots or access to original image files.
+   -------------------------------------------------- */
 
 img {
     -webkit-user-drag: none;
@@ -183,18 +855,41 @@ img {
     -webkit-user-select: none;
     user-select: none;
 }
-/* Interior portfolio pages */
+
+
+/* ==================================================
+   15. INTERIOR PORTFOLIO PAGES & FILTERS
+
+   Used by:
+   - architecture.html
+   - project-management.html
+   - digital-innovation.html
+   - creative-work.html
+
+   Applies wherever these classes are used.
+   ================================================== */
+
+
+/* --------------------------------------------------
+   15.1 PORTFOLIO PAGE INTRODUCTION
+   -------------------------------------------------- */
+
+/* EDIT HERE: Spacing above and below page heading */
 
 .portfolio-intro {
     padding: 90px 0 50px;
     border-bottom: 1px solid var(--line);
 }
 
+/* EDIT HERE: Interior page heading size
+   For example, "Architecture." */
+
 .portfolio-intro h1 {
     font-size: clamp(46px, 7vw, 100px);
     margin: 24px 0 0;
 }
 
+/* Optional page introduction paragraph */
 .portfolio-description {
     color: var(--muted);
     font-size: 16px;
@@ -202,12 +897,25 @@ img {
     max-width: 850px;
 }
 
+/* Gallery section spacing */
 .portfolio-gallery {
     padding: 35px 0 90px;
 }
 
-/* Project category filters */
 
+/* --------------------------------------------------
+   15.2 PROJECT CATEGORY FILTERS
+
+   Controls the appearance of:
+   All Projects
+   Architectural Design
+   Technical Documentation
+   Hands-on & Fabrication
+
+   Filtering functionality is handled by script.js.
+   -------------------------------------------------- */
+
+/* Filter button layout and spacing */
 .project-filters {
     display: flex;
     flex-wrap: wrap;
@@ -215,6 +923,7 @@ img {
     margin-bottom: 40px;
 }
 
+/* Default filter button appearance */
 .filter-button {
     appearance: none;
     background: transparent;
@@ -228,34 +937,49 @@ img {
     transition: color 0.2s ease;
 }
 
+/* Filter button hover colour */
 .filter-button:hover {
     color: var(--text);
 }
 
+/* Selected filter with underline */
 .filter-button.active {
     color: var(--text);
     border-bottom-color: var(--text);
 }
 
+/* Keyboard navigation accessibility */
 .filter-button:focus-visible {
     outline: 1px solid var(--text);
     outline-offset: 4px;
 }
 
-/* Project gallery */
 
+/* --------------------------------------------------
+   15.3 PROJECT GALLERY
+   -------------------------------------------------- */
+
+/* Hide projects excluded by the selected filter */
 .project-card[hidden] {
     display: none;
 }
 
+/* Background for projects without cover images */
 .project-placeholder {
     background: #222222;
 }
 
+/* Project title line spacing */
 .project-card h3 {
     line-height: 1.4;
 }
 
+
+/* --------------------------------------------------
+   15.4 BACK NAVIGATION
+   -------------------------------------------------- */
+
+/* Back to all work link */
 .back-link {
     display: inline-block;
     margin-top: 65px;
@@ -267,34 +991,65 @@ img {
     color: var(--text);
 }
 
-/* Current navigation page */
+
+/* --------------------------------------------------
+   15.5 CURRENT NAVIGATION PAGE
+
+   Highlights the current page in the Work dropdown.
+   Uses aria-current="page" in the HTML.
+   -------------------------------------------------- */
 
 .work-dropdown a[aria-current="page"] {
     color: var(--text);
     background: #292929;
 }
 
-/* Mobile portfolio pages */
+
+/* ==================================================
+   16. MOBILE PORTFOLIO PAGES
+
+   Additional mobile settings for interior pages.
+   Applies to screens 650px wide or smaller.
+   ================================================== */
 
 @media (max-width: 650px) {
+
+    /* Reduce space around page heading */
     .portfolio-intro {
         padding: 65px 0 35px;
     }
 
+    /* Reduce gallery section spacing */
     .portfolio-gallery {
         padding: 25px 0 60px;
     }
 
+    /* Reduce spacing between category filters */
     .project-filters {
         gap: 10px 20px;
         margin-bottom: 30px;
     }
 
+    /* Smaller filter button text */
     .filter-button {
         font-size: 13px;
     }
 
+    /* Reduce space above Back to all work link */
     .back-link {
         margin-top: 40px;
     }
 }
+
+
+/* ==================================================
+   END OF CURRENT STYLESHEET
+
+   Future additions:
+
+   17. Individual Project Page Layout
+   18. Project Information & Metadata
+   19. Architectural Drawing & Image Galleries
+   20. Previous / Next Project Navigation
+   21. Individual Project Mobile Settings
+   ================================================== */
