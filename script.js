@@ -1,48 +1,264 @@
-// Reveal portfolio cards as they enter the viewport. Content stays visible without JS.
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-  }), {threshold: 0.1});
-  document.querySelectorAll('.tile').forEach(tile => { tile.classList.add('reveal'); observer.observe(tile); });
+
+/* ==================================================
+   RL ARCHITECTURE — MAIN JAVASCRIPT
+   Personal Portfolio Website
+
+   CONTENTS
+   --------------------------------------------------
+   01. Scroll Reveal Animations
+   02. Image Download Deterrents
+   03. Project Category Filtering
+
+   EDITING NOTES
+   --------------------------------------------------
+   - HTML controls website content and structure.
+   - CSS controls appearance and layout.
+   - JavaScript controls interactive behaviour.
+   - Comments do not affect website functionality.
+   - Class names must match the HTML and CSS files.
+   ================================================== */
+
+
+/* ==================================================
+   01. SCROLL REVEAL ANIMATIONS
+
+   Gradually reveals portfolio cards as they enter
+   the visitor's visible screen area.
+
+   Works together with Section 09 of style.css.
+
+   Accessibility:
+   Animations are disabled when visitors have enabled
+   reduced motion in their device settings.
+
+   Content remains visible if JavaScript is disabled.
+   ================================================== */
+
+
+/* Check whether the browser supports scroll detection
+   and whether the visitor allows animations. */
+
+if (
+    'IntersectionObserver' in window &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+
+    /* Create an observer to detect when project cards
+       enter the visible area of the screen. */
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            /* Reveal the card when it enters the screen. */
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add('visible');
+
+                /* Stop observing after the first reveal.
+                   This prevents repeated animations. */
+
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+
+        /* EDIT HERE: Animation trigger point
+
+           0.1 = approximately 10% of the card visible
+           0.3 = approximately 30% of the card visible
+           0.5 = approximately 50% of the card visible
+
+           Lower values trigger the animation earlier.
+        */
+
+        threshold: 0.1
+
+    });
+
+
+    /* Apply scroll animations to all elements
+       using the "tile" class. */
+
+    document.querySelectorAll('.tile').forEach(tile => {
+
+        tile.classList.add('reveal');
+
+        observer.observe(tile);
+
+    });
+
 }
-/* Discourage image downloading */
+
+
+/* ==================================================
+   02. IMAGE DOWNLOAD DETERRENTS
+
+   Discourages visitors from casually downloading
+   or dragging portfolio images.
+
+   Applies to all images across the website.
+
+   IMPORTANT:
+   These functions do not provide complete copyright
+   protection. Images can still be accessed through
+   browser developer tools or screenshots.
+
+   Additional image selection and dragging settings
+   are located in Section 14.2 of style.css.
+   ================================================== */
+
+
+/* --------------------------------------------------
+   02.1 DISABLE IMAGE RIGHT-CLICK MENU
+
+   Prevents the standard browser context menu
+   when a visitor right-clicks an image.
+
+   Right-clicking other website content is unaffected.
+   -------------------------------------------------- */
 
 document.addEventListener('contextmenu', function(event) {
+
     if (event.target.closest('img')) {
+
         event.preventDefault();
+
     }
+
 });
 
+
+/* --------------------------------------------------
+   02.2 DISABLE IMAGE DRAGGING
+
+   Prevents visitors from dragging an image
+   directly from the website.
+   -------------------------------------------------- */
+
 document.addEventListener('dragstart', function(event) {
+
     if (event.target.closest('img')) {
+
         event.preventDefault();
+
     }
+
 });
-/* Portfolio project filtering */
+
+
+/* ==================================================
+   03. PROJECT CATEGORY FILTERING
+
+   Allows visitors to filter projects by category.
+
+   Currently used on the Architecture page.
+
+   This function can also support future portfolio
+   pages that use the same HTML class structure.
+
+   HTML CONNECTIONS
+   --------------------------------------------------
+   .portfolio-gallery = gallery container
+   .filter-button     = category selection button
+   .project-card      = individual project
+   data-filter        = category selected by visitor
+   data-category      = category assigned to project
+
+   ARCHITECTURE CATEGORIES
+   --------------------------------------------------
+   all         = All Projects
+   design      = Architectural Design
+   technical   = Technical Documentation
+   exploration = Hands-on & Fabrication
+
+   Visual styling is controlled by Sections 15.2
+   and 15.3 of style.css.
+   ================================================== */
+
+
+/* Find each portfolio gallery on the current page.
+   Each gallery is handled independently. */
 
 document.querySelectorAll('.portfolio-gallery').forEach(function(gallery) {
 
+
+    /* --------------------------------------------------
+       03.1 IDENTIFY FILTER BUTTONS AND PROJECT CARDS
+       -------------------------------------------------- */
+
     const filterButtons = gallery.querySelectorAll('.filter-button');
+
     const projectCards = gallery.querySelectorAll('.project-card');
+
+
+    /* --------------------------------------------------
+       03.2 DETECT FILTER SELECTION
+       Runs whenever a visitor clicks a category button.
+       -------------------------------------------------- */
 
     filterButtons.forEach(function(button) {
 
         button.addEventListener('click', function() {
 
+
+            /* Read the selected category from the
+               button's data-filter attribute. */
+
             const selectedCategory = button.dataset.filter;
 
+
+            /* ------------------------------------------
+               03.3 UPDATE ACTIVE FILTER APPEARANCE
+
+               Remove the active state from all buttons,
+               then activate the selected button.
+
+               CSS controls the underline and text colour.
+               ------------------------------------------ */
+
             filterButtons.forEach(function(item) {
+
                 item.classList.remove('active');
+
+                /* Accessibility: mark button as inactive. */
+
                 item.setAttribute('aria-pressed', 'false');
+
             });
 
+
+            /* Highlight the selected category button. */
+
             button.classList.add('active');
+
+            /* Accessibility: mark button as selected. */
+
             button.setAttribute('aria-pressed', 'true');
+
+
+            /* ------------------------------------------
+               03.4 SHOW OR HIDE PROJECT CARDS
+
+               If "all" is selected, show every project.
+
+               Otherwise, show only projects whose
+               data-category matches the selected filter.
+
+               The original HTML project order is preserved.
+               ------------------------------------------ */
 
             projectCards.forEach(function(card) {
 
                 const matches = selectedCategory === 'all' ||
                     card.dataset.category === selectedCategory;
+
+
+                /* Matching project = visible
+                   Non-matching project = hidden */
 
                 card.hidden = !matches;
 
@@ -53,3 +269,17 @@ document.querySelectorAll('.portfolio-gallery').forEach(function(gallery) {
     });
 
 });
+
+
+/* ==================================================
+   END OF CURRENT JAVASCRIPT
+
+   Potential future additions:
+
+   04. Individual Project Image Galleries
+   05. Fullscreen Image Viewer
+   06. Architectural Drawing Zoom
+   07. Additional Interactive Features
+
+   Add these only when required.
+   ================================================== */
