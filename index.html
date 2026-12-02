@@ -1,23 +1,495 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Rachel Low — a personal portfolio exploring architecture, project delivery and digital innovation."><title>RL Architecture — Beyond Architecture</title><link rel="stylesheet" href="style.css?v=10"><script src="script.js" defer></script></head><body>
-<header class="header wrap"><a class="brand" href="#home" aria-label="RL Architecture home"><img src="assets/logo.webp" alt="RL Architecture"></a><nav aria-label="Main navigation">
-<details class="work-menu">
-    <summary>Work <span class="nav-chevron" aria-hidden="true"></span></summary>
-    <div class="work-dropdown">
-        <a href="#work">All Work</a>
-        <a href="architecture.html">Architecture</a>
-        <a href="project-management.html">Project &amp; Building Management</a>
-        <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
-        <a href="creative-work.html">Creating with Love</a>
-       </div>
-</details>
-<a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-<main id="home"><section class="hero wrap"><p class="eyebrow">Rachel Low / Personal portfolio</p><h1>Beyond<br>Architecture.</h1><p class="subtitle">Architecture · Project Management · Digital Innovation</p><div class="hero-art">
-    <img src="assets/hero-kowloon-v2.webp" alt="Kowloon City 2.0 — Architectural sectional illustration">
-</div><div class="hero-caption"><span>Design. Delivery. Discovery.</span><a href="#work" aria-label="Explore work">↓</a></div></section>
-<section class="intro wrap" id="about"><p class="eyebrow">About me</p><h2>An evolving journey through the built environment.</h2><p>I hold a Master of Architecture from RMIT University and have nearly five years of experience across residential and mixed-use developments. My portfolio brings together architectural design, building operations, project coordination and ongoing explorations in digital technology.</p></section>
-<section class="work wrap" id="work"><div class="section-heading"><h2>Explore my work.</h2><span class="eyebrow">01 — 04</span></div><div class="grid">
-<a class="tile" href="architecture.html"><div class="art a"><img src="assets/multiscale-learning-village.webp" alt="Multiscale Learning Village" draggable="false"></div><p class="eyebrow">Design & exploration</p><h3>Architecture <span><svg class="project-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></span></h3><p>Academic projects, technical documentation and hands-on work.</p></a>
-<a class="tile" href="project-management.html"><div class="art b"><img src="assets/aurora-melbourne-central.webp" alt="Aurora Melbourne Central" draggable="false"></div><p class="eyebrow">Professional experience</p><h3>Project & Building Management <span><svg class="project-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></span></h3><p>Construction handover, defect rectification and building operations.</p></a>
-<a class="tile" href="digital-innovation.html"><div class="art c"><img src="assets/faikauthenticity.webp" alt="FaikAuthenticity" draggable="false"></div><p class="eyebrow">Ongoing explorations</p><h3>AI &amp; Digital Innovation <span><svg class="project-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></span></h3><p>Exploring digital modelling, automation and project workflows.</p></a>
-<a class="tile" href="creative-work.html"><div class="art d"><img src="assets/kopi-and-kaya.webp" alt="Kopi and Kaya" draggable="false"></div><p class="eyebrow">Personal collection</p><h3>Creating with Love <span><svg class="project-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></span></h3><p>Paintings created for friends.</p></a>
-</div></section></main><footer id="contact" class="footer wrap"><h2>Always exploring.</h2><p>Sydney, Australia</p><a href="https://www.linkedin.com/in/racheljhlow/">LinkedIn <svg class="project-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a><div class="footnote">© 2026 Rachel Low · Personal portfolio</div></footer></body></html>
+
+<!doctype html>
+<html lang="en">
+
+<!-- ==================================================
+     01. PAGE SETTINGS
+
+     Controls the browser tab title, page description,
+     stylesheet and JavaScript connections.
+     ================================================== -->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <!-- Website description for search engines -->
+    <meta name="description" content="Rachel Low — a personal portfolio exploring architecture, project delivery and digital innovation.">
+
+    <!-- Browser tab title -->
+    <title>RL Architecture — Beyond Architecture</title>
+
+    <!-- Connects to the website's visual styling -->
+    <link rel="stylesheet" href="style.css?v=10">
+
+    <!-- Connects to interactive website functions -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+
+<!-- ==================================================
+     02. HEADER & NAVIGATION
+
+     Contains the website logo and main navigation.
+     Keep this consistent across all website pages.
+
+     Styling: Sections 03 and 11 of style.css.
+     ================================================== -->
+
+<header class="header wrap">
+
+    <!-- Website logo: clicking returns to the home section -->
+    <a class="brand" href="#home" aria-label="RL Architecture home">
+        <img src="assets/logo.webp" alt="RL Architecture">
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <!-- ==========================================
+             02.1 WORK DROPDOWN MENU
+
+             Uses native HTML details and summary.
+             JavaScript is not required to open or close it.
+
+             EDIT HERE:
+             Add, remove or rearrange portfolio categories.
+             ========================================== -->
+
+        <details class="work-menu">
+
+            <!-- Work label and CSS-generated chevron -->
+            <summary>
+                Work <span class="nav-chevron" aria-hidden="true"></span>
+            </summary>
+
+            <!-- Dropdown navigation links -->
+            <div class="work-dropdown">
+                <a href="#work">All Work</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="project-management.html">Project &amp; Building Management</a>
+                <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
+                <a href="creative-work.html">Creating with Love</a>
+            </div>
+
+        </details>
+
+        <!-- Links to sections within the homepage -->
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<!-- ==================================================
+     03. MAIN PAGE CONTENT
+
+     Contains the hero, personal introduction
+     and selected portfolio categories.
+
+     id="home" allows the website logo to link here.
+     ================================================== -->
+
+<main id="home">
+
+
+    <!-- ==============================================
+         04. HOMEPAGE HERO
+
+         The first section visitors see.
+
+         Styling:
+         Section 04 of style.css — heading and spacing
+         Section 13 of style.css — artwork proportions
+         ============================================== -->
+
+    <section class="hero wrap">
+
+        <!-- Small introductory label -->
+        <p class="eyebrow">Rachel Low / Personal portfolio</p>
+
+
+        <!-- EDIT HERE: Main website heading
+             The br element creates a deliberate line break. -->
+
+        <h1>Beyond<br>Architecture.</h1>
+
+
+        <!-- EDIT HERE: Professional focus areas -->
+
+        <p class="subtitle">Architecture · Project Management · Digital Innovation</p>
+
+
+        <!-- ==========================================
+             04.1 HERO ARTWORK
+
+             EDIT HERE:
+             Change img src to replace the hero image.
+             Update alt text to describe the new image.
+
+             Image dimensions and proportions are
+             controlled by Section 13 of style.css.
+             ========================================== -->
+
+        <div class="hero-art">
+            <img src="assets/hero-kowloon-v2.webp" alt="Kowloon City 2.0 — Architectural sectional illustration">
+        </div>
+
+
+        <!-- ==========================================
+             04.2 HERO CAPTION
+
+             Includes the short design statement
+             and a downward link to Selected Work.
+             ========================================== -->
+
+        <div class="hero-caption">
+
+            <!-- EDIT HERE: Artwork caption -->
+            <span>Design. Delivery. Discovery.</span>
+
+            <!-- Scroll down to the work section -->
+            <a href="#work" aria-label="Explore work">↓</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================================
+         05. ABOUT ME
+
+         Personal and professional introduction.
+
+         id="about" connects this section to the
+         About link in the main navigation.
+
+         Styling: Section 05 of style.css.
+         ============================================== -->
+
+    <section class="intro wrap" id="about">
+
+        <!-- Section label -->
+        <p class="eyebrow">About me</p>
+
+        <!-- EDIT HERE: Personal introduction heading -->
+        <h2>An evolving journey through the built environment.</h2>
+
+        <!-- EDIT HERE: Professional biography
+             Update qualifications, experience and
+             career focus as your career develops. -->
+
+        <p>I hold a Master of Architecture from RMIT University and have nearly five years of experience across residential and mixed-use developments. My portfolio brings together architectural design, building operations, project coordination and ongoing explorations in digital technology.</p>
+
+    </section>
+
+
+    <!-- ==============================================
+         06. SELECTED WORK
+
+         Displays the four main portfolio categories.
+
+         id="work" connects this section to:
+         - All Work in the navigation menu
+         - Hero downward arrow
+         - Back to all work links on other pages
+
+         Styling: Sections 06, 12 and 14 of style.css.
+         ============================================== -->
+
+    <section class="work wrap" id="work">
+
+
+        <!-- ==========================================
+             06.1 SECTION HEADING
+             ========================================== -->
+
+        <div class="section-heading">
+
+            <h2>Explore my work.</h2>
+
+            <!-- Update this range if categories are added -->
+            <span class="eyebrow">01 — 04</span>
+
+        </div>
+
+
+        <!-- ==========================================
+             06.2 PORTFOLIO CATEGORY GRID
+
+             Desktop: Two columns
+             Mobile: One column
+
+             EDITING GUIDE:
+             - Move an entire tile to reorder categories.
+             - Change href to update the destination page.
+             - Change img src to replace a cover image.
+             - Change img alt to describe the image.
+             - Change eyebrow text to update the label.
+             - Change h3 text to rename the category.
+             - Change the final paragraph for descriptions.
+
+             Each entire tile is a clickable link.
+
+             The SVG inside each heading creates the
+             diagonal arrow beside the category title.
+             ========================================== -->
+
+        <div class="grid">
+
+
+            <!-- ======================================
+                 CATEGORY 01: ARCHITECTURE
+
+                 Destination: architecture.html
+                 Cover: Multiscale Learning Village
+                 ====================================== -->
+
+            <a class="tile" href="architecture.html">
+
+                <!-- Category cover image -->
+                <div class="art a">
+                    <img src="assets/multiscale-learning-village.webp" alt="Multiscale Learning Village" draggable="false">
+                </div>
+
+                <!-- Category label -->
+                <p class="eyebrow">Design &amp; exploration</p>
+
+                <!-- Category title and diagonal arrow -->
+                <h3>
+                    Architecture
+                    <span>
+                        <svg class="project-arrow"
+                             width="18"
+                             height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;"
+                             aria-hidden="true">
+                            <path d="M5 19L19 5M5 5H19V19"/>
+                        </svg>
+                    </span>
+                </h3>
+
+                <!-- Category description -->
+                <p>Academic projects, technical documentation and hands-on work.</p>
+
+            </a>
+
+
+            <!-- ======================================
+                 CATEGORY 02:
+                 PROJECT & BUILDING MANAGEMENT
+
+                 Destination: project-management.html
+                 Cover: Aurora Melbourne Central
+                 ====================================== -->
+
+            <a class="tile" href="project-management.html">
+
+                <!-- Category cover image -->
+                <div class="art b">
+                    <img src="assets/aurora-melbourne-central.webp" alt="Aurora Melbourne Central" draggable="false">
+                </div>
+
+                <!-- Category label -->
+                <p class="eyebrow">Professional experience</p>
+
+                <!-- Category title and diagonal arrow -->
+                <h3>
+                    Project &amp; Building Management
+                    <span>
+                        <svg class="project-arrow"
+                             width="18"
+                             height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;"
+                             aria-hidden="true">
+                            <path d="M5 19L19 5M5 5H19V19"/>
+                        </svg>
+                    </span>
+                </h3>
+
+                <!-- Category description -->
+                <p>Construction handover, defect rectification and building operations.</p>
+
+            </a>
+
+
+            <!-- ======================================
+                 CATEGORY 03: AI & DIGITAL INNOVATION
+
+                 Destination: digital-innovation.html
+                 Cover: Fake Authenticity
+
+                 Note:
+                 The actual image filename is
+                 faikauthenticity.webp.
+                 Retain this filename unless renamed
+                 in the assets folder.
+                 ====================================== -->
+
+            <a class="tile" href="digital-innovation.html">
+
+                <!-- Category cover image -->
+                <div class="art c">
+                    <img src="assets/faikauthenticity.webp" alt="FaikAuthenticity" draggable="false">
+                </div>
+
+                <!-- Category label -->
+                <p class="eyebrow">Ongoing explorations</p>
+
+                <!-- Category title and diagonal arrow -->
+                <h3>
+                    AI &amp; Digital Innovation
+                    <span>
+                        <svg class="project-arrow"
+                             width="18"
+                             height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;"
+                             aria-hidden="true">
+                            <path d="M5 19L19 5M5 5H19V19"/>
+                        </svg>
+                    </span>
+                </h3>
+
+                <!-- Category description -->
+                <p>Exploring digital modelling, automation and project workflows.</p>
+
+            </a>
+
+
+            <!-- ======================================
+                 CATEGORY 04: CREATING WITH LOVE
+
+                 Destination: creative-work.html
+                 Cover: Kopi and Kaya
+                 ====================================== -->
+
+            <a class="tile" href="creative-work.html">
+
+                <!-- Category cover image -->
+                <div class="art d">
+                    <img src="assets/kopi-and-kaya.webp" alt="Kopi and Kaya" draggable="false">
+                </div>
+
+                <!-- Category label -->
+                <p class="eyebrow">Personal collection</p>
+
+                <!-- Category title and diagonal arrow -->
+                <h3>
+                    Creating with Love
+                    <span>
+                        <svg class="project-arrow"
+                             width="18"
+                             height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;"
+                             aria-hidden="true">
+                            <path d="M5 19L19 5M5 5H19V19"/>
+                        </svg>
+                    </span>
+                </h3>
+
+                <!-- Category description -->
+                <p>Paintings created for friends.</p>
+
+            </a>
+
+
+        </div>
+
+        <!-- END OF PORTFOLIO CATEGORY GRID -->
+
+    </section>
+
+</main>
+
+<!-- END OF MAIN PAGE CONTENT -->
+
+
+<!-- ==================================================
+     07. FOOTER & CONTACT
+
+     Contains the closing statement, current location,
+     professional profile and copyright information.
+
+     id="contact" connects this section to the
+     Contact link in the main navigation.
+
+     Styling: Section 07 of style.css.
+
+     Keep the footer consistent across website pages.
+     ================================================== -->
+
+<footer id="contact" class="footer wrap">
+
+
+    <!-- EDIT HERE: Closing statement -->
+    <h2>Always exploring.</h2>
+
+
+    <!-- EDIT HERE: Current location -->
+    <p>Sydney, Australia</p>
+
+
+    <!-- ==============================================
+         07.1 PROFESSIONAL PROFILE
+
+         Update href if your LinkedIn URL changes.
+         The SVG creates the diagonal external link arrow.
+         ============================================== -->
+
+    <a href="https://www.linkedin.com/in/racheljhlow/">
+
+        LinkedIn
+
+        <svg class="project-arrow"
+             width="18"
+             height="18"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;"
+             aria-hidden="true">
+            <path d="M5 19L19 5M5 5H19V19"/>
+        </svg>
+
+    </a>
+
+
+    <!-- ==============================================
+         07.2 COPYRIGHT INFORMATION
+
+         Update the year when required.
+         ============================================== -->
+
+    <div class="footnote">
+        © 2026 Rachel Low · Personal portfolio
+    </div>
+
+</footer>
+
+
+<!-- ==================================================
+     END OF HOMEPAGE
+     ================================================== -->
+
+</body>
+</html>
