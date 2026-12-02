@@ -9,13 +9,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+
     <meta name="description" content="Multiscale Learning Village: a collaborative educational architecture project at RMIT University, 2019.">
 
     <title>Multiscale Learning Village | RL Architecture</title>
 
-    <!-- Shared stylesheet and JavaScript -->
-
-    <link rel="stylesheet" href="style.css?v=25">
+    <link rel="stylesheet" href="style.css?v=29">
     <script src="script.js?v=18" defer></script>
 </head>
 
@@ -23,22 +22,16 @@
 
 
 <!-- ==================================================
-     02. HEADER & NAVIGATION
-
-     Shared navigation across all portfolio pages.
+     02. SHARED HEADER & NAVIGATION
      ================================================== -->
 
 <header class="header wrap">
-
-    <!-- Website logo -->
 
     <a class="brand" href="index.html" aria-label="RL Architecture home">
         <img src="assets/logo.webp" alt="RL Architecture">
     </a>
 
     <nav aria-label="Main navigation">
-
-        <!-- Work dropdown menu -->
 
         <details class="work-menu">
 
@@ -74,21 +67,15 @@
     <!-- ==============================================
          03. PROJECT TITLE & INFORMATION
 
-         EDIT HERE:
-         Project name, studio, location, year,
-         collaborative credits and academic awards.
-
-         Typography:
-         Sections 17, 18 and 25 of style.css.
+         Standard information order:
+         Title, project information, recognition,
+         collaboration credits.
          ============================================== -->
 
     <section class="case-header">
 
 
-        <!-- Back to Architecture gallery
-
-             SVG arrow ensures consistent alignment
-             across desktop and mobile devices. -->
+        <!-- Back to Architecture gallery -->
 
         <a class="case-breadcrumb" href="architecture.html">
 
@@ -113,33 +100,15 @@
         <h1>Multiscale Learning Village.</h1>
 
 
-        <!-- Primary project information
-
-             Dedicated class controls compact
-             responsive typography on mobile. -->
+        <!-- Primary project information -->
 
         <p class="case-meta case-project-info">
             RMIT Urban High School Campus &middot; Arden-Macaulay, VIC &middot; 2019
         </p>
 
 
-        <!-- Collaborative project credits
-
-             Smaller typography than the main
-             project information. -->
-
-        <p class="case-meta case-credit">
-            Collaborative project with Roman Tay &amp; Priscilla Langi
-        </p>
-
-
         <!-- Project awards and recognition
-
-             All award entries use identical
-             font size, weight and colour.
-
-             Integrated with the project information
-             without a separate vertical border. -->
+             Both entries use regular font weight. -->
 
         <div class="case-awards">
 
@@ -149,20 +118,22 @@
 
         </div>
 
+
+        <!-- Collaborative project credits
+             Displayed in italics after recognition. -->
+
+        <p class="case-meta case-credit">
+            Collaborative project with Roman Tay &amp; Priscilla Langi
+        </p>
+
     </section>
 
 
     <!-- ==============================================
          03.1 PROJECT INTRODUCTION
 
-         Introduces the architectural concept before
-         the hero image and project film.
-
-         A horizontal divider separates project
-         credentials from the design narrative.
-
-         Styling: Sections 22.2, 24.1 and 25
-         of style.css.
+         Horizontal divider separates credentials
+         from the architectural narrative.
          ============================================== -->
 
     <div class="case-narrative case-opening">
@@ -183,12 +154,9 @@
          Slide 02: Project film
 
          Automatic transition after six seconds.
-         Visitors can also switch slides manually.
+         Stops on the film to avoid interrupting playback.
 
-         The slideshow stops automatically on the
-         film to avoid interrupting video playback.
-
-         Styling: Sections 23 and 24 of style.css.
+         Styling: Section 23 of style.css.
          Functionality: Section 05 of script.js.
          ============================================== -->
 
@@ -197,16 +165,7 @@
         <div class="case-hero-frame">
 
 
-            <!-- ======================================
-                 SLIDE 01: MASTERPLAN PERSPECTIVE
-
-                 First visual displayed when the
-                 project page opens.
-
-                 EDIT HERE:
-                 Update both href and img src if
-                 replacing the hero image.
-                 ====================================== -->
+            <!-- SLIDE 01: MASTERPLAN PERSPECTIVE -->
 
             <div class="case-hero-slide is-active">
 
@@ -225,16 +184,7 @@
             </div>
 
 
-            <!-- ======================================
-                 SLIDE 02: PROJECT FILM
-
-                 YouTube video loads when this
-                 slide becomes active.
-
-                 EDIT HERE:
-                 Replace the YouTube video ID
-                 if the original film changes.
-                 ====================================== -->
+            <!-- SLIDE 02: PROJECT FILM -->
 
             <div class="case-hero-slide" hidden>
 
@@ -252,18 +202,12 @@
 
         <!-- ==========================================
              04.1 SLIDESHOW NAVIGATION
-
-             SVG arrows prevent emoji rendering
-             and ensure consistent alignment.
-
-             Keep existing button classes because
-             script.js uses them to change slides.
              ========================================== -->
 
         <div class="case-hero-controls">
 
 
-            <!-- Previous slide arrow -->
+            <!-- Previous slide -->
 
             <button type="button"
                     class="case-hero-prev"
@@ -302,7 +246,7 @@
             </div>
 
 
-            <!-- Next slide arrow -->
+            <!-- Next slide -->
 
             <button type="button"
                     class="case-hero-next"
@@ -324,12 +268,6 @@
 
         <!-- ==========================================
              04.2 SLIDE CAPTION & EXTERNAL VIDEO LINK
-
-             Caption changes automatically with
-             the selected slideshow image.
-
-             SVG external link arrow prevents the
-             blue emoji appearance on iPhones.
              ========================================== -->
 
         <div class="case-film-caption">
@@ -363,27 +301,23 @@
     <!-- ==============================================
          05. PROJECT NARRATIVE & IMAGE COMPOSITION
 
-         Image sequence and relative proportions are
-         based on the original Webnode portfolio.
+         Original Webnode image compositions.
 
          EDITING GUIDE:
-         - case-narrative = project text section
-         - case-figure = individual image
-         - case-image-link = clickable image enlargement
+         case-narrative = project text section
+         case-figure = individual architectural image
+         case-image-link = clickable image enlargement
 
-         When replacing an image, update both the
-         href and img src to the new image path.
-
-         Styling: Sections 22 and 25 of style.css.
+         Update both href and img src when replacing
+         an architectural image.
          ============================================== -->
 
-    <section class="case-composition" aria-label="Project narrative and drawings">
+    <section class="case-composition"
+             aria-label="Project narrative and drawings">
 
 
         <!-- ==========================================
              05.1 DESIGN APPROACH
-
-             Original description and learning taxonomy.
              ========================================== -->
 
         <div class="case-narrative">
@@ -397,7 +331,7 @@
         </div>
 
 
-        <!-- FULL-WIDTH TAXONOMY OF LEARNING MODES -->
+        <!-- FULL-WIDTH LEARNING TAXONOMY -->
 
         <figure class="case-figure">
 
@@ -420,9 +354,6 @@
 
         <!-- ==========================================
              05.2 CIVIC VALUE & COMMUNITY
-
-             Original description followed by the
-             architectural floor plan and long section.
              ========================================== -->
 
         <div class="case-narrative">
@@ -481,19 +412,10 @@
         <!-- ==========================================
              06. ARCHITECTURAL RENDER GALLERY
 
-             Desktop: 4 columns, 2 rows
-             Mobile: 4 columns, 2 rows
-
-             Retains the eight-image arrangement
-             of the original Webnode portfolio.
+             Desktop: Four columns, two rows.
+             Mobile: Four columns, two rows.
 
              Each image can be enlarged individually.
-
-             EDIT HERE:
-             Move complete figures to reorder images.
-
-             Styling: Sections 22.4, 22.6 and 25.5
-             of style.css.
              ========================================== -->
 
         <div class="case-render-grid">
@@ -668,13 +590,9 @@
 
         </div>
 
-        <!-- END OF RENDER GALLERY -->
-
 
         <!-- ==========================================
              07. DESIGN PHILOSOPHY
-
-             Original concluding project description.
              ========================================== -->
 
         <div class="case-narrative">
@@ -691,34 +609,19 @@
         <!-- ==========================================
              08. DESIGN DEVELOPMENT & RESEARCH
 
-             Original asymmetrical Webnode composition.
+             LEFT:
+             Two stacked landscape design boards.
 
-             LEFT COLUMN:
-             - Three preliminary design ideas
-             - Design development iterations
+             RIGHT:
+             One vertical research board.
 
-             RIGHT COLUMN:
-             - Vertical research board
-
-             Column widths are controlled by CSS
-             to align the top and bottom edges
-             without distorting the original images.
-
-             Desktop and mobile retain the same
-             two-column architectural composition.
-
-             All images remain individually expandable.
-
-             Styling: Sections 22.5, 22.6 and 25.6
-             of style.css.
+             Same composition on desktop and mobile.
              ========================================== -->
 
         <div class="case-research-composition">
 
 
-            <!-- ======================================
-                 LEFT COLUMN: TWO STACKED IMAGES
-                 ====================================== -->
+            <!-- LEFT COLUMN -->
 
             <div class="case-research-stack">
 
@@ -767,9 +670,7 @@
             </div>
 
 
-            <!-- ======================================
-                 RIGHT COLUMN: VERTICAL RESEARCH BOARD
-                 ====================================== -->
+            <!-- RIGHT COLUMN: VERTICAL RESEARCH BOARD -->
 
             <figure class="case-figure">
 
@@ -793,25 +694,15 @@
 
     </section>
 
-    <!-- END OF PROJECT NARRATIVE & IMAGE COMPOSITION -->
-
 
     <!-- ==============================================
          09. PROJECT NAVIGATION
 
-         The next project link temporarily returns
-         to the Kowloon City project card.
-
-         Once its individual page exists, replace
-         the href with kowloon-city-2-0.html.
-
-         SVG arrows ensure consistent appearance
-         and vertical alignment on all devices.
-
-         Styling: Sections 20 and 24 of style.css.
+         Next project links directly to Kowloon City.
          ============================================== -->
 
-    <nav class="case-navigation" aria-label="Project navigation">
+    <nav class="case-navigation"
+         aria-label="Project navigation">
 
 
         <!-- Return to Architecture gallery -->
@@ -855,30 +746,18 @@
 
 
 <!-- ==================================================
-     10. FOOTER
-
-     Shared closing section across portfolio pages.
-
-     Keep this consistent across the website.
+     10. SHARED FOOTER
      ================================================== -->
 
 <footer class="footer wrap">
 
-    <!-- Closing statement -->
-
     <h2>Always exploring.</h2>
 
-    <!-- Current location -->
-
     <p>Sydney, Australia</p>
-
-    <!-- Professional profile -->
 
     <a href="https://www.linkedin.com/in/racheljhlow/">
         LinkedIn
     </a>
-
-    <!-- Copyright information -->
 
     <div class="footnote">
         &copy; 2026 Rachel Low · Personal portfolio
