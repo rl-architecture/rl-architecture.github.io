@@ -1196,9 +1196,13 @@ img {
    Change 2fr and 1fr to adjust column proportions.
    -------------------------------------------------- */
 
+/* Align both columns using the original image ratios.
+   Calculated specifically for the MLV research boards.
+   Images retain their original proportions. */
+
 .case-research-composition {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) calc(31.95% - 1.87px);
     gap: 20px;
     align-items: start;
 }
@@ -1255,3 +1259,208 @@ img {
 /* ==================================================
    END OF SECTION 22
    ================================================== */
+
+/* ==================================================
+   23. PROJECT HERO SLIDESHOW
+
+   Combines the hero image and project film within
+   one shared presentation frame.
+
+   Reusable for future individual project pages.
+   ================================================== */
+
+
+/* --------------------------------------------------
+   23.1 HERO FRAME
+
+   EDIT HERE:
+   aspect-ratio controls the shared presentation size.
+   Both the image and film occupy the same frame.
+   -------------------------------------------------- */
+
+.case-hero-slider {
+    width: 100%;
+}
+
+.case-hero-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.case-hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.case-hero-slide[hidden] {
+    display: none;
+}
+
+.case-hero-slide .case-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* --------------------------------------------------
+   23.2 HERO IMAGE & FILM
+
+   object-fit: contain preserves the entire drawing
+   without cropping or distorting the original.
+   -------------------------------------------------- */
+
+.case-hero-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.case-hero-slide iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* --------------------------------------------------
+   23.3 SLIDE TRANSITION
+
+   EDIT HERE:
+   0.65s controls the transition duration.
+   -------------------------------------------------- */
+
+.case-hero-slide.is-active {
+    animation: caseSlideIn 0.65s ease both;
+}
+
+@keyframes caseSlideIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* --------------------------------------------------
+   23.4 SLIDESHOW NAVIGATION
+
+   Minimalist arrows and slide indicators located
+   underneath the hero presentation.
+   -------------------------------------------------- */
+
+.case-hero-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.case-hero-prev,
+.case-hero-next {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 24px;
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.case-hero-prev:hover,
+.case-hero-next:hover {
+    color: var(--text);
+}
+
+
+/* Slide indicator dots */
+
+.case-hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.case-hero-dot {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.case-hero-dot::after {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin: auto;
+    border-radius: 50%;
+    background: #666;
+    transition: background 0.2s ease;
+}
+
+.case-hero-dot.is-active::after,
+.case-hero-dot:hover::after {
+    background: var(--text);
+}
+
+.case-hero-controls button:focus-visible {
+    outline: 1px solid var(--text);
+    outline-offset: 3px;
+}
+
+
+/* --------------------------------------------------
+   23.5 MOBILE SLIDESHOW
+   -------------------------------------------------- */
+
+@media (max-width: 650px) {
+
+    .case-hero-controls {
+        gap: 16px;
+        margin-top: 8px;
+    }
+
+    .case-hero-prev,
+    .case-hero-next {
+        font-size: 20px;
+    }
+
+}
+
+
+/* --------------------------------------------------
+   23.6 REDUCED MOTION ACCESSIBILITY
+   -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .case-hero-slide.is-active {
+        animation: none;
+    }
+
+}
+
+
+/* ==================================================
+   END OF SECTION 23
+   ================================================== */
+
