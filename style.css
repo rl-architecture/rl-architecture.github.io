@@ -20,7 +20,13 @@
    13. Hero Artwork Override
    14. Portfolio Cover Images
    15. Interior Portfolio Pages & Filters
-   16. Mobile Portfolio Pages
+      16. Mobile Portfolio Pages
+   17. Individual Project Page Layout
+   18. Project Recognition
+   19. Film, Editorial Sections & Drawings
+   20. Project Navigation & Image Viewer
+   21. Mobile Project Layout
+   22. Original Portfolio Compositions
 
    EDITING NOTES
    --------------------------------------------------
@@ -1088,3 +1094,164 @@ img {
     .case-navigation { padding: 30px 0 45px; }
 }
 
+
+/* ==================================================
+   22. ORIGINAL PORTFOLIO COMPOSITIONS
+
+   Preserves the original Webnode image hierarchy
+   while maintaining the Beyond Architecture
+   visual identity.
+
+   Reusable across individual project pages.
+   ================================================== */
+
+
+/* --------------------------------------------------
+   22.1 PROJECT COMPOSITION
+   Overall spacing for project content.
+   -------------------------------------------------- */
+
+.case-composition {
+    padding: 0 0 48px;
+}
+
+
+/* --------------------------------------------------
+   22.2 EDITORIAL PROJECT DESCRIPTIONS
+
+   EDIT HERE:
+   max-width = maximum paragraph width
+   margin = spacing around text sections
+   font-size = section heading size
+   -------------------------------------------------- */
+
+.case-narrative {
+    max-width: 820px;
+    margin: 64px 0 30px;
+}
+
+.case-narrative h2 {
+    font-size: clamp(28px, 3.4vw, 48px);
+    margin: 0 0 16px;
+}
+
+.case-narrative .case-copy {
+    margin: 0;
+}
+
+
+/* --------------------------------------------------
+   22.3 FULL-WIDTH ARCHITECTURAL IMAGES
+
+   Preserves original image proportions.
+   Controls spacing between consecutive drawings.
+   -------------------------------------------------- */
+
+.case-composition .case-figure {
+    margin: 0;
+}
+
+.case-composition > .case-figure + .case-figure {
+    margin-top: 24px;
+}
+
+
+/* --------------------------------------------------
+   22.4 ARCHITECTURAL RENDER GALLERY
+
+   Desktop: Four equal-width columns.
+   Mobile: Two equal-width columns.
+
+   EDIT HERE:
+   gap = spacing between images
+   aspect-ratio = thumbnail proportions
+
+   Clicking a thumbnail displays the original
+   uncropped image in the image viewer.
+   -------------------------------------------------- */
+
+.case-render-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.case-render-grid img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+
+/* --------------------------------------------------
+   22.5 ASYMMETRICAL RESEARCH COMPOSITION
+
+   LEFT COLUMN: 66.7%
+   Preliminary ideas and design development.
+
+   RIGHT COLUMN: 33.3%
+   Vertical research board.
+
+   EDIT HERE:
+   Change 2fr and 1fr to adjust column proportions.
+   -------------------------------------------------- */
+
+.case-research-composition {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+/* Vertically stacked images in the left column */
+
+.case-research-stack {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* --------------------------------------------------
+   22.6 MOBILE PORTFOLIO COMPOSITIONS
+
+   Applies to screens 650px wide or smaller.
+
+   Reduces spacing, changes render galleries to
+   two columns and stacks research images vertically.
+   -------------------------------------------------- */
+
+@media (max-width: 650px) {
+
+    .case-composition {
+        padding-bottom: 30px;
+    }
+
+    .case-narrative {
+        margin: 40px 0 22px;
+    }
+
+    .case-render-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .case-research-composition {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .case-research-stack {
+        gap: 14px;
+    }
+
+    .case-composition > .case-figure + .case-figure {
+        margin-top: 14px;
+    }
+
+}
+
+
+/* ==================================================
+   END OF SECTION 22
+   ================================================== */
