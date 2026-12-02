@@ -13,8 +13,8 @@
 
     <title>Multiscale Learning Village — RL Architecture</title>
 
-    <link rel="stylesheet" href="style.css?v=17">
-    <script src="script.js?v=16" defer></script>
+    <link rel="stylesheet" href="style.css?v=18">
+    <script src="script.js?v=18" defer></script>
 </head>
 
 <body>
@@ -96,27 +96,111 @@
     </section>
 
 
-    <!-- ==============================================
-         04. PROJECT FILM
 
-         First visual element on the project page.
-         Replace the YouTube ID if the video changes.
-         ============================================== -->
+<!-- ==============================================
+     04. PROJECT HERO SLIDESHOW
 
-    <div class="case-film">
+     Slide 01: Masterplan perspective
+     Slide 02: Project film
 
-        <iframe
-            src="https://www.youtube-nocookie.com/embed/8rljuj-YPxM"
-            title="Multiscale Learning Village — Project film"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-        </iframe>
+     Automatic transition after six seconds.
+     Visitors can also switch slides manually.
+
+     Styling: Section 23 of style.css.
+     Functionality: Section 05 of script.js.
+     ============================================== -->
+
+<div class="case-hero-slider">
+
+    <div class="case-hero-frame">
+
+        <!-- SLIDE 01: MASTERPLAN PERSPECTIVE -->
+
+        <div class="case-hero-slide is-active">
+
+            <a class="case-image-link"
+               href="assets/multiscale-learning-village.webp"
+               target="_blank"
+               rel="noopener"
+               aria-label="Enlarge masterplan perspective">
+
+                <img src="assets/multiscale-learning-village.webp"
+                     alt="Masterplan perspective"
+                     draggable="false">
+
+            </a>
+
+        </div>
+
+
+        <!-- SLIDE 02: PROJECT FILM -->
+
+        <div class="case-hero-slide" hidden>
+
+            <iframe
+                data-src="https://www.youtube-nocookie.com/embed/8rljuj-YPxM"
+                title="Multiscale Learning Village — Project film"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+
+        </div>
 
     </div>
 
+
+    <!-- SLIDESHOW NAVIGATION -->
+
+    <div class="case-hero-controls">
+
+        <!-- Previous slide -->
+
+        <button type="button"
+                class="case-hero-prev"
+                aria-label="Previous slide">
+            &#8592;
+        </button>
+
+
+        <!-- Slide indicators -->
+
+        <div class="case-hero-dots">
+
+            <button type="button"
+                    class="case-hero-dot is-active"
+                    data-slide="0"
+                    aria-label="Masterplan perspective"
+                    aria-pressed="true">
+            </button>
+
+            <button type="button"
+                    class="case-hero-dot"
+                    data-slide="1"
+                    aria-label="Project film"
+                    aria-pressed="false">
+            </button>
+
+        </div>
+
+
+        <!-- Next slide -->
+
+        <button type="button"
+                class="case-hero-next"
+                aria-label="Next slide">
+            &#8594;
+        </button>
+
+    </div>
+
+
+    <!-- Slide caption and external video link -->
+
     <div class="case-film-caption">
 
-        <span class="eyebrow">Project film</span>
+        <span class="eyebrow case-hero-caption">
+            01 / Masterplan perspective
+        </span>
 
         <a href="https://youtu.be/8rljuj-YPxM"
            target="_blank"
@@ -125,6 +209,8 @@
         </a>
 
     </div>
+
+</div>
 
 
     <!-- ==============================================
@@ -158,27 +244,6 @@
             </p>
 
         </div>
-
-
-        <!-- FULL-WIDTH MASTERPLAN PERSPECTIVE -->
-
-        <figure class="case-figure">
-
-            <a class="case-image-link"
-               href="assets/multiscale-learning-village.webp"
-               target="_blank"
-               rel="noopener"
-               aria-label="Enlarge Masterplan perspective">
-
-                <img src="assets/multiscale-learning-village.webp"
-                     alt="Masterplan perspective"
-                     loading="lazy"
-                     decoding="async"
-                     draggable="false">
-
-            </a>
-
-        </figure>
 
 
         <!-- ==========================================
