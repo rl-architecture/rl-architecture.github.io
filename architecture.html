@@ -1,25 +1,50 @@
 
 <!doctype html>
 <html lang="en">
+
+<!-- ==================================================
+     01. PAGE SETTINGS
+     Controls the browser tab title, page description,
+     stylesheet and JavaScript connections.
+     ================================================== -->
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Selected architectural design, technical documentation and fabrication projects by Rachel Low.">
+
+    <!-- Title displayed in the browser tab -->
     <title>Architecture — RL Architecture</title>
+
+    <!-- Connects to the website's visual styling -->
     <link rel="stylesheet" href="style.css?v=15">
+
+    <!-- Connects to interactive website functions -->
     <script src="script.js?v=15" defer></script>
 </head>
 
 <body>
 
+<!-- ==================================================
+     02. HEADER & NAVIGATION
+     Contains the website logo and navigation menu.
+     Keep this consistent across all website pages.
+     ================================================== -->
+
 <header class="header wrap">
+
+    <!-- Website logo: clicking returns to the homepage -->
     <a class="brand" href="index.html" aria-label="RL Architecture home">
         <img src="assets/logo.webp" alt="RL Architecture">
     </a>
 
+    <!-- Main navigation menu -->
     <nav aria-label="Main navigation">
+
+        <!-- Expandable Work dropdown menu -->
         <details class="work-menu">
             <summary>Work <span class="nav-chevron" aria-hidden="true"></span></summary>
+
             <div class="work-dropdown">
                 <a href="index.html#work">All Work</a>
                 <a href="architecture.html" aria-current="page">Architecture</a>
@@ -28,19 +53,58 @@
                 <a href="creative-work.html">Creating with Love</a>
             </div>
         </details>
+
+        <!-- Links to sections on the homepage -->
         <a href="index.html#about">About</a>
         <a href="index.html#contact">Contact</a>
+
     </nav>
 </header>
 
+
+<!-- ==================================================
+     03. MAIN PAGE CONTENT
+     The "wrap" class controls the overall content width.
+     ================================================== -->
+
 <main class="wrap">
+
+    <!-- ==============================================
+         03.1 PAGE INTRODUCTION
+         Edit the text below to change the page heading
+         or the small heading above it.
+         ============================================== -->
 
     <section class="portfolio-intro">
         <p class="eyebrow">01 / Design &amp; Exploration</p>
         <h1>Architecture.</h1>
     </section>
 
+
+    <!-- ==============================================
+         03.2 PROJECT GALLERY
+         Contains category filters and all project cards.
+         ============================================== -->
+
     <section class="portfolio-gallery">
+
+        <!-- ==========================================
+             CATEGORY FILTERS
+
+             data-filter must match the data-category
+             assigned to each project card.
+
+             all         = All projects
+             design      = Architectural Design
+             technical   = Technical Documentation
+             exploration = Hands-on & Fabrication
+
+             EDIT HERE:
+             Update the project counts manually whenever
+             a project is added or removed.
+
+             Filtering behaviour is controlled by script.js.
+             ========================================== -->
 
         <div class="project-filters" aria-label="Filter projects">
             <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All Projects (17)</button>
@@ -49,9 +113,38 @@
             <button type="button" class="filter-button" data-filter="exploration" aria-pressed="false">Hands-on &amp; Fabrication (4)</button>
         </div>
 
+
+        <!-- ==========================================
+             04. PROJECT GRID
+
+             Projects appear in the order written below.
+
+             EDITING GUIDE:
+             - Move an entire article to reorder a project.
+             - Duplicate an article to add a new project.
+             - Change img src to replace the cover image.
+             - Change img alt to describe the image.
+             - Change h3 to rename the project.
+             - Change data-category and eyebrow text
+               together to assign a different category.
+
+             Image proportions, spacing, column layout
+             and hover effects are controlled by style.css.
+
+             Individual project page links will be added
+             when those pages have been created.
+             ========================================== -->
+
         <div class="grid project-grid">
 
-            <!-- ARCHITECTURAL DESIGN -->
+
+            <!-- ======================================
+                 04.1 ARCHITECTURAL DESIGN
+                 9 projects | Positions 01–09
+                 ====================================== -->
+
+
+            <!-- PROJECT 01: Multiscale Learning Village -->
 
             <article class="tile project-card" data-category="design">
                 <div class="art">
@@ -61,13 +154,8 @@
                 <h3>Multiscale Learning Village</h3>
             </article>
 
-            <article class="tile project-card" data-category="design">
-                <div class="art">
-                    <img src="assets/re-industrialization.webp" alt="Re-Industrialization" draggable="false" loading="lazy">
-                </div>
-                <p class="eyebrow">Architectural Design</p>
-                <h3>Re-Industrialization: Bigness &amp; Network</h3>
-            </article>
+
+            <!-- PROJECT 02: Kowloon City 2.0 -->
 
             <article class="tile project-card" data-category="design">
                 <div class="art">
@@ -77,37 +165,8 @@
                 <h3>Kowloon City 2.0</h3>
             </article>
 
-            <article class="tile project-card" data-category="design">
-                <div class="art">
-                    <img src="assets/reorient-the-misplaced.webp" alt="Reorient The Misplaced" draggable="false" loading="lazy">
-                </div>
-                <p class="eyebrow">Architectural Design</p>
-                <h3>Reorient The Misplaced</h3>
-            </article>
 
-            <article class="tile project-card" data-category="design">
-                <div class="art">
-                    <img src="assets/roaming.webp" alt="Roaming" draggable="false" loading="lazy">
-                </div>
-                <p class="eyebrow">Architectural Design</p>
-                <h3>Roaming</h3>
-            </article>
-
-            <article class="tile project-card" data-category="design">
-                <div class="art">
-                    <img src="assets/faikauthenticity.webp" alt="Fake Authenticity" draggable="false" loading="lazy">
-                </div>
-                <p class="eyebrow">Architectural Design</p>
-                <h3>Fake Authenticity</h3>
-            </article>
-
-            <article class="tile project-card" data-category="design">
-                <div class="art">
-                    <img src="assets/painterly.webp" alt="Painterly" draggable="false" loading="lazy">
-                </div>
-                <p class="eyebrow">Architectural Design</p>
-                <h3>Painterly</h3>
-            </article>
+            <!-- PROJECT 03: Extremely Small But Very Loud -->
 
             <article class="tile project-card" data-category="design">
                 <div class="art">
@@ -117,6 +176,31 @@
                 <h3>Extremely Small But Very Loud</h3>
             </article>
 
+
+            <!-- PROJECT 04: Reorient The Misplaced -->
+
+            <article class="tile project-card" data-category="design">
+                <div class="art">
+                    <img src="assets/reorient-the-misplaced.webp" alt="Reorient The Misplaced" draggable="false" loading="lazy">
+                </div>
+                <p class="eyebrow">Architectural Design</p>
+                <h3>Reorient The Misplaced</h3>
+            </article>
+
+
+            <!-- PROJECT 05: Re-Industrialization -->
+
+            <article class="tile project-card" data-category="design">
+                <div class="art">
+                    <img src="assets/re-industrialization.webp" alt="Re-Industrialization" draggable="false" loading="lazy">
+                </div>
+                <p class="eyebrow">Architectural Design</p>
+                <h3>Re-Industrialization: Bigness &amp; Network</h3>
+            </article>
+
+
+            <!-- PROJECT 06: Rurban Acupuncture -->
+
             <article class="tile project-card" data-category="design">
                 <div class="art">
                     <img src="assets/rurban-acupuncture.webp" alt="Rurban Acupuncture" draggable="false" loading="lazy">
@@ -125,7 +209,51 @@
                 <h3>Rurban Acupuncture</h3>
             </article>
 
-            <!-- TECHNICAL DOCUMENTATION -->
+
+            <!-- PROJECT 07: Painterly -->
+
+            <article class="tile project-card" data-category="design">
+                <div class="art">
+                    <img src="assets/painterly.webp" alt="Painterly" draggable="false" loading="lazy">
+                </div>
+                <p class="eyebrow">Architectural Design</p>
+                <h3>Painterly</h3>
+            </article>
+
+
+            <!-- PROJECT 08: Roaming -->
+
+            <article class="tile project-card" data-category="design">
+                <div class="art">
+                    <img src="assets/roaming.webp" alt="Roaming" draggable="false" loading="lazy">
+                </div>
+                <p class="eyebrow">Architectural Design</p>
+                <h3>Roaming</h3>
+            </article>
+
+
+            <!-- PROJECT 09: Fake Authenticity -->
+            <!-- Note: The existing image filename is
+                 faikauthenticity.webp. Keep this spelling
+                 unless the actual image file is renamed. -->
+
+            <article class="tile project-card" data-category="design">
+                <div class="art">
+                    <img src="assets/faikauthenticity.webp" alt="Fake Authenticity" draggable="false" loading="lazy">
+                </div>
+                <p class="eyebrow">Architectural Design</p>
+                <h3>Fake Authenticity</h3>
+            </article>
+
+
+
+            <!-- ======================================
+                 04.2 TECHNICAL DOCUMENTATION
+                 4 projects | Positions 10–13
+                 ====================================== -->
+
+
+            <!-- PROJECT 10: Garden House -->
 
             <article class="tile project-card" data-category="technical">
                 <div class="art">
@@ -135,6 +263,9 @@
                 <h3>Garden House</h3>
             </article>
 
+
+            <!-- PROJECT 11: Building 001 -->
+
             <article class="tile project-card" data-category="technical">
                 <div class="art">
                     <img src="assets/building-001.webp" alt="Building 001" draggable="false" loading="lazy">
@@ -142,6 +273,9 @@
                 <p class="eyebrow">Technical Documentation</p>
                 <h3>Building 001</h3>
             </article>
+
+
+            <!-- PROJECT 12: 12 Southdowne Close -->
 
             <article class="tile project-card" data-category="technical">
                 <div class="art">
@@ -151,6 +285,9 @@
                 <h3>12 Southdowne Close</h3>
             </article>
 
+
+            <!-- PROJECT 13: 204 Westall Road -->
+
             <article class="tile project-card" data-category="technical">
                 <div class="art">
                     <img src="assets/204-westall-road.webp" alt="204 Westall Road" draggable="false" loading="lazy">
@@ -159,7 +296,15 @@
                 <h3>204 Westall Road</h3>
             </article>
 
-            <!-- HANDS-ON & FABRICATION -->
+
+
+            <!-- ======================================
+                 04.3 HANDS-ON & FABRICATION
+                 4 projects | Positions 14–17
+                 ====================================== -->
+
+
+            <!-- PROJECT 14: Algorist Habitat -->
 
             <article class="tile project-card" data-category="exploration">
                 <div class="art">
@@ -169,6 +314,9 @@
                 <h3>Algorist Habitat</h3>
             </article>
 
+
+            <!-- PROJECT 15: Cabin Casting -->
+
             <article class="tile project-card" data-category="exploration">
                 <div class="art">
                     <img src="assets/cabin-casting.webp" alt="Cabin Casting" draggable="false" loading="lazy">
@@ -176,6 +324,9 @@
                 <p class="eyebrow">Hands-on &amp; Fabrication</p>
                 <h3>Cabin Casting</h3>
             </article>
+
+
+            <!-- PROJECT 16: Chair Fabrication -->
 
             <article class="tile project-card" data-category="exploration">
                 <div class="art">
@@ -185,6 +336,9 @@
                 <h3>Chair Fabrication</h3>
             </article>
 
+
+            <!-- PROJECT 17: Timber Co-working -->
+
             <article class="tile project-card" data-category="exploration">
                 <div class="art">
                     <img src="assets/timber-co-working.webp" alt="Timber Co-working" draggable="false" loading="lazy">
@@ -193,7 +347,17 @@
                 <h3>Timber Co-working</h3>
             </article>
 
+
         </div>
+
+        <!-- END OF PROJECT GRID -->
+
+
+        <!-- ==========================================
+             05. BACK NAVIGATION
+             Returns to the Selected Work section
+             on the homepage.
+             ========================================== -->
 
         <a class="back-link" href="index.html#work">
             &larr; Back to all work
@@ -203,13 +367,31 @@
 
 </main>
 
+
+<!-- ==================================================
+     06. FOOTER
+     Contains the closing statement, location,
+     LinkedIn profile and copyright information.
+
+     Keep this consistent across all website pages.
+     ================================================== -->
+
 <footer class="footer wrap">
+
+    <!-- Closing statement -->
     <h2>Always exploring.</h2>
+
+    <!-- Current location -->
     <p>Sydney, Australia</p>
+
+    <!-- Professional profile link -->
     <a href="https://www.linkedin.com/in/racheljhlow/">LinkedIn</a>
+
+    <!-- Copyright information -->
     <div class="footnote">
         &copy; 2026 Rachel Low · Personal portfolio
     </div>
+
 </footer>
 
 </body>
