@@ -20,7 +20,7 @@
     <title>Home | RL Architecture</title>
 
     <!-- Connects to the website's visual styling -->
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 
     <!-- Connects to interactive website functions -->
 <script src="script.js?v=19" defer></script>
@@ -133,11 +133,8 @@
 
         <div class="hero-caption">
 
-            <!-- EDIT HERE: Artwork caption -->
-            <span>Design. Delivery. Discovery.</span>
-
             <!-- Scroll down to the work section -->
-            <a href="#work" aria-label="Explore work">↓</a>
+            <a href="#work" aria-label="Explore work"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4V20M6 14L12 20L18 14"/></svg></a>
 
         </div>
 
@@ -217,9 +214,7 @@
              - Change href to update the destination page.
              - Change img src to replace a cover image.
              - Change img alt to describe the image.
-             - Change eyebrow text to update the label.
              - Change h3 text to rename the category.
-             - Change the final paragraph for descriptions.
 
              Each entire tile is a clickable link.
 
@@ -244,9 +239,6 @@
                     <img src="assets/multiscale-learning-village.webp" alt="Multiscale Learning Village" draggable="false">
                 </div>
 
-                <!-- Category label -->
-                <p class="eyebrow">Design &amp; exploration</p>
-
                 <!-- Category title and diagonal arrow -->
                 <h3>
                     Architecture
@@ -264,9 +256,6 @@
                         </svg>
                     </span>
                 </h3>
-
-                <!-- Category description -->
-                <p>Academic projects, technical documentation and hands-on work.</p>
 
             </a>
 
@@ -286,9 +275,6 @@
                     <img src="assets/aurora-melbourne-central.webp" alt="Aurora Melbourne Central" draggable="false">
                 </div>
 
-                <!-- Category label -->
-                <p class="eyebrow">Professional experience</p>
-
                 <!-- Category title and diagonal arrow -->
                 <h3>
                     Project &amp; Building Management
@@ -306,9 +292,6 @@
                         </svg>
                     </span>
                 </h3>
-
-                <!-- Category description -->
-                <p>Construction handover, defect rectification and building operations.</p>
 
             </a>
 
@@ -333,9 +316,6 @@
                     <img src="assets/faikauthenticity.webp" alt="FaikAuthenticity" draggable="false">
                 </div>
 
-                <!-- Category label -->
-                <p class="eyebrow">Ongoing explorations</p>
-
                 <!-- Category title and diagonal arrow -->
                 <h3>
                     AI &amp; Digital Innovation
@@ -354,9 +334,6 @@
                     </span>
                 </h3>
 
-                <!-- Category description -->
-                <p>Exploring digital modelling, automation and project workflows.</p>
-
             </a>
 
 
@@ -373,9 +350,6 @@
                 <div class="art d">
                     <img src="assets/kopi-and-kaya.webp" alt="Kopi and Kaya" draggable="false">
                 </div>
-
-                <!-- Category label -->
-                <p class="eyebrow">Personal collection</p>
 
                 <!-- Category title and diagonal arrow -->
                 <h3>
@@ -395,9 +369,6 @@
                     </span>
                 </h3>
 
-                <!-- Category description -->
-                <p>Paintings and original musical compositions.</p>
-
             </a>
 
 
@@ -415,8 +386,7 @@
 <!-- ==================================================
      07. FOOTER & CONTACT
 
-     Contains the closing statement, current location,
-     professional profile and copyright information.
+     Contains contact links and copyright information.
 
      id="contact" connects this section to the
      Contact link in the main navigation.
@@ -427,52 +397,13 @@
      ================================================== -->
 
 <footer id="contact" class="footer wrap">
-
-
-    <!-- EDIT HERE: Closing statement -->
-    <h2>Always exploring.</h2>
-
-
-    <!-- EDIT HERE: Current location -->
-    <p>Sydney, Australia</p>
-
-
-    <!-- ==============================================
-         07.1 PROFESSIONAL PROFILE
-
-         Update href if your LinkedIn URL changes.
-         The SVG creates the diagonal external link arrow.
-         ============================================== -->
-
-    <a href="https://www.linkedin.com/in/racheljhlow/">
-
-        LinkedIn
-
-        <svg class="project-arrow"
-             width="18"
-             height="18"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.5"
-             style="width:18px;height:18px;display:inline-block;flex-shrink:0;vertical-align:middle;"
-             aria-hidden="true">
-            <path d="M5 19L19 5M5 5H19V19"/>
-        </svg>
-
-    </a>
-
-
-    <!-- ==============================================
-         07.2 COPYRIGHT INFORMATION
-
-         Update the year when required.
-         ============================================== -->
-
-    <div class="footnote">
-        © 2026 Rachel Low · Personal portfolio
+    <!-- Shared contact links -->
+    <p class="eyebrow contact-label">Contact me</p>
+    <div class="contact-links">
+        <a href="mailto:rachellow.architecture@gmail.com">Email <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+        <a href="https://www.linkedin.com/in/racheljhlow/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
     </div>
-
+    <div class="footnote">&copy; 2026 Rachel Low · Personal portfolio</div>
 </footer>
 
 

@@ -1869,3 +1869,20 @@ img {
     .header nav { gap: 12px; font-size: 12px; }
     .header .brand img { width: 46px; }
 }
+
+/* ==================================================
+   29. MINIMAL HOMEPAGE CARDS & SHARED CONTACT FOOTER
+   ================================================== */
+#work .tile h3 { margin: 15px 0 0; }
+.hero-caption { justify-content: flex-end; }
+.footer .contact-label { margin: 0 0 18px; font-size: 11px; }
+.footer .contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; }
+.footer .contact-links a { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+.footer .contact-links .case-nav-arrow { color: var(--muted); }
+.footer { padding: 40px 0 24px; }
+.footer .footnote { margin-top: 36px; }
+@media (max-width: 650px) {
+    .footer { padding: 28px 0 20px; }
+    .footer .contact-links { gap: 24px; }
+    .footer .footnote { margin-top: 28px; }
+}
