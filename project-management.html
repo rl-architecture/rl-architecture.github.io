@@ -1,35 +1,275 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project &amp; Building Management | RL Architecture</title><link rel="stylesheet" href="style.css?v=31"><script src="script.js?v=19" defer></script></head><body><header class="header wrap" id="site-header">
-    <!-- Shared logo and primary navigation -->
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <!-- 01. PAGE SETTINGS -->
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Project &amp; Building Management | RL Architecture</title>
+
+    <link rel="stylesheet" href="style.css?v=33">
+    <script src="script.js?v=19" defer></script>
+
+</head>
+
+<body>
+
+<!-- ==================================================
+     02. SHARED HEADER
+     ================================================== -->
+
+<header class="header wrap" id="site-header">
+
     <a class="brand" href="index.html" aria-label="RL Architecture home">
         <img src="assets/logo.webp" alt="RL Architecture">
     </a>
+
     <nav aria-label="Main navigation">
+
         <a href="index.html" data-nav="home">Home</a>
-        <!-- Work text navigates; the separate chevron opens the categories. -->
+
         <div class="work-nav">
-            <a href="index.html#work" data-nav="work" class="section-current">Work</a>
+
+            <a href="index.html#work"
+               data-nav="work"
+               class="section-current">Work</a>
+
             <details class="work-menu">
+
                 <summary aria-label="Explore work categories">
                     <span class="nav-chevron" aria-hidden="true"></span>
                 </summary>
+
                 <div class="work-dropdown">
+
                     <a href="index.html#work">All Work</a>
+
                     <a href="architecture.html">Architecture</a>
-                    <a href="project-management.html" aria-current="page">Project &amp; Building Management</a>
+
+                    <a href="project-management.html"
+                       aria-current="page">Project &amp; Building Management</a>
+
                     <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
+
                     <a href="creative-work.html">Creating with Love</a>
+
                 </div>
+
             </details>
+
         </div>
+
         <a href="index.html#about" data-nav="about">About</a>
+
         <a href="index.html#contact" data-nav="contact">Contact</a>
+
     </nav>
-</header><main class="detail wrap"><p class="eyebrow">RL Architecture / Portfolio</p><h1>Project &amp; Building Management</h1><p>Professional experience across residential and mixed-use developments.</p><ul><li>The Muse Melbourne | construction handover</li><li>Aurora Melbourne Central | façade defect rectification</li><li>Capital works and procurement</li></ul><p>Full project galleries are in development.</p><a href="index.html#work">← Back to work</a></main><footer id="contact" class="footer wrap">
-    <!-- Shared contact links -->
+
+</header>
+
+
+<!-- ==================================================
+     03. MAIN PORTFOLIO CONTENT
+     ================================================== -->
+
+<main class="wrap">
+
+
+    <!-- ==============================================
+         03.1 PORTFOLIO INTRODUCTION
+         ============================================== -->
+
+    <section class="portfolio-intro">
+
+        <p class="eyebrow">RL Architecture / Portfolio</p>
+
+        <h1>Project &amp; Building Management</h1>
+
+        <p class="portfolio-description">
+            Professional experience across residential and mixed-use developments.
+        </p>
+
+    </section>
+
+
+    <!-- ==============================================
+         04. PROJECT GALLERY
+
+         Desktop: Two columns
+         Mobile: One column
+
+         Each project card links to an individual page.
+         ============================================== -->
+
+    <section class="portfolio-gallery">
+
+        <div class="grid">
+
+
+            <!-- ======================================
+                 04.1 DEFECT INVESTIGATION & RECTIFICATION
+                 ====================================== -->
+
+            <a class="tile project-card"
+               href="defect-investigation.html">
+
+                <div class="art">
+
+                    <img
+                        src="assets/management/defect-investigation.webp"
+                        alt="Illustrative high-rise building render"
+                        draggable="false">
+
+                </div>
+
+                <h3>
+
+                    Defect Investigation &amp; Rectification
+
+                    <svg class="project-arrow"
+                         width="18"
+                         height="18"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         aria-hidden="true">
+
+                        <path d="M5 19L19 5M5 5H19V19"/>
+
+                    </svg>
+
+                </h3>
+
+            </a>
+
+
+            <!-- ======================================
+                 04.2 CONSTRUCTION HANDOVER
+                 & BUILDING COMMISSIONING
+                 ====================================== -->
+
+            <a class="tile project-card"
+               href="construction-handover.html">
+
+                <div class="art">
+
+                    <img
+                        src="assets/management/construction-handover.webp"
+                        alt="Illustrative residential building render"
+                        draggable="false">
+
+                </div>
+
+                <h3>
+
+                    Construction Handover &amp; Building Commissioning
+
+                    <svg class="project-arrow"
+                         width="18"
+                         height="18"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         aria-hidden="true">
+
+                        <path d="M5 19L19 5M5 5H19V19"/>
+
+                    </svg>
+
+                </h3>
+
+            </a>
+
+
+        </div>
+
+
+        <!-- ==========================================
+             05. BACK NAVIGATION
+             ========================================== -->
+
+        <a class="back-link case-breadcrumb"
+           href="index.html#work">
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+
+                <path d="M20 12H4M10 6L4 12L10 18"/>
+
+            </svg>
+
+            <span>Back to all work</span>
+
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- ==================================================
+     06. SHARED FOOTER
+     ================================================== -->
+
+<footer id="contact" class="footer wrap">
+
     <p class="eyebrow contact-label">Contact me</p>
+
     <div class="contact-links">
-        <a href="mailto:rachellow.architecture@gmail.com">Email <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
-        <a href="https://www.linkedin.com/in/racheljhlow/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+
+        <a href="mailto:rachellow.architecture@gmail.com">
+
+            Email
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+
+                <path d="M5 19L19 5M5 5H19V19"/>
+
+            </svg>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/racheljhlow/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            LinkedIn
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+
+                <path d="M5 19L19 5M5 5H19V19"/>
+
+            </svg>
+
+        </a>
+
     </div>
-    <div class="footnote">&copy; 2026 Rachel Low · Personal portfolio</div>
-</footer></body></html>
+
+    <div class="footnote">
+        &copy; 2026 Rachel Low · Personal portfolio
+    </div>
+
+</footer>
+
+</body>
+
+</html>
