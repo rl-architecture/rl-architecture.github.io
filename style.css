@@ -33,6 +33,8 @@
    26. Project Subtitles & Multi-Paragraph Narratives
    27. Unified Project Typography
    28. Shared Navigation & About Me
+   29. Minimal Homepage Cards & Shared Contact Footer
+   30. Refined Section Labels & Card Typography
 
    EDITING NOTES
    --------------------------------------------------
@@ -1886,3 +1888,53 @@ img {
     .footer .contact-links { gap: 24px; }
     .footer .footnote { margin-top: 28px; }
 }
+
+/* ==================================================
+   30. REFINED SECTION LABELS & CARD TYPOGRAPHY
+   Shared labels and understated portfolio titles.
+   ================================================== */
+:root { --portfolio-text-size: 16px; }
+
+#about > .eyebrow,
+#work .section-heading > .eyebrow,
+.footer .contact-label {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .08em;
+    word-spacing: 2px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+#about h2 {
+    font-size: var(--portfolio-text-size);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+    color: var(--text);
+    margin: 18px 0 20px;
+}
+
+.about-copy,
+.tile h3,
+.footer .contact-links a {
+    font-size: var(--portfolio-text-size);
+}
+
+.tile h3 {
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+    color: var(--text);
+}
+
+#work .section-heading { margin-bottom: 24px; }
+
+@media (max-width: 650px) {
+    :root { --portfolio-text-size: 13px; }
+    #work .section-heading { margin-bottom: 20px; }
+}
+
+/* Match section label tracking across all three homepage sections. */
+#work .section-heading > .eyebrow { letter-spacing: .08em; word-spacing: 2px; }
