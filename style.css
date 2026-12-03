@@ -2021,3 +2021,19 @@ img {
         margin: 0 0 10px;
     }
 }
+
+/* ==================================================
+   32. BACK TO TOP
+   Shared footer navigation
+   ================================================== */
+
+.footer .contact-links .back-to-top {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .footer .contact-links {
+        gap: 14px;
+    }
+}
