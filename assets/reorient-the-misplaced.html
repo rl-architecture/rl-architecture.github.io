@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- 01. PAGE SETTINGS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Reorient The Misplaced, Reviving Mines, Shandong, 2021.">
+    <title>Reorient The Misplaced | RL Architecture</title>
+    <link rel="stylesheet" href="style.css?v=29">
+    <script src="script.js?v=18" defer></script>
+    <!-- 01.1 PORTRAIT SLIDESHOW STYLES (page-specific) -->
+    <style>
+        .reorient-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+        .reorient-layout .reorient-poem { margin: 0; min-width: 0; }
+        .reorient-gallery { width: 100%; max-width: 720px; margin: 0 0 0 auto; min-width: 0; }
+        .reorient-frame { aspect-ratio: 1488 / 2048; position: relative; }
+        .reorient-frame .reorient-slide { position: absolute; inset: 0; margin: 0; }
+        .reorient-frame .reorient-slide[hidden], .reorient-controls[hidden] { display: none; }
+        .reorient-slide .case-image-link, .reorient-slide img { width: 100%; height: 100%; }
+        .reorient-slide img { object-fit: contain; }
+        .reorient-controls { flex-wrap: wrap; gap: 12px; }
+        .reorient-play { background: transparent; border: 1px solid var(--line); color: var(--muted); font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; }
+        .reorient-caption { text-align: center; }
+        @media (max-width: 650px) {
+            .reorient-layout { grid-template-columns: 1fr; gap: 24px; }
+            .reorient-gallery { width: 100%; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+<!-- 02. SHARED HEADER & NAVIGATION -->
+<header class="header wrap">
+
+    <!-- Website logo -->
+
+    <a class="brand" href="index.html" aria-label="RL Architecture home">
+        <img src="assets/logo.webp" alt="RL Architecture">
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <!-- Work dropdown menu -->
+
+        <details class="work-menu">
+
+            <summary>
+                Work <span class="nav-chevron" aria-hidden="true"></span>
+            </summary>
+
+            <div class="work-dropdown">
+                <a href="index.html#work">All Work</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="project-management.html">Project &amp; Building Management</a>
+                <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
+                <a href="creative-work.html">Creating with Love</a>
+            </div>
+
+        </details>
+
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+
+    </nav>
+
+</header>
+
+<main class="wrap case-study">
+    <!-- 03. PROJECT TITLE & INFORMATION -->
+    <section class="case-header">
+        <a class="case-breadcrumb" href="architecture.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Architecture</span></a>
+        <p class="eyebrow">04 / Architectural Design</p>
+        <h1>Reorient The Misplaced.</h1>
+        <p class="case-meta case-project-info">Reviving Mines &middot; Shandong &middot; 2021</p>
+        <div class="case-awards">
+            <p>Finalist of Non-Architecture Competition</p>
+            <p>Published in 2021 'One Rendering Challenge' Gallery</p>
+        </div>
+        <p class="case-meta case-credit">Collaborative project with Fon Chan</p>
+    </section>
+
+    <!-- 04. ORIGINAL PROJECT POEM & PORTRAIT SLIDESHOW -->
+    <section class="case-opening reorient-layout" aria-label="Project poem and architectural drawings">
+        <div class="case-narrative reorient-poem">
+        <p class="case-copy">I, the witness of history,<br>
+            Laid calmly between the land.</p>
+        <p class="case-copy">Nourishing thousands of homes,<br>
+            I was cherished by the Zibo families.</p>
+        <p class="case-copy">Soon, mining breaks the calmness…<br>
+            Once a nurturer of the land is now forgotten by my sons.</p>
+        <p class="case-copy">With a body dusted with coal and soil,<br>
+            What is my role and destiny?</p>
+        <p class="case-copy">Sedimentation. Filtration. Concretion.<br>
+            Shifting of matter, the misplaced is retrieved.</p>
+        <p class="case-copy">Floating soil surrounded by the sculpted land,<br>
+            Remembered by sons and embraced by newcomers.</p>
+        <p class="case-copy">I&#x27;m revived.<br>
+            I&#x27;m water, the witness of all.</p>
+    </div>
+        <section class="reorient-gallery" aria-label="Reorient architectural drawings">
+            <div class="reorient-frame">
+                <figure class="case-figure reorient-slide">
+            <a class="case-image-link" href="assets/reorient-the-misplaced/presentation.webp" target="_blank" rel="noopener" aria-label="Enlarge Architectural perspective of the revived mine">
+                <img src="assets/reorient-the-misplaced/presentation.webp" alt="Architectural perspective of the revived mine" decoding="async" draggable="false">
+            </a>
+        </figure>
+<figure class="case-figure reorient-slide" hidden>
+            <a class="case-image-link" href="assets/reorient-the-misplaced/principle.webp" target="_blank" rel="noopener" aria-label="Enlarge Floating architecture and design principles">
+                <img src="assets/reorient-the-misplaced/principle.webp" alt="Floating architecture and design principles" decoding="async" draggable="false">
+            </a>
+        </figure>
+<figure class="case-figure reorient-slide" hidden>
+            <a class="case-image-link" href="assets/reorient-the-misplaced/positioning.webp" target="_blank" rel="noopener" aria-label="Enlarge Conceptual positioning and narrative">
+                <img src="assets/reorient-the-misplaced/positioning.webp" alt="Conceptual positioning and narrative" decoding="async" draggable="false">
+            </a>
+        </figure>
+            </div>
+            <div class="case-hero-controls reorient-controls" hidden>
+                <button type="button" class="case-hero-prev reorient-prev" aria-label="Previous drawing"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
+                <div class="case-hero-dots">
+                <button type="button" class="case-hero-dot is-active" data-reorient-index="0" aria-label="Show drawing 1" aria-pressed="true"></button>
+                <button type="button" class="case-hero-dot" data-reorient-index="1" aria-label="Show drawing 2" aria-pressed="false"></button>
+                <button type="button" class="case-hero-dot" data-reorient-index="2" aria-label="Show drawing 3" aria-pressed="false"></button>
+                </div>
+                <button type="button" class="case-hero-next reorient-next" aria-label="Next drawing"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+                <button type="button" class="reorient-play" aria-label="Pause slideshow">Pause</button>
+            </div>
+            <p class="case-meta reorient-caption">01 / Architectural perspective</p>
+        </section>
+    </section>
+
+    <!-- 06. PROJECT NAVIGATION -->
+    <nav class="case-navigation" aria-label="Project navigation">
+        <a href="extremely-small-but-very-loud.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Previous project: Extremely Small But Very Loud</span></a>
+        <a href="architecture.html#re-industrialization"><span>Next project: Re-Industrialization: Bigness &amp; Network</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
+    </nav>
+</main>
+<!-- 07. SHARED FOOTER -->
+<footer class="footer wrap">
+
+    <!-- Closing statement -->
+
+    <h2>Always exploring.</h2>
+
+    <!-- Current location -->
+
+    <p>Sydney, Australia</p>
+
+    <!-- Professional profile -->
+
+    <a href="https://www.linkedin.com/in/racheljhlow/">
+        LinkedIn
+    </a>
+
+    <!-- Copyright information -->
+
+    <div class="footnote">
+        &copy; 2026 Rachel Low · Personal portfolio
+    </div>
+
+</footer>
+<!-- 08. PORTRAIT SLIDESHOW (independent of shared film slideshow) -->
+<script>
+(function () {
+    const gallery = document.querySelector('.reorient-gallery');
+    const slides = Array.from(gallery.querySelectorAll('.reorient-slide'));
+    const dots = Array.from(gallery.querySelectorAll('[data-reorient-index]'));
+    const controls = gallery.querySelector('.reorient-controls');
+    const play = gallery.querySelector('.reorient-play');
+    const caption = gallery.querySelector('.reorient-caption');
+    const labels = ['01 / Architectural perspective', '02 / Floating architecture and design principles', '03 / Conceptual positioning and narrative'];
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let timer = null;
+    function show(next) {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((slide, i) => { slide.hidden = i !== index; });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('is-active', i === index);
+            dot.setAttribute('aria-pressed', String(i === index));
+        });
+        caption.textContent = labels[index];
+    }
+    function stop() {
+        clearInterval(timer);
+        timer = null;
+        play.textContent = 'Play';
+        play.setAttribute('aria-label', 'Play slideshow');
+    }
+    function start() {
+        stop();
+        timer = setInterval(() => { if (!document.hidden) show(index + 1); }, 6000);
+        play.textContent = 'Pause';
+        play.setAttribute('aria-label', 'Pause slideshow');
+    }
+    gallery.querySelector('.reorient-prev').addEventListener('click', () => { stop(); show(index - 1); });
+    gallery.querySelector('.reorient-next').addEventListener('click', () => { stop(); show(index + 1); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { stop(); show(i); }));
+    slides.forEach(slide => slide.querySelector('a').addEventListener('click', stop));
+    gallery.addEventListener('focusin', event => { if (event.target !== play) stop(); });
+    play.addEventListener('click', () => { if (timer !== null) stop(); else start(); });
+    if (motion.addEventListener) motion.addEventListener('change', event => { if (event.matches) stop(); });
+    controls.hidden = false;
+    show(0);
+    if (!motion.matches) start(); else stop();
+})();
+</script>
+</body>
+</html>
