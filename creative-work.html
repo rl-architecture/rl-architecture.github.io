@@ -5,45 +5,38 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Creating with Love | RL Architecture</title>
-    <link rel="stylesheet" href="style.css?v=29">
+    <link rel="stylesheet" href="style.css?v=30">
     <link rel="stylesheet" href="creative.css?v=3">
-    <script src="script.js?v=18" defer></script>
+    <script src="script.js?v=19" defer></script>
 </head>
 <body>
 <!-- 02. SHARED HEADER -->
-<header class="header wrap">
-
-    <!-- Website logo -->
-
+<header class="header wrap" id="site-header">
+    <!-- Shared logo and primary navigation -->
     <a class="brand" href="index.html" aria-label="RL Architecture home">
         <img src="assets/logo.webp" alt="RL Architecture">
     </a>
-
     <nav aria-label="Main navigation">
-
-        <!-- Work dropdown menu -->
-
-        <details class="work-menu">
-
-            <summary>
-                Work <span class="nav-chevron" aria-hidden="true"></span>
-            </summary>
-
-            <div class="work-dropdown">
-                <a href="index.html#work">All Work</a>
-                <a href="architecture.html">Architecture</a>
-                <a href="project-management.html">Project &amp; Building Management</a>
-                <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
-                <a href="creative-work.html">Creating with Love</a>
-            </div>
-
-        </details>
-
-        <a href="index.html#about">About</a>
-        <a href="index.html#contact">Contact</a>
-
+        <a href="index.html" data-nav="home">Home</a>
+        <!-- Work text navigates; the separate chevron opens the categories. -->
+        <div class="work-nav">
+            <a href="index.html#work" data-nav="work" class="section-current">Work</a>
+            <details class="work-menu">
+                <summary aria-label="Explore work categories">
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="work-dropdown">
+                    <a href="index.html#work">All Work</a>
+                    <a href="architecture.html">Architecture</a>
+                    <a href="project-management.html">Project &amp; Building Management</a>
+                    <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
+                    <a href="creative-work.html" aria-current="page">Creating with Love</a>
+                </div>
+            </details>
+        </div>
+        <a href="index.html#about" data-nav="about">About</a>
+        <a href="index.html#contact" data-nav="contact">Contact</a>
     </nav>
-
 </header>
 
 

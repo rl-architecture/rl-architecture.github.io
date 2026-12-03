@@ -14,16 +14,16 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
 
     <!-- Website description for search engines -->
-    <meta name="description" content="Rachel Low — a personal portfolio exploring architecture, project delivery and digital innovation.">
+    <meta name="description" content="Rachel Low | a personal portfolio exploring architecture, project delivery and digital innovation.">
 
     <!-- Browser tab title -->
-    <title>RL Architecture — Beyond Architecture</title>
+    <title>Home | RL Architecture</title>
 
     <!-- Connects to the website's visual styling -->
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=30">
 
     <!-- Connects to interactive website functions -->
-<script src="script.js?v=16" defer></script>
+<script src="script.js?v=19" defer></script>
 </head>
 
 <body>
@@ -38,49 +38,32 @@
      Styling: Sections 03 and 11 of style.css.
      ================================================== -->
 
-<header class="header wrap">
-
-    <!-- Website logo: clicking returns to the home section -->
-    <a class="brand" href="#home" aria-label="RL Architecture home">
+<header class="header wrap" id="site-header">
+    <!-- Shared logo and primary navigation -->
+    <a class="brand" href="index.html" aria-label="RL Architecture home">
         <img src="assets/logo.webp" alt="RL Architecture">
     </a>
-
     <nav aria-label="Main navigation">
-
-        <!-- ==========================================
-             02.1 WORK DROPDOWN MENU
-
-             Uses native HTML details and summary.
-             JavaScript is not required to open or close it.
-
-             EDIT HERE:
-             Add, remove or rearrange portfolio categories.
-             ========================================== -->
-
-        <details class="work-menu">
-
-            <!-- Work label and CSS-generated chevron -->
-            <summary>
-                Work <span class="nav-chevron" aria-hidden="true"></span>
-            </summary>
-
-            <!-- Dropdown navigation links -->
-            <div class="work-dropdown">
-                <a href="#work">All Work</a>
-                <a href="architecture.html">Architecture</a>
-                <a href="project-management.html">Project &amp; Building Management</a>
-                <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
-                <a href="creative-work.html">Creating with Love</a>
-            </div>
-
-        </details>
-
-        <!-- Links to sections within the homepage -->
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-
+        <a href="index.html" data-nav="home" aria-current="page">Home</a>
+        <!-- Work text navigates; the separate chevron opens the categories. -->
+        <div class="work-nav">
+            <a href="#work" data-nav="work">Work</a>
+            <details class="work-menu">
+                <summary aria-label="Explore work categories">
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="work-dropdown">
+                    <a href="#work">All Work</a>
+                    <a href="architecture.html">Architecture</a>
+                    <a href="project-management.html">Project &amp; Building Management</a>
+                    <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
+                    <a href="creative-work.html">Creating with Love</a>
+                </div>
+            </details>
+        </div>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
     </nav>
-
 </header>
 
 
@@ -102,8 +85,8 @@
          The first section visitors see.
 
          Styling:
-         Section 04 of style.css — heading and spacing
-         Section 13 of style.css — artwork proportions
+         Section 04 of style.css | heading and spacing
+         Section 13 of style.css | artwork proportions
          ============================================== -->
 
     <section class="hero wrap">
@@ -137,7 +120,7 @@
              ========================================== -->
 
         <div class="hero-art">
-            <img src="assets/hero-kowloon-v2.webp" alt="Kowloon City 2.0 — Architectural sectional illustration">
+            <img src="assets/hero-kowloon-v2.webp" alt="Kowloon City 2.0 | Architectural sectional illustration">
         </div>
 
 
@@ -178,13 +161,17 @@
         <p class="eyebrow">About me</p>
 
         <!-- EDIT HERE: Personal introduction heading -->
-        <h2>An evolving journey through the built environment.</h2>
+        <h2>An evolving journey of curiosity and creativity.</h2>
 
         <!-- EDIT HERE: Professional biography
              Update qualifications, experience and
              career focus as your career develops. -->
 
-        <p>I hold a Master of Architecture from RMIT University and have nearly five years of experience across residential and mixed-use developments. My portfolio brings together architectural design, building operations, project coordination and ongoing explorations in digital technology.</p>
+        <div class="about-copy">
+            <p>With a Master of Architecture from RMIT University and nearly five years of professional experience across residential and mixed-use developments, my journey has evolved from designing spaces to understanding how they are delivered, managed and experienced.</p>
+            <p>My interests extend beyond architecture into project delivery, digital innovation and emerging technologies. Outside of my professional pursuits, I find joy in painting and composing music, creating little pieces of art for the people and moments that inspire me.</p>
+            <p>This portfolio is a collection of what I do, what I love and what I continue to explore.</p>
+        </div>
 
     </section>
 
@@ -214,7 +201,7 @@
             <h2>Explore my work.</h2>
 
             <!-- Update this range if categories are added -->
-            <span class="eyebrow">01 — 04</span>
+            <span class="eyebrow">01 | 04</span>
 
         </div>
 
@@ -409,7 +396,7 @@
                 </h3>
 
                 <!-- Category description -->
-                <p>Paintings created for friends.</p>
+                <p>Paintings and original musical compositions.</p>
 
             </a>
 

@@ -10,6 +10,7 @@
    03. Project Category Filtering
    04. INDIVIDUAL PROJECT IMAGE VIEWER
    05. Project Hero Slideshow
+   06. Shared Navigation
 
    EDITING NOTES
    --------------------------------------------------
@@ -542,3 +543,41 @@ document.querySelectorAll('.case-hero-slider').forEach(function(slider) {
 /* ==================================================
    END OF SECTION 05
    ================================================== */
+
+
+/* ==================================================
+   06. SHARED NAVIGATION
+   Native dropdown with outside-click and Escape support.
+   Homepage links highlight the selected section.
+   ================================================== */
+(() => {
+    const header = document.querySelector('#site-header');
+    if (!header) return;
+    const menu = header.querySelector('.work-menu');
+    const summary = menu?.querySelector('summary');
+    document.addEventListener('click', event => {
+        if (menu?.open && !menu.contains(event.target)) menu.open = false;
+    });
+    menu?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => { menu.open = false; });
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu?.open) {
+            menu.open = false;
+            summary?.focus();
+        }
+    });
+    if (document.querySelector('main#home')) {
+        const updateCurrent = () => {
+            const hash = location.hash.slice(1);
+            const selected = ['work', 'about', 'contact'].includes(hash) ? hash : 'home';
+            header.querySelectorAll('[data-nav]').forEach(link => {
+                if (link.dataset.nav === selected) {
+                    link.setAttribute('aria-current', selected === 'home' ? 'page' : 'location');
+                } else link.removeAttribute('aria-current');
+            });
+        };
+        window.addEventListener('hashchange', updateCurrent);
+        updateCurrent();
+    }
+})();

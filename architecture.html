@@ -14,13 +14,13 @@
     <meta name="description" content="Selected architectural design, technical documentation and fabrication projects by Rachel Low.">
 
     <!-- Title displayed in the browser tab -->
-    <title>Architecture — RL Architecture</title>
+    <title>Architecture | RL Architecture</title>
 
     <!-- Connects to the website's visual styling -->
-    <link rel="stylesheet" href="style.css?v=16">
+    <link rel="stylesheet" href="style.css?v=30">
 
     <!-- Connects to interactive website functions -->
-    <script src="script.js?v=16" defer></script>
+    <script src="script.js?v=19" defer></script>
 </head>
 
 <body>
@@ -31,33 +31,31 @@
      Keep this consistent across all website pages.
      ================================================== -->
 
-<header class="header wrap">
-
-    <!-- Website logo: clicking returns to the homepage -->
+<header class="header wrap" id="site-header">
+    <!-- Shared logo and primary navigation -->
     <a class="brand" href="index.html" aria-label="RL Architecture home">
         <img src="assets/logo.webp" alt="RL Architecture">
     </a>
-
-    <!-- Main navigation menu -->
     <nav aria-label="Main navigation">
-
-        <!-- Expandable Work dropdown menu -->
-        <details class="work-menu">
-            <summary>Work <span class="nav-chevron" aria-hidden="true"></span></summary>
-
-            <div class="work-dropdown">
-                <a href="index.html#work">All Work</a>
-                <a href="architecture.html" aria-current="page">Architecture</a>
-                <a href="project-management.html">Project &amp; Building Management</a>
-                <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
-                <a href="creative-work.html">Creating with Love</a>
-            </div>
-        </details>
-
-        <!-- Links to sections on the homepage -->
-        <a href="index.html#about">About</a>
-        <a href="index.html#contact">Contact</a>
-
+        <a href="index.html" data-nav="home">Home</a>
+        <!-- Work text navigates; the separate chevron opens the categories. -->
+        <div class="work-nav">
+            <a href="index.html#work" data-nav="work" class="section-current">Work</a>
+            <details class="work-menu">
+                <summary aria-label="Explore work categories">
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="work-dropdown">
+                    <a href="index.html#work">All Work</a>
+                    <a href="architecture.html" aria-current="page">Architecture</a>
+                    <a href="project-management.html">Project &amp; Building Management</a>
+                    <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
+                    <a href="creative-work.html">Creating with Love</a>
+                </div>
+            </details>
+        </div>
+        <a href="index.html#about" data-nav="about">About</a>
+        <a href="index.html#contact" data-nav="contact">Contact</a>
     </nav>
 </header>
 

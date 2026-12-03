@@ -32,6 +32,7 @@
    25. Mobile Project Design Refinements
    26. Project Subtitles & Multi-Paragraph Narratives
    27. Unified Project Typography
+   28. Shared Navigation & About Me
 
    EDITING NOTES
    --------------------------------------------------
@@ -1837,3 +1838,34 @@ img {
 /* ==================================================
    END OF RL ARCHITECTURE MAIN STYLESHEET
    ================================================== */
+
+
+/* ==================================================
+   28. SHARED NAVIGATION & ABOUT ME
+   Separate Work link and category chevron.
+   ================================================== */
+.header nav { gap: 48px; }
+.header .work-nav { display: flex; align-items: center; gap: 4px; }
+.header .work-menu > summary { width: 28px; height: 32px; justify-content: center; }
+.header .work-dropdown { top: calc(100% + 12px); }
+.header nav a[aria-current],
+.header nav a.section-current { color: var(--text); }
+.about-copy { color: var(--muted); font-size: 16px; line-height: 1.8; }
+.about-copy p + p { margin-top: 16px; }
+.song-dedication { margin-top: 18px; }
+.song-dedication .song-credit { margin-top: 20px; }
+@media (max-width: 1000px) {
+    .header nav { gap: 32px; }
+}
+@media (max-width: 650px) {
+    .header nav { gap: 20px; font-size: 13px; }
+    .header .work-nav { gap: 0; }
+    .header .work-menu > summary { width: 24px; }
+    .header .work-dropdown { top: 100%; }
+    .about-copy { font-size: 13px; line-height: 1.65; }
+    .about-copy p + p { margin-top: 12px; }
+}
+@media (max-width: 380px) {
+    .header nav { gap: 12px; font-size: 12px; }
+    .header .brand img { width: 46px; }
+}
