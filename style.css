@@ -2030,3 +2030,28 @@ img {
     }
 
 }
+/* ==================================================
+   SHARED PORTFOLIO NOTES & VISUALISATION CREDITS
+   ================================================== */
+
+.portfolio-note,
+.case-figure .portfolio-note {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--muted);
+    text-align: left;
+    margin-top: 10px;
+}
+
+@media (max-width: 650px) {
+
+    .portfolio-note,
+    .case-figure .portfolio-note {
+        font-size: 10px;
+        margin-top: 8px;
+    }
+
+}
