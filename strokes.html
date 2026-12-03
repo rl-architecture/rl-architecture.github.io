@@ -1,16 +1,32 @@
+
 <!doctype html>
 <html lang="en">
+
+<!-- ==================================================
+     01. PAGE SETTINGS
+     ================================================== -->
+
 <head>
-    <!-- 01. PAGE SETTINGS -->
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+
     <title>Strokes | RL Architecture</title>
+
     <link rel="stylesheet" href="style.css?v=29">
     <link rel="stylesheet" href="creative.css?v=3">
+
     <script src="script.js?v=18" defer></script>
+
 </head>
+
 <body>
-<!-- 02. SHARED HEADER -->
+
+
+<!-- ==================================================
+     02. SHARED HEADER & NAVIGATION
+     ================================================== -->
+
 <header class="header wrap">
 
     <!-- Website logo -->
@@ -47,61 +63,303 @@
 </header>
 
 
-<main class="wrap case-study">
-    <!-- 03. TITLE -->
-    <section class="case-header"><a class="case-breadcrumb" href="creative-work.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Creating with Love</span></a><h1>Strokes.</h1></section>
-    <!-- 04. GALLERY: duplicate a link to add another artwork -->
-    <section class="case-opening creative-gallery" aria-label="Artwork gallery">
-        <a class="creative-thumb" href="assets/strokes/kopi-and-kaya.webp" data-title="Kopi &amp; Kaya" aria-label="View Kopi &amp; Kaya">
-            <img src="assets/strokes/kopi-and-kaya.webp" alt="Kopi &amp; Kaya" loading="lazy" decoding="async" draggable="false">
-        </a>
-        <a class="creative-thumb" href="assets/strokes/hollie-and-mollie.webp" data-title="Hollie &amp; Mollie" aria-label="View Hollie &amp; Mollie">
-            <img src="assets/strokes/hollie-and-mollie.webp" alt="Hollie &amp; Mollie" loading="lazy" decoding="async" draggable="false">
-        </a>
-        <a class="creative-thumb" href="assets/strokes/sheeps-and-co.webp" data-title="Sheeps &amp; Co." aria-label="View Sheeps &amp; Co.">
-            <img src="assets/strokes/sheeps-and-co.webp" alt="Sheeps &amp; Co." loading="lazy" decoding="async" draggable="false">
-        </a>
-        <a class="creative-thumb" href="assets/strokes/for-nat.webp" data-title="For Nat" aria-label="View For Nat">
-            <img src="assets/strokes/for-nat.webp" alt="For Nat" loading="lazy" decoding="async" draggable="false">
-        </a>
-        <a class="creative-thumb" href="assets/strokes/mr-and-mrs.webp" data-title="Mr. &amp; Mrs." aria-label="View Mr. &amp; Mrs.">
-            <img src="assets/strokes/mr-and-mrs.webp" alt="Mr. &amp; Mrs." loading="lazy" decoding="async" draggable="false">
-        </a>
-        <a class="creative-thumb" href="assets/strokes/annie-my-pistachio.webp" data-title="Annie, My Pistachio" aria-label="View Annie, My Pistachio">
-            <img src="assets/strokes/annie-my-pistachio.webp" alt="Annie, My Pistachio" loading="lazy" decoding="async" draggable="false">
-        </a>
-        <a class="creative-thumb" href="assets/strokes/super-harry.webp" data-title="Super Harry" aria-label="View Super Harry">
-            <img src="assets/strokes/super-harry.webp" alt="Super Harry" loading="lazy" decoding="async" draggable="false">
-        </a>
-    </section>
-    <!-- 05. FULL-SCREEN ARTWORK VIEWER -->
-    <dialog id="strokes-viewer" class="creative-lightbox" aria-label="Artwork preview">
-        <div class="creative-toolbar"><button type="button" data-close aria-label="Close preview"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
-        <div class="creative-view">
-            <button type="button" data-prev aria-label="Previous artwork"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
-            <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
-            <button type="button" data-next aria-label="Next artwork"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
-        </div>
-    </dialog>
-</main>
-<!-- 06. SHARED FOOTER -->
-<footer class="footer wrap">
+<!-- ==================================================
+     MAIN PAGE CONTENT
+     ================================================== -->
 
-    <!-- Closing statement -->
+<main class="wrap case-study">
+
+
+    <!-- ==============================================
+         03. PAGE TITLE & BREADCRUMB
+         ============================================== -->
+
+    <section class="case-header">
+
+        <a class="case-breadcrumb" href="creative-work.html">
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M20 12H4M10 6L4 12L10 18"/>
+            </svg>
+
+            <span>Creating with Love</span>
+
+        </a>
+
+        <h1>Strokes.</h1>
+
+    </section>
+
+
+    <!-- ==============================================
+         04. ARTWORK GALLERY
+
+         Desktop: Three columns
+         Mobile: Two columns
+
+         Thumbnails are automatically cropped.
+         Full artwork proportions are preserved
+         when opened in the lightbox.
+
+         EDITING GUIDE:
+         Duplicate an artwork block to add new work.
+         Update href, src, data-title and alt text.
+
+         object-position controls thumbnail framing.
+         50% = centred
+         Lower percentage = artwork shifts right
+         Higher percentage = artwork shifts left
+         ============================================== -->
+
+    <section class="case-opening creative-gallery"
+             aria-label="Artwork gallery">
+
+
+        <!-- ==========================================
+             ARTWORK 01: Kopi & Kaya
+             ========================================== -->
+
+        <a class="creative-thumb"
+           href="assets/strokes/kopi-and-kaya.webp"
+           data-title="Kopi &amp; Kaya"
+           aria-label="View Kopi &amp; Kaya">
+
+            <img src="assets/strokes/kopi-and-kaya.webp"
+                 alt="Kopi &amp; Kaya"
+                 loading="lazy"
+                 decoding="async"
+                 draggable="false">
+
+        </a>
+
+
+        <!-- ==========================================
+             ARTWORK 02: Hollie & Mollie
+             ========================================== -->
+
+        <a class="creative-thumb"
+           href="assets/strokes/hollie-and-mollie.webp"
+           data-title="Hollie &amp; Mollie"
+           aria-label="View Hollie &amp; Mollie">
+
+            <img src="assets/strokes/hollie-and-mollie.webp"
+                 alt="Hollie &amp; Mollie"
+                 loading="lazy"
+                 decoding="async"
+                 draggable="false">
+
+        </a>
+
+
+        <!-- ==========================================
+             ARTWORK 03: Sheeps & Co.
+             ========================================== -->
+
+        <a class="creative-thumb"
+           href="assets/strokes/sheeps-and-co.webp"
+           data-title="Sheeps &amp; Co."
+           aria-label="View Sheeps &amp; Co.">
+
+            <img src="assets/strokes/sheeps-and-co.webp"
+                 alt="Sheeps &amp; Co."
+                 loading="lazy"
+                 decoding="async"
+                 draggable="false">
+
+        </a>
+
+
+        <!-- ==========================================
+             ARTWORK 04: For Nat
+
+             Custom thumbnail crop positioning.
+             ========================================== -->
+
+        <a class="creative-thumb"
+           href="assets/strokes/for-nat.webp"
+           data-title="For Nat"
+           aria-label="View For Nat">
+
+            <img src="assets/strokes/for-nat.webp"
+                 alt="For Nat"
+                 loading="lazy"
+                 decoding="async"
+                 draggable="false"
+                 style="object-position: 38% center;">
+
+        </a>
+
+
+        <!-- ==========================================
+             ARTWORK 05: Mr. & Mrs.
+
+             Custom thumbnail crop positioning.
+             ========================================== -->
+
+        <a class="creative-thumb"
+           href="assets/strokes/mr-and-mrs.webp"
+           data-title="Mr. &amp; Mrs."
+           aria-label="View Mr. &amp; Mrs.">
+
+            <img src="assets/strokes/mr-and-mrs.webp"
+                 alt="Mr. &amp; Mrs."
+                 loading="lazy"
+                 decoding="async"
+                 draggable="false"
+                 style="object-position: 35% center;">
+
+        </a>
+
+
+        <!-- ==========================================
+             ARTWORK 06: Annie, My Pistachio
+             ========================================== -->
+
+        <a class="creative-thumb"
+           href="assets/strokes/annie-my-pistachio.webp"
+           data-title="Annie, My Pistachio"
+           aria-label="View Annie, My Pistachio">
+
+            <img src="assets/strokes/annie-my-pistachio.webp"
+                 alt="Annie, My Pistachio"
+                 loading="lazy"
+                 decoding="async"
+                 draggable="false">
+
+        </a>
+
+
+        <!-- ==========================================
+             ARTWORK 07: Super Harry
+             ========================================== -->
+
+        <a class="creative-thumb"
+           href="assets/strokes/super-harry.webp"
+           data-title="Super Harry"
+           aria-label="View Super Harry">
+
+            <img src="assets/strokes/super-harry.webp"
+                 alt="Super Harry"
+                 loading="lazy"
+                 decoding="async"
+                 draggable="false">
+
+        </a>
+
+    </section>
+
+
+    <!-- ==============================================
+         05. FULL-SCREEN ARTWORK VIEWER
+
+         Original image proportions.
+         Artwork name centred underneath.
+         Minimalist borderless SVG controls.
+         ============================================== -->
+
+    <dialog id="strokes-viewer"
+            class="creative-lightbox"
+            aria-label="Artwork preview">
+
+
+        <!-- 05.1 Close button -->
+
+        <div class="creative-toolbar">
+
+            <button type="button"
+                    data-close
+                    aria-label="Close preview">
+
+                <svg class="case-nav-arrow"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+                    <path d="M6 6L18 18M18 6L6 18"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+
+        <!-- 05.2 Artwork and navigation -->
+
+        <div class="creative-view">
+
+
+            <!-- Previous artwork -->
+
+            <button type="button"
+                    data-prev
+                    aria-label="Previous artwork">
+
+                <svg class="case-nav-arrow"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+                    <path d="M20 12H4M10 6L4 12L10 18"/>
+                </svg>
+
+            </button>
+
+
+            <!-- Full artwork and title -->
+
+            <figure>
+
+                <img alt="">
+
+                <figcaption aria-live="polite"></figcaption>
+
+            </figure>
+
+
+            <!-- Next artwork -->
+
+            <button type="button"
+                    data-next
+                    aria-label="Next artwork">
+
+                <svg class="case-nav-arrow"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+                    <path d="M4 12H20M14 6L20 12L14 18"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</main>
+
+
+<!-- ==================================================
+     06. SHARED FOOTER
+     ================================================== -->
+
+<footer class="footer wrap">
 
     <h2>Always exploring.</h2>
 
-    <!-- Current location -->
-
     <p>Sydney, Australia</p>
-
-    <!-- Professional profile -->
 
     <a href="https://www.linkedin.com/in/racheljhlow/">
         LinkedIn
     </a>
-
-    <!-- Copyright information -->
 
     <div class="footnote">
         &copy; 2026 Rachel Low · Personal portfolio
@@ -109,37 +367,186 @@
 
 </footer>
 
+
+<!-- ==================================================
+     07. ARTWORK LIGHTBOX FUNCTIONALITY
+
+     07.1 Open and display artwork
+     07.2 Previous and next controls
+     07.3 Keyboard navigation
+     07.4 Close and restore page scrolling
+     07.5 Mobile swipe navigation
+     ================================================== -->
+
 <script>
-/* 07. Gallery lightbox: one collection, keyboard and swipe navigation */
+
 (() => {
-    const links = Array.from(document.querySelectorAll('.creative-thumb'));
+
+    const links = Array.from(
+        document.querySelectorAll('.creative-thumb')
+    );
+
     const dialog = document.querySelector('#strokes-viewer');
-    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    if (!dialog || typeof dialog.showModal !== 'function') {
+        return;
+    }
+
     const image = dialog.querySelector('img');
     const caption = dialog.querySelector('figcaption');
-    let current = 0, opener = null, startX = null, startY = null, oldOverflow = '';
+
+    let current = 0;
+    let opener = null;
+    let startX = null;
+    let startY = null;
+    let oldOverflow = '';
+
+
+    /* ==============================================
+       07.1 OPEN AND DISPLAY ARTWORK
+       ============================================== */
+
     function show(index) {
+
         current = (index + links.length) % links.length;
+
         const link = links[current];
+
         image.src = link.href;
         image.alt = link.querySelector('img').alt;
+
         caption.textContent = link.dataset.title || '';
+
     }
-    links.forEach((link,index) => link.addEventListener('click',event => {
-        event.preventDefault(); opener = link; show(index); dialog.showModal();
-        oldOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
-        dialog.querySelector('[data-close]').focus();
-    }));
-    dialog.querySelector('[data-close]').addEventListener('click',() => dialog.close());
-    dialog.querySelector('[data-prev]').addEventListener('click',() => show(current-1));
-    dialog.querySelector('[data-next]').addEventListener('click',() => show(current+1));
-    dialog.addEventListener('keydown',event => {
-        if(event.key === 'ArrowLeft' || event.key === 'ArrowRight') {event.preventDefault();show(current+(event.key === 'ArrowLeft'?-1:1));}
+
+
+    links.forEach((link, index) => {
+
+        link.addEventListener('click', event => {
+
+            event.preventDefault();
+
+            opener = link;
+
+            show(index);
+
+            dialog.showModal();
+
+            oldOverflow = document.body.style.overflow;
+
+            document.body.style.overflow = 'hidden';
+
+            dialog.querySelector('[data-close]').focus();
+
+        });
+
     });
-    dialog.addEventListener('close',() => {document.body.style.overflow = oldOverflow; opener?.focus();});
-    image.addEventListener('touchstart',event => {startX=event.touches[0].clientX;startY=event.touches[0].clientY;},{passive:true});
-    image.addEventListener('touchend',event => {if(startX===null)return;const dx=event.changedTouches[0].clientX-startX,dy=event.changedTouches[0].clientY-startY;if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy))show(current+(dx<0?1:-1));startX=null;startY=null;},{passive:true});
+
+
+    /* ==============================================
+       07.2 PREVIOUS AND NEXT CONTROLS
+       ============================================== */
+
+    dialog.querySelector('[data-close]')
+        .addEventListener('click', () => {
+
+            dialog.close();
+
+        });
+
+
+    dialog.querySelector('[data-prev]')
+        .addEventListener('click', () => {
+
+            show(current - 1);
+
+        });
+
+
+    dialog.querySelector('[data-next]')
+        .addEventListener('click', () => {
+
+            show(current + 1);
+
+        });
+
+
+    /* ==============================================
+       07.3 KEYBOARD NAVIGATION
+       ============================================== */
+
+    dialog.addEventListener('keydown', event => {
+
+        if (
+            event.key === 'ArrowLeft' ||
+            event.key === 'ArrowRight'
+        ) {
+
+            event.preventDefault();
+
+            show(
+                current + (event.key === 'ArrowLeft' ? -1 : 1)
+            );
+
+        }
+
+    });
+
+
+    /* ==============================================
+       07.4 CLOSE AND RESTORE PAGE SCROLLING
+       ============================================== */
+
+    dialog.addEventListener('close', () => {
+
+        document.body.style.overflow = oldOverflow;
+
+        opener?.focus();
+
+    });
+
+
+    /* ==============================================
+       07.5 MOBILE SWIPE NAVIGATION
+       ============================================== */
+
+    image.addEventListener('touchstart', event => {
+
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+
+    }, { passive: true });
+
+
+    image.addEventListener('touchend', event => {
+
+        if (startX === null) return;
+
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+
+        if (
+            Math.abs(dx) > 50 &&
+            Math.abs(dx) > Math.abs(dy)
+        ) {
+
+            show(current + (dx < 0 ? 1 : -1));
+
+        }
+
+        startX = null;
+        startY = null;
+
+    }, { passive: true });
+
 })();
+
 </script>
+
+
+<!-- ==================================================
+     END OF STROKES PAGE
+     ================================================== -->
+
 </body>
 </html>
