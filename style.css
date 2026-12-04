@@ -2056,3 +2056,15 @@ img {
     flex-shrink: 0;
     margin: 0;
 }
+/* Global header logo refinement */
+
+.header .brand img {
+    transform: scale(1.30);
+    transform-origin: left center;
+}
+
+@media (max-width: 650px) {
+    .header .brand img {
+        transform: scale(1.20);
+    }
+}
