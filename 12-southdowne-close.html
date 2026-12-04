@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- 01. PAGE SETTINGS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="12 Southdowne Close. Dual-occupancy residential design and technical documentation in Springvale, 2021.">
+    <title>12 Southdowne Close | RL Architecture</title>
+    <link rel="stylesheet" href="style.css?v=36">
+    <script src="script.js?v=20" defer></script>
+    <!-- PROJECT-SPECIFIC DRAWING GALLERY -->
+    <style>
+        .residential-project .case-opening { display: block; }
+        .residential-project .case-narrative { margin: 0 0 24px; }
+        .residential-project .case-figure { margin: 0; min-width: 0; }
+        .residential-project .case-figure img {
+            display: block; width: 100%; height: auto; aspect-ratio: auto;
+            object-fit: contain; cursor: default; transform: none !important;
+            scale: none !important; transition: none !important;
+        }
+        .residential-project .drawing-gallery { display: block; margin-top: 40px; }
+        .residential-project .drawing-header {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+        }
+        .residential-project .drawing-header h2 {
+            font-size: clamp(18px, 2vw, 28px); font-weight: 300; margin: 0;
+        }
+        .residential-project .drawing-controls {
+            display: flex; align-items: center; gap: 10px; margin-left: auto;
+        }
+        .residential-project .drawing-controls[hidden],
+        .residential-project .drawing-sheet[hidden] { display: none !important; }
+        .residential-project .drawing-controls button {
+            display: grid; place-items: center; width: 36px; height: 36px;
+            padding: 8px; border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
+        }
+        .residential-project .drawing-controls button:hover:not(:disabled) { background: rgba(255,255,255,.08); }
+        .residential-project .drawing-controls button:disabled { opacity: .25; cursor: default; }
+        .residential-project .drawing-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+        .residential-project .drawing-controls svg { width: 100%; height: 100%; }
+        .residential-project .drawing-counter { color: var(--muted,#aaa); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .residential-project .drawing-sheet + .drawing-sheet { margin-top: 24px; }
+        .residential-project .drawing-gallery.is-enhanced .drawing-sheet { margin-top: 0; }
+        .residential-project .drawing-sheet figcaption { margin-top: 10px; }
+        .residential-project .drawing-status { color: var(--muted,#aaa); font-size: 12px; }
+        .residential-project .case-navigation .nav-end { white-space: nowrap; }
+        .residential-project .case-navigation .nav-end .case-nav-arrow { display: inline-block; vertical-align: -.18em; }
+        @media (max-width: 650px) {
+            .residential-project .case-narrative { margin-bottom: 18px; }
+            .residential-project .drawing-gallery { margin-top: 30px; }
+            .residential-project .drawing-header { margin-bottom: 12px; }
+            .residential-project .drawing-controls { gap: 6px; }
+            .residential-project .case-navigation a { display: block; font-size: 13px; text-align: left; }
+            .residential-project .case-navigation .case-nav-arrow { display: inline-block; vertical-align: -.18em; width: 16px; height: 16px; }
+            .residential-project .case-navigation .nav-end { white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+<!-- 02. SHARED HEADER -->
+
+<header class="header wrap" id="site-header">
+
+    <a class="brand" href="index.html" aria-label="RL Architecture home">
+        <img src="assets/logo.webp" alt="RL Architecture">
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html" data-nav="home">Home</a>
+
+        <div class="work-nav">
+
+            <a href="index.html#work"
+               data-nav="work"
+               class="section-current">Work</a>
+
+            <details class="work-menu">
+
+                <summary aria-label="Explore work categories">
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                </summary>
+
+                <div class="work-dropdown">
+                    <a href="index.html#work">All Work</a>
+
+                    <a href="architecture.html"
+                       aria-current="page">Architecture</a>
+
+                    <a href="project-management.html">
+                        Project &amp; Building Management
+                    </a>
+
+                    <a href="digital-innovation.html">
+                        AI &amp; Digital Innovation
+                    </a>
+
+                    <a href="creative-work.html">
+                        Creating with Love
+                    </a>
+                </div>
+
+            </details>
+
+        </div>
+
+        <a href="index.html#about" data-nav="about">About</a>
+        <a href="index.html#contact" data-nav="contact">Contact</a>
+
+    </nav>
+
+</header>
+
+
+
+<main class="wrap case-study residential-project">
+    <!-- 03. PROJECT TITLE & INFORMATION -->
+    <section class="case-header">
+        <a class="case-breadcrumb" href="architecture.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Architecture</span></a>
+        <p class="eyebrow">12 / Technical Documentation</p>
+        <h1>12 Southdowne Close.</h1>
+        <p class="case-meta case-project-info">Two Double-storey Dwellings &middot; Springvale &middot; 2021</p>
+    </section>
+    <!-- 04. PROJECT INTRODUCTION & VISUALISATION -->
+    <section class="case-opening" aria-label="Project introduction and exterior render">
+        <div class="case-narrative">
+            <p class="case-copy">Designed for two double-storey dwellings in Springvale, the proposal responds to the existing streetscape through a coordinated architectural expression and a material palette informed by the neighbourhood. The layout draws natural light into the homes and connects the main living areas to north-facing private open spaces.</p>
+            <p class="case-copy">The documentation explores site planning, internal courtyards, living arrangements, elevations, landscape design and planning considerations including site coverage, permeability, private open space and overshadowing.</p>
+        </div>
+        <figure class="case-figure">
+            <img src="assets/12-southdowne-close.webp" alt="Exterior architectural visualisation of 12 Southdowne Close" width="1610" height="977" decoding="async" draggable="false">
+        </figure>
+    </section>
+    <!-- 05. TECHNICAL DOCUMENTATION -->
+    <section class="case-composition drawing-gallery" aria-labelledby="drawing-title">
+        <div class="drawing-header">
+            <h2 id="drawing-title">Technical Documentation</h2>
+            <div class="drawing-controls" hidden>
+                <span class="drawing-counter" aria-live="polite" aria-atomic="true">01 / 09</span>
+                <button type="button" class="drawing-prev" aria-label="Previous drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
+                <button type="button" class="drawing-next" aria-label="Next drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+            </div>
+        </div>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/12-southdowne-close/01-site-roof-plan.webp" alt="Site and roof plan" width="2048" height="1436" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Site and roof plan</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/12-southdowne-close/02-ground-floor-plan.webp" alt="Ground floor plan" width="2048" height="1436" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Ground floor plan</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/12-southdowne-close/03-first-floor-plan.webp" alt="First floor plan and development summary" width="2048" height="1436" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>First floor plan and development summary</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/12-southdowne-close/04-east-elevation-streetscape.webp" alt="East elevation and streetscape" width="2048" height="1436" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>East elevation and streetscape</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/12-southdowne-close/05-north-south-elevations.webp" alt="North and south elevations" width="2048" height="1436" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>North and south elevations</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/12-southdowne-close/06-west-elevation.webp" alt="West elevation and setback envelope" width="2048" height="1436" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>West elevation and setback envelope</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/12-southdowne-close/07-landscape-plan.webp" alt="Landscape plan, planting schedule and specifications" width="2048" height="1436" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Landscape plan, planting schedule and specifications</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/12-southdowne-close/08-site-area-analysis.webp" alt="Site coverage, permeability, garden area and private open space" width="2048" height="1436" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Site coverage, permeability, garden area and private open space</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/12-southdowne-close/09-overshadowing-analysis.webp" alt="Overshadowing analysis" width="2048" height="1436" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Overshadowing analysis</span></figcaption>
+            </figure>
+        <div class="drawing-status" role="status"></div>
+    </section>
+    <!-- 06. PROJECT NAVIGATION -->
+    <nav class="case-navigation" aria-label="Project navigation">
+        <a href="architecture.html#building-001"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg> <span>Previous project: Building 001</span></a>
+        <a href="204-westall-road.html"><span>Next project: 204 Westall <span class="nav-end">Road <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></span></span></a>
+    </nav>
+</main>
+<!-- 07. SHARED FOOTER -->
+
+<footer id="contact" class="footer wrap">
+
+    <p class="eyebrow contact-label">Contact me</p>
+
+    <div class="contact-links">
+
+        <a href="mailto:rachellow.architecture@gmail.com">
+
+            Email
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M5 19L19 5M5 5H19V19"/>
+            </svg>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/racheljhlow/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            LinkedIn
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M5 19L19 5M5 5H19V19"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+    <div class="footnote">
+        &copy; 2026 Rachel Low &middot; Personal portfolio
+    </div>
+
+</footer>
+
+
+<!-- 08. TECHNICAL DRAWING GALLERY -->
+<script>
+(() => {
+    const gallery = document.querySelector('.drawing-gallery');
+    if (!gallery) return;
+    const sheets = [...gallery.querySelectorAll('.drawing-sheet')];
+    const images = sheets.map(sheet => sheet.querySelector('img'));
+    const controls = gallery.querySelector('.drawing-controls');
+    const previous = gallery.querySelector('.drawing-prev');
+    const next = gallery.querySelector('.drawing-next');
+    const counter = gallery.querySelector('.drawing-counter');
+    const status = gallery.querySelector('.drawing-status');
+    if (!sheets.length || images.some(image => !image) || !controls || !previous || !next || !counter || !status) return;
+    let current = 0;
+    let pending = false;
+
+    // Keep the current sheet visible until the requested image has decoded.
+    async function prepareImage(index) {
+        const image = images[index];
+        if (!image) return false;
+        if (typeof image.decode === 'function') {
+            try { await image.decode(); return image.naturalWidth > 0; }
+            catch { return false; }
+        }
+        if (image.complete) return image.naturalWidth > 0;
+        return new Promise(resolve => {
+            image.addEventListener('load', () => resolve(true), { once: true });
+            image.addEventListener('error', () => resolve(false), { once: true });
+        });
+    }
+    function prepareNeighbours() {
+        if (current > 0) void prepareImage(current - 1);
+        if (current < sheets.length - 1) void prepareImage(current + 1);
+    }
+    function render() {
+        sheets.forEach((sheet, index) => { sheet.hidden = index !== current; });
+        counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(sheets.length).padStart(2, '0');
+        previous.disabled = current === 0;
+        next.disabled = current === sheets.length - 1;
+    }
+    async function goTo(index) {
+        if (pending || index < 0 || index >= sheets.length || index === current) return;
+        pending = true;
+        status.textContent = '';
+        try {
+            if (await prepareImage(index)) {
+                current = index;
+                render();
+                prepareNeighbours();
+            } else {
+                status.textContent = 'Drawing could not load. Please try again.';
+            }
+        } finally { pending = false; }
+    }
+    previous.addEventListener('click', () => { void goTo(current - 1); });
+    next.addEventListener('click', () => { void goTo(current + 1); });
+    render();
+    gallery.classList.add('is-enhanced');
+    controls.hidden = false;
+    prepareNeighbours();
+})();
+</script>
+</body>
+</html>
