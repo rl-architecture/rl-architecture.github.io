@@ -24,7 +24,24 @@
         .reorient-play svg { width: 18px; height: 18px; display: block; }
         .reorient-play svg[hidden] { display: none; }
         .reorient-caption { text-align: center; }
+        /* Keep the final word and navigation arrow together. */
+        .reorient-nav-ending { white-space: nowrap; }
+        .reorient-nav-ending .case-nav-arrow {
+            display: inline-block;
+            vertical-align: -0.2em;
+        }
         @media (max-width: 650px) {
+            .case-navigation {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                font-size: 12px;
+                line-height: 1.65;
+            }
+            .case-navigation a { max-width: 100%; }
+            .case-navigation .reorient-next-project { display: block; }
+            .case-navigation .case-nav-arrow { width: 14px; height: 14px; }
+
             .reorient-layout { grid-template-columns: 1fr; gap: 24px; }
             .reorient-gallery { width: 100%; margin: 0 auto; }
         }
@@ -127,7 +144,7 @@
     <!-- 06. PROJECT NAVIGATION -->
     <nav class="case-navigation" aria-label="Project navigation">
         <a href="extremely-small-but-very-loud.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Previous project: Extremely Small But Very Loud</span></a>
-        <a href="re-industrialisation.html"><span>Next project: Re-Industrialisation: Bigness &amp; Network</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
+        <a href="re-industrialisation.html" class="reorient-next-project"><span>Next project: Re-Industrialisation: Bigness &amp; <span class="reorient-nav-ending">Network&nbsp;<svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></span></span></a>
     </nav>
 </main>
 <!-- 07. SHARED FOOTER -->

@@ -177,7 +177,7 @@
             </figure>
             <div class="industrial-motion-grid">
                 <figure class="case-figure industrial-motion-frame">
-                    <video loop muted playsinline preload="metadata" data-animation="systems" aria-label="Systems animation">
+                    <video autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/re-industrialisation/systems-poster.webp" data-animation="systems" aria-label="Systems animation">
                         <source src="assets/re-industrialisation/systems.mp4" type="video/mp4">
                     </video>
                     <button type="button" class="industrial-motion-toggle" aria-label="Play Systems animation">
@@ -185,7 +185,7 @@
                     </button>
                 </figure>
                 <figure class="case-figure industrial-motion-frame">
-                    <video loop muted playsinline preload="metadata" data-animation="experiments" aria-label="Experiments animation">
+                    <video autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/re-industrialisation/experiments-poster.webp" data-animation="experiments" aria-label="Experiments animation">
                         <source src="assets/re-industrialisation/experiments.mp4" type="video/mp4">
                     </video>
                     <button type="button" class="industrial-motion-toggle" aria-label="Play Experiments animation">
@@ -193,7 +193,7 @@
                     </button>
                 </figure>
                 <figure class="case-figure industrial-motion-frame">
-                    <video loop muted playsinline preload="metadata" data-animation="growing-stages" aria-label="Growing Stages animation">
+                    <video autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/re-industrialisation/growing-stages-poster.webp" data-animation="growing-stages" aria-label="Growing Stages animation">
                         <source src="assets/re-industrialisation/growing-stages.mp4" type="video/mp4">
                     </video>
                     <button type="button" class="industrial-motion-toggle" aria-label="Play Growing Stages animation">
@@ -256,6 +256,16 @@
         const name = video.getAttribute('aria-label');
 
         const iconPath = button.querySelector('svg path');
+        let manuallyPaused = false;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.autoplay = !motion.matches;
+
+        function tryAutoplay() {
+            if (motion.matches || manuallyPaused || !video.paused || video.error) return;
+            video.play().catch(updateIcon);
+        }
 
         function updateIcon() {
             const paused = video.paused || video.ended || !!video.error;
@@ -271,8 +281,14 @@
         }
 
         button.addEventListener('click', () => {
-            if (video.paused || video.ended) video.play().catch(updateIcon);
-            else video.pause();
+            if (video.paused || video.ended) {
+                manuallyPaused = false;
+                video.play().catch(updateIcon);
+            } else {
+                manuallyPaused = true;
+                video.autoplay = false;
+                video.pause();
+            }
             updateIcon();
         });
         ['play','playing','pause','ended','loadeddata','error','emptied','timeupdate'].forEach(event =>
@@ -300,11 +316,22 @@
         if ('ResizeObserver' in window) new ResizeObserver(fitVideo).observe(frame);
         else window.addEventListener('resize', fitVideo);
         fitVideo();
-        if (!motion.matches) video.play().catch(updateIcon);
+        /* Retry when the video enters the viewport, without overriding a manual pause. */
+        if ('IntersectionObserver' in window) {
+            const visibilityObserver = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) tryAutoplay();
+            }, { threshold: 0.15 });
+            visibilityObserver.observe(frame);
+        } else {
+            tryAutoplay();
+        }
         updateIcon();
     });
     motion.addEventListener('change', event => {
-        if (event.matches) videos.forEach(video => video.pause());
+        if (event.matches) videos.forEach(video => {
+            video.autoplay = false;
+            video.pause();
+        });
     });
 
 })();
