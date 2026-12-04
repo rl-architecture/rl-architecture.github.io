@@ -55,11 +55,38 @@
             object-fit: contain;
         }
 
-        /* 02. INDIVIDUAL VIDEO PLAYBACK BUTTONS */
+        /* 02. VIDEO PREVIEWS AND INDIVIDUAL PLAYBACK BUTTONS */
+        .industrial-motion-frame video { pointer-events: none; }
+        .industrial-motion-frame video::-webkit-media-controls { display: none !important; }
+        .industrial-motion-frame video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+        .industrial-motion-preview {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            background: var(--bg, #141414);
+            pointer-events: none;
+        }
+        .industrial-motion-preview[hidden], .industrial-motion-preview canvas[hidden] { display: none !important; }
+        .industrial-motion-preview img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            cursor: default;
+        }
+        .industrial-motion-preview canvas {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: none;
+        }
+        .industrial-motion-preview.has-still img { visibility: hidden; }
+
         .industrial-motion-toggle {
             position: absolute;
             left: 50%;
-            bottom: 0;
+            bottom: 2px;
             transform: translateX(-50%);
             display: grid;
             place-items: center;
@@ -78,7 +105,7 @@
             height: 24px;
             padding: 5px;
             border-radius: 50%;
-            background: rgba(40,40,40,.32);
+            background: rgba(40,40,40,.65);
             transition: background .2s ease;
         }
         .industrial-motion-toggle:hover svg,
@@ -101,7 +128,7 @@
         @media (max-width: 650px) {
             .industrial-research { --media-gap: 6px; }
             .industrial-final-grid { gap: 6px; margin-top: 12px; }
-            .industrial-motion-toggle { bottom: -3px; }
+            .industrial-motion-toggle { bottom: 0; }
             .industrial-motion-toggle svg { width: 18px; height: 18px; padding: 4px; }
 
 
@@ -177,25 +204,37 @@
             </figure>
             <div class="industrial-motion-grid">
                 <figure class="case-figure industrial-motion-frame">
-                    <video autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/re-industrialisation/systems-poster.webp" data-animation="systems" aria-label="Systems animation">
+                    <video autoplay loop muted playsinline webkit-playsinline preload="auto" poster="assets/re-industrialisation/systems-poster.webp" data-animation="systems" aria-label="Systems animation">
                         <source src="assets/re-industrialisation/systems.mp4" type="video/mp4">
                     </video>
+                    <div class="industrial-motion-preview" aria-hidden="true">
+                        <img src="assets/re-industrialisation/systems-poster.webp" alt="" draggable="false">
+                        <canvas hidden></canvas>
+                    </div>
                     <button type="button" class="industrial-motion-toggle" aria-label="Play Systems animation">
                         <svg class="industrial-playback-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg>
                     </button>
                 </figure>
                 <figure class="case-figure industrial-motion-frame">
-                    <video autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/re-industrialisation/experiments-poster.webp" data-animation="experiments" aria-label="Experiments animation">
+                    <video autoplay loop muted playsinline webkit-playsinline preload="auto" poster="assets/re-industrialisation/experiments-poster.webp" data-animation="experiments" aria-label="Experiments animation">
                         <source src="assets/re-industrialisation/experiments.mp4" type="video/mp4">
                     </video>
+                    <div class="industrial-motion-preview" aria-hidden="true">
+                        <img src="assets/re-industrialisation/experiments-poster.webp" alt="" draggable="false">
+                        <canvas hidden></canvas>
+                    </div>
                     <button type="button" class="industrial-motion-toggle" aria-label="Play Experiments animation">
                         <svg class="industrial-playback-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg>
                     </button>
                 </figure>
                 <figure class="case-figure industrial-motion-frame">
-                    <video autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/re-industrialisation/growing-stages-poster.webp" data-animation="growing-stages" aria-label="Growing Stages animation">
+                    <video autoplay loop muted playsinline webkit-playsinline preload="auto" poster="assets/re-industrialisation/growing-stages-poster.webp" data-animation="growing-stages" aria-label="Growing Stages animation">
                         <source src="assets/re-industrialisation/growing-stages.mp4" type="video/mp4">
                     </video>
+                    <div class="industrial-motion-preview" aria-hidden="true">
+                        <img src="assets/re-industrialisation/growing-stages-poster.webp" alt="" draggable="false">
+                        <canvas hidden></canvas>
+                    </div>
                     <button type="button" class="industrial-motion-toggle" aria-label="Play Growing Stages animation">
                         <svg class="industrial-playback-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg>
                     </button>
@@ -254,6 +293,10 @@
         const frame = video.closest('.industrial-motion-frame');
         const button = frame.querySelector('.industrial-motion-toggle');
         const name = video.getAttribute('aria-label');
+        const preview = frame.querySelector('.industrial-motion-preview');
+        const canvas = preview.querySelector('canvas');
+        let hasPlayed = false;
+        let playPending = false;
 
         const iconPath = button.querySelector('svg path');
         let manuallyPaused = false;
@@ -262,10 +305,44 @@
         video.playsInline = true;
         video.autoplay = !motion.matches;
 
+        function requestPlay() {
+            if (playPending || video.error) return;
+            playPending = true;
+            // Call directly inside the click handler when playback needs a user gesture.
+            video.play().catch(() => { showPreview(); updateIcon(); })
+                .finally(() => { playPending = false; });
+        }
         function tryAutoplay() {
             if (motion.matches || manuallyPaused || !video.paused || video.error) return;
-            video.play().catch(updateIcon);
+            requestPlay();
         }
+        function showPreview() {
+            preview.hidden = false;
+            canvas.hidden = true;
+            preview.classList.remove('has-still');
+            // Preserve the last visible frame on a manual pause, if available.
+            if (hasPlayed && video.readyState >= 2 && video.videoWidth && video.videoHeight) {
+                try {
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    canvas.getContext('2d').drawImage(video, 0, 0);
+                    canvas.style.width = video.style.width || '100%';
+                    canvas.style.height = video.style.height || '100%';
+                    canvas.style.clipPath = video.style.clipPath;
+                    canvas.hidden = false;
+                    preview.classList.add('has-still');
+                } catch { /* Keep the original poster if a frame cannot be captured. */ }
+            }
+        }
+        video.addEventListener('playing', () => {
+            hasPlayed = true;
+            preview.hidden = false;
+            // Wait for the first rendered frame before revealing the video.
+            const reveal = () => { if (!video.paused && !video.error) preview.hidden = true; };
+            if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(reveal);
+            else requestAnimationFrame(reveal);
+        });
+        ['pause', 'ended', 'error', 'emptied'].forEach(event => video.addEventListener(event, showPreview));
 
         function updateIcon() {
             const paused = video.paused || video.ended || !!video.error;
@@ -283,7 +360,7 @@
         button.addEventListener('click', () => {
             if (video.paused || video.ended) {
                 manuallyPaused = false;
-                video.play().catch(updateIcon);
+                requestPlay();
             } else {
                 manuallyPaused = true;
                 video.autoplay = false;
@@ -310,6 +387,11 @@
             video.style.width = (w * scale) + 'px';
             video.style.height = (h * scale) + 'px';
             video.style.clipPath = `inset(0 ${crop / w * 100}% 0 ${crop / w * 100}%)`;
+            if (!canvas.hidden) {
+                canvas.style.width = video.style.width;
+                canvas.style.height = video.style.height;
+                canvas.style.clipPath = video.style.clipPath;
+            }
         }
         ['loadedmetadata','loadeddata','timeupdate','seeked'].forEach(event =>
             video.addEventListener(event, fitVideo));
@@ -325,6 +407,10 @@
         } else {
             tryAutoplay();
         }
+        window.addEventListener('pageshow', () => {
+            const bounds = frame.getBoundingClientRect();
+            if (bounds.bottom > 0 && bounds.top < window.innerHeight) tryAutoplay();
+        });
         updateIcon();
     });
     motion.addEventListener('change', event => {

@@ -11,30 +11,8 @@
     <style>
         .fabrication-project .case-opening { display: block; }
         .fabrication-project .case-narrative { margin: 0 0 24px; }
-        .fabrication-project .fabrication-video {
-            width: 100%;
-            max-width: 560px;
-            margin: 0 auto;
-        }
-        .fabrication-project .fabrication-video iframe {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 4 / 5;
-            border: 0;
-            background: #000;
-        }
-        .fabrication-project .fabrication-video figcaption {
-            margin-top: 10px;
-            text-align: center;
-            font-size: 12px;
-            color: var(--muted, #aaa);
-        }
-        .fabrication-project .fabrication-video figcaption a {
-            color: inherit;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
+        .fabrication-project .cabin-cover { width: 100%; max-width: 560px; margin: 0 auto; }
+        .fabrication-project .cabin-cover img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; cursor: default; }
         @media (max-width: 650px) {
             .fabrication-project .case-narrative { margin-bottom: 18px; }
             .fabrication-project .case-navigation a {
@@ -117,25 +95,19 @@
         <p class="case-meta case-project-info">Fabrication Process</p>
     </section>
 
-    <!-- 04. PROJECT INTRODUCTION & VIDEO -->
-    <section class="case-opening" aria-label="Project introduction and fabrication video">
+    <!-- 04. PROJECT INTRODUCTION & MODEL PHOTOGRAPH -->
+    <section class="case-opening" aria-label="Project introduction and model photograph">
         <div class="case-narrative">
             <p class="case-copy">A hands-on exploration of casting and model making, documented through the cabin fabrication process.</p>
         </div>
-        <figure class="fabrication-video">
-            <iframe src="https://www.youtube-nocookie.com/embed/Zfil-tuixNA?playsinline=1&amp;autoplay=0&amp;loop=0&amp;rel=0"
-                    title="Cabin Casting fabrication process video"
-                    width="560" height="700"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen></iframe>
-            <figcaption><a href="https://youtube.com/shorts/Zfil-tuixNA" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></figcaption>
+        <figure class="case-figure cabin-cover">
+            <img src="assets/cabin-casting.webp" alt="Cabin Casting project model" width="1440" height="1920" decoding="async" draggable="false">
         </figure>
     </section>
 
     <!-- 05. PROJECT NAVIGATION -->
     <nav class="case-navigation" aria-label="Project navigation">
-        <a href="architecture.html#algorist-habitat"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg> <span>Previous project: Algorist Habitat</span></a>
+        <a href="algorist-habitat.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg> <span>Previous project: Algorist Habitat</span></a>
         <a href="chair-fabrication.html"><span>Next project: Chair Fabrication</span> <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
     </nav>
 </main>
