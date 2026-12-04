@@ -28,21 +28,40 @@
             .garden-house-project .case-figure + .case-figure { margin-top: 12px; }
         }
 
-        .garden-house-project .garden-documentation {
-            margin-top: 48px;
+        .garden-house-project .garden-detail-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+            align-items: start;
+            gap: clamp(16px, 2.4vw, 32px);
+            margin-top: 40px;
         }
-        .garden-house-project .garden-documentation h2 {
-            font-size: clamp(24px, 3vw, 38px);
+        .garden-house-project .garden-materials,
+        .garden-house-project .garden-documentation {
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
+        .garden-house-project .garden-detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 36px;
+            margin-bottom: 16px;
+        }
+        .garden-house-project .garden-detail-header h2 {
+            font-size: clamp(18px, 2vw, 28px);
+            line-height: 1.2;
             font-weight: 300;
-            margin: 0 0 16px;
+            margin: 0;
         }
         .garden-house-project .garden-controls {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
+            flex-shrink: 0;
             gap: 12px;
-            margin-bottom: 16px;
+            margin: 0;
         }
         .garden-house-project .garden-controls[hidden],
         .garden-house-project .garden-sheet[hidden] { display: none !important; }
@@ -77,9 +96,21 @@
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
-        @media (max-width: 650px) {
-            .garden-house-project .garden-documentation { margin-top: 30px; }
-            .garden-house-project .garden-controls { margin-bottom: 12px; }
+        @media (max-width: 900px) {
+            .garden-house-project .garden-detail-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 32px;
+                margin-top: 30px;
+            }
+            .garden-house-project .garden-materials .case-figure {
+                max-width: 620px;
+                margin-inline: auto;
+            }
+            .garden-house-project .garden-detail-header { margin-bottom: 12px; }
+        }
+        @media (max-width: 400px) {
+            .garden-house-project .garden-detail-header { flex-wrap: wrap; }
+            .garden-house-project .garden-controls { margin-left: auto; }
         }
     </style>
 </head>
@@ -168,102 +199,111 @@
                  decoding="async" draggable="false">
         </figure>
 
-        <!-- MATERIAL BOARD -->
-        <figure class="case-figure">
-            <img src="assets/garden-house/material-board.webp"
-                 alt="Garden House material board showing fabric, timber, tile, carpet, paint and landscape finishes with their reference codes"
-                 width="1623" height="2048"
-                 loading="lazy" decoding="async" draggable="false">
-        </figure>
     </section>
 
-    <!-- 05. TECHNICAL DOCUMENTATION -->
-    <section class="case-composition garden-documentation" aria-label="Technical documentation drawings">
-        <h2>Technical Documentation</h2>
-        <div class="garden-controls" hidden>
-            <div class="garden-controls-group">
-                <span id="garden-counter" aria-live="polite" aria-atomic="true">01 / 09</span>
-                <button type="button" id="garden-prev" aria-label="Previous drawing">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg>
-                </button>
-                <button type="button" id="garden-next" aria-label="Next drawing">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg>
-                </button>
+    <!-- 05. MATERIAL BOARD & TECHNICAL DOCUMENTATION -->
+    <div class="case-composition garden-detail-grid">
+        <section class="garden-materials" aria-labelledby="garden-material-title">
+            <div class="garden-detail-header">
+                <h2 id="garden-material-title">Material Board</h2>
             </div>
-        </div>
+            <figure class="case-figure">
+                <img src="assets/garden-house/material-board.webp"
+                     alt="Garden House material board showing fabric, timber, tile, carpet, paint and landscape finishes with their reference codes"
+                     width="1623" height="2048"
+                     loading="lazy" decoding="async" draggable="false">
+            </figure>
+        </section>
 
-        <figure class="case-figure garden-sheet">
-            <img src="assets/garden-house/a103-ground-floor-partition-joinery-furniture.webp"
-                 alt="A103: Ground floor partition, joinery &amp; furniture plan"
-                 width="2048" height="1328"
-                 loading="lazy" decoding="async" draggable="false">
-            <figcaption><span>A103 &middot; Ground floor partition, joinery &amp; furniture plan</span></figcaption>
-        </figure>
+        <section class="garden-documentation" aria-labelledby="garden-documentation-title">
+            <div class="garden-detail-header">
+                <h2 id="garden-documentation-title">Technical Documentation</h2>
+                <div class="garden-controls" hidden>
+                    <div class="garden-controls-group">
+                        <span id="garden-counter" aria-live="polite" aria-atomic="true">01 / 09</span>
+                        <button type="button" id="garden-prev" aria-label="Previous drawing">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg>
+                        </button>
+                        <button type="button" id="garden-next" aria-label="Next drawing">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-        <figure class="case-figure garden-sheet">
-            <img src="assets/garden-house/a104-ground-floor-electrical-floor-finishes.webp"
-                 alt="A104: Ground floor electrical &amp; floor finishes plan"
-                 width="2048" height="1328"
-                 loading="lazy" decoding="async" draggable="false">
-            <figcaption><span>A104 &middot; Ground floor electrical &amp; floor finishes plan</span></figcaption>
-        </figure>
+            <figure class="case-figure garden-sheet">
+                <img src="assets/garden-house/a103-ground-floor-partition-joinery-furniture.webp"
+                     alt="A103: Ground floor partition, joinery &amp; furniture plan"
+                     width="2048" height="1328"
+                     loading="eager" decoding="async" draggable="false">
+                <figcaption><span>A103 &middot; Ground floor partition, joinery &amp; furniture plan</span></figcaption>
+            </figure>
 
-        <figure class="case-figure garden-sheet">
-            <img src="assets/garden-house/a105-ground-floor-reflected-ceiling.webp"
-                 alt="A105: Ground floor reflected ceiling plan"
-                 width="2048" height="1328"
-                 loading="lazy" decoding="async" draggable="false">
-            <figcaption><span>A105 &middot; Ground floor reflected ceiling plan</span></figcaption>
-        </figure>
+            <figure class="case-figure garden-sheet">
+                <img src="assets/garden-house/a104-ground-floor-electrical-floor-finishes.webp"
+                     alt="A104: Ground floor electrical &amp; floor finishes plan"
+                     width="2048" height="1328"
+                     loading="eager" decoding="async" draggable="false">
+                <figcaption><span>A104 &middot; Ground floor electrical &amp; floor finishes plan</span></figcaption>
+            </figure>
 
-        <figure class="case-figure garden-sheet">
-            <img src="assets/garden-house/a107-basement-electrical-floor-finishes.webp"
-                 alt="A107: Basement electrical &amp; floor finishes plan"
-                 width="2048" height="1328"
-                 loading="lazy" decoding="async" draggable="false">
-            <figcaption><span>A107 &middot; Basement electrical &amp; floor finishes plan</span></figcaption>
-        </figure>
+            <figure class="case-figure garden-sheet">
+                <img src="assets/garden-house/a105-ground-floor-reflected-ceiling.webp"
+                     alt="A105: Ground floor reflected ceiling plan"
+                     width="2048" height="1328"
+                     loading="eager" decoding="async" draggable="false">
+                <figcaption><span>A105 &middot; Ground floor reflected ceiling plan</span></figcaption>
+            </figure>
 
-        <figure class="case-figure garden-sheet">
-            <img src="assets/garden-house/a108-basement-partition-joinery-furniture.webp"
-                 alt="A108: Basement partition, joinery &amp; furniture plan"
-                 width="2048" height="1328"
-                 loading="lazy" decoding="async" draggable="false">
-            <figcaption><span>A108 &middot; Basement partition, joinery &amp; furniture plan</span></figcaption>
-        </figure>
+            <figure class="case-figure garden-sheet">
+                <img src="assets/garden-house/a107-basement-electrical-floor-finishes.webp"
+                     alt="A107: Basement electrical &amp; floor finishes plan"
+                     width="2048" height="1328"
+                     loading="eager" decoding="async" draggable="false">
+                <figcaption><span>A107 &middot; Basement electrical &amp; floor finishes plan</span></figcaption>
+            </figure>
 
-        <figure class="case-figure garden-sheet">
-            <img src="assets/garden-house/a109-basement-reflected-ceiling.webp"
-                 alt="A109: Basement reflected ceiling plan"
-                 width="2048" height="1328"
-                 loading="lazy" decoding="async" draggable="false">
-            <figcaption><span>A109 &middot; Basement reflected ceiling plan</span></figcaption>
-        </figure>
+            <figure class="case-figure garden-sheet">
+                <img src="assets/garden-house/a108-basement-partition-joinery-furniture.webp"
+                     alt="A108: Basement partition, joinery &amp; furniture plan"
+                     width="2048" height="1328"
+                     loading="eager" decoding="async" draggable="false">
+                <figcaption><span>A108 &middot; Basement partition, joinery &amp; furniture plan</span></figcaption>
+            </figure>
 
-        <figure class="case-figure garden-sheet">
-            <img src="assets/garden-house/a110-building-sections.webp"
-                 alt="A110: Building sections"
-                 width="2048" height="1328"
-                 loading="lazy" decoding="async" draggable="false">
-            <figcaption><span>A110 &middot; Building sections</span></figcaption>
-        </figure>
+            <figure class="case-figure garden-sheet">
+                <img src="assets/garden-house/a109-basement-reflected-ceiling.webp"
+                     alt="A109: Basement reflected ceiling plan"
+                     width="2048" height="1328"
+                     loading="eager" decoding="async" draggable="false">
+                <figcaption><span>A109 &middot; Basement reflected ceiling plan</span></figcaption>
+            </figure>
 
-        <figure class="case-figure garden-sheet">
-            <img src="assets/garden-house/a111-interior-elevations.webp"
-                 alt="A111: Interior elevations"
-                 width="2048" height="1328"
-                 loading="lazy" decoding="async" draggable="false">
-            <figcaption><span>A111 &middot; Interior elevations</span></figcaption>
-        </figure>
+            <figure class="case-figure garden-sheet">
+                <img src="assets/garden-house/a110-building-sections.webp"
+                     alt="A110: Building sections"
+                     width="2048" height="1328"
+                     loading="eager" decoding="async" draggable="false">
+                <figcaption><span>A110 &middot; Building sections</span></figcaption>
+            </figure>
 
-        <figure class="case-figure garden-sheet">
-            <img src="assets/garden-house/a112-tree-sculpture-joinery-details.webp"
-                 alt="A112: Tree sculpture and exploded joinery details"
-                 width="2048" height="1328"
-                 loading="lazy" decoding="async" draggable="false">
-            <figcaption><span>A112 &middot; Tree sculpture and exploded joinery details</span></figcaption>
-        </figure>
-    </section>
+            <figure class="case-figure garden-sheet">
+                <img src="assets/garden-house/a111-interior-elevations.webp"
+                     alt="A111: Interior elevations"
+                     width="2048" height="1328"
+                     loading="eager" decoding="async" draggable="false">
+                <figcaption><span>A111 &middot; Interior elevations</span></figcaption>
+            </figure>
+
+            <figure class="case-figure garden-sheet">
+                <img src="assets/garden-house/a112-tree-sculpture-joinery-details.webp"
+                     alt="A112: Tree sculpture and exploded joinery details"
+                     width="2048" height="1328"
+                     loading="eager" decoding="async" draggable="false">
+                <figcaption><span>A112 &middot; Tree sculpture and exploded joinery details</span></figcaption>
+            </figure>
+        </section>
+    </div>
 
     <!-- 06. PROJECT NAVIGATION -->
     <nav class="case-navigation" aria-label="Project navigation">
@@ -337,22 +377,62 @@
     const next = document.getElementById('garden-next');
     const counter = document.getElementById('garden-counter');
     if (!sheets.length || !controls || !previous || !next || !counter) return;
+    const images = sheets.map(sheet => sheet.querySelector('img'));
+    if (images.some(image => !image)) return;
     let current = 0;
+    let pending = false;
+
+    // Keep the current drawing visible until the requested image is ready.
+    async function prepareImage(index) {
+        const image = images[index];
+        if (!image) return false;
+        if (typeof image.decode === 'function') {
+            try {
+                await image.decode();
+                return true;
+            } catch {
+                return false;
+            }
+        }
+        if (image.complete) return image.naturalWidth > 0;
+        return new Promise(resolve => {
+            image.addEventListener('load', () => resolve(true), { once: true });
+            image.addEventListener('error', () => resolve(false), { once: true });
+        });
+    }
+
+    function prepareNeighbours() {
+        if (current > 0) void prepareImage(current - 1);
+        if (current < sheets.length - 1) void prepareImage(current + 1);
+    }
+
     function render() {
         sheets.forEach((sheet, index) => { sheet.hidden = index !== current; });
         counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(sheets.length).padStart(2, '0');
         previous.disabled = current === 0;
         next.disabled = current === sheets.length - 1;
     }
-    previous.addEventListener('click', () => {
-        if (current > 0) { current--; render(); }
-    });
-    next.addEventListener('click', () => {
-        if (current < sheets.length - 1) { current++; render(); }
-    });
+
+    async function goTo(index) {
+        if (pending || index < 0 || index >= sheets.length || index === current) return;
+        pending = true;
+        try {
+            if (await prepareImage(index)) {
+                current = index;
+                render();
+                prepareNeighbours();
+            }
+        } finally {
+            pending = false;
+        }
+    }
+
+    previous.addEventListener('click', () => { void goTo(current - 1); });
+    next.addEventListener('click', () => { void goTo(current + 1); });
     render();
     gallery.classList.add('is-enhanced');
     controls.hidden = false;
+    prepareNeighbours();
 })();
 </script>
 
