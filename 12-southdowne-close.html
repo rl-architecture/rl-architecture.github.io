@@ -53,7 +53,18 @@
             .residential-project .case-navigation .case-nav-arrow { display: inline-block; vertical-align: -.18em; width: 16px; height: 16px; }
             .residential-project .case-navigation .nav-end { white-space: nowrap; }
         }
-    </style>
+    
+        /* Keep project labels and arrows together. */
+        main.case-study nav.case-navigation { display: flex !important; flex-direction: row !important; flex-wrap: wrap; justify-content: space-between !important; align-items: center; gap: 20px; }
+        main.case-study nav.case-navigation > a { display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px; width: auto !important; max-width: 100%; min-width: 0; white-space: normal; text-align: left; }
+        main.case-study nav.case-navigation > a > svg { display: block !important; flex: 0 0 16px; width: 16px; height: 16px; margin: 0 !important; }
+        main.case-study nav.case-navigation > a > span { min-width: 0; }
+        main.case-study nav.case-navigation > a:last-child { margin-left: auto; }
+        @media (max-width: 650px) {
+            main.case-study nav.case-navigation { flex-direction: column !important; align-items: flex-start !important; gap: 16px; }
+            main.case-study nav.case-navigation > a { margin-left: 0 !important; font-size: 13px; }
+        }
+</style>
 </head>
 <body>
 <!-- 02. SHARED HEADER -->
@@ -179,8 +190,8 @@
     </section>
     <!-- 06. PROJECT NAVIGATION -->
     <nav class="case-navigation" aria-label="Project navigation">
-        <href="building-001.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg> <span>Previous project: Building 001</span></a>
-        <a href="204-westall-road.html"><span>Next project: 204 Westall <span class="nav-end">Road <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></span></span></a>
+        <a href="building-001.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Previous project: Building 001</span></a>
+        <a href="204-westall-road.html"><span>Next project: 204 Westall Road</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
     </nav>
 </main>
 <!-- 07. SHARED FOOTER -->

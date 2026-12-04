@@ -66,7 +66,29 @@
             .building-project .case-navigation .case-nav-arrow { display: inline-block; vertical-align: -.18em; width: 16px; height: 16px; }
             .building-project .case-navigation .nav-end { white-space: nowrap; }
         }
-    </style>
+    
+        .building-project .building-galleries { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,2vw,24px); align-items: start; }
+        .building-project .building-top { grid-column: 1 / -1; }
+        .building-project .building-galleries .drawing-gallery { margin: 0; min-width: 0; }
+        .building-project .drawing-controls { justify-content: center; margin: 12px 0 0; }
+        .building-project .drawing-gallery.is-enhanced .drawing-stage { aspect-ratio: 2048 / 1447; display: grid; align-items: center; }
+        .building-project .building-top.is-enhanced .drawing-stage { aspect-ratio: 4 / 3; }
+        .building-project .drawing-gallery.is-enhanced .drawing-sheet { display: grid; grid-template-rows: minmax(0,1fr) auto; height: 100%; min-height: 0; }
+        .building-project .drawing-gallery.is-enhanced .drawing-sheet img { height: 100%; min-height: 0; object-fit: contain; }
+        .building-project .drawing-sheet figcaption { text-align: center; }
+        @media (max-width: 650px) { .building-project .building-galleries { grid-template-columns: minmax(0,1fr); gap: 24px; } }
+
+        /* Keep project labels and arrows together. */
+        main.case-study nav.case-navigation { display: flex !important; flex-direction: row !important; flex-wrap: wrap; justify-content: space-between !important; align-items: center; gap: 20px; }
+        main.case-study nav.case-navigation > a { display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px; width: auto !important; max-width: 100%; min-width: 0; white-space: normal; text-align: left; }
+        main.case-study nav.case-navigation > a > svg { display: block !important; flex: 0 0 16px; width: 16px; height: 16px; margin: 0 !important; }
+        main.case-study nav.case-navigation > a > span { min-width: 0; }
+        main.case-study nav.case-navigation > a:last-child { margin-left: auto; }
+        @media (max-width: 650px) {
+            main.case-study nav.case-navigation { flex-direction: column !important; align-items: flex-start !important; gap: 16px; }
+            main.case-study nav.case-navigation > a { margin-left: 0 !important; font-size: 13px; }
+        }
+</style>
 </head>
 <body>
 <!-- 02. SHARED HEADER -->
@@ -141,85 +163,85 @@
             <p class="case-copy">RMIT Building 001 reimagines the experience of architecture students at RMIT, informed by student life in Building 100.</p>
             <p class="case-copy">The façade draws on the history of the site through its form and colour palette, introducing a contemporary geometric expression. Precast panels wrap around the building, transitioning into human-scale elements at the civic voids to form welcoming entrances and strengthen the relationship with the public realm.</p>
         </div>
-        <figure class="case-figure">
-            <img src="assets/building-001.webp" alt="Exterior architectural visualisation of Building 001" width="1448" height="1086" decoding="async" draggable="false">
-        </figure>
+        
     </section>
     <!-- 05. TECHNICAL DOCUMENTATION -->
-    <section class="case-composition drawing-gallery" aria-label="Technical drawings">
-        <div class="drawing-header">
-            <div class="drawing-controls" hidden>
-                <span class="drawing-counter" aria-live="polite" aria-atomic="true">01 / 15</span>
-                <button type="button" class="drawing-prev" aria-label="Previous drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
-                <button type="button" class="drawing-next" aria-label="Next drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
-            </div>
-        </div>
-            <figure class="case-figure drawing-sheet">
+    <div class="case-composition building-galleries"><section class="drawing-gallery building-top" aria-label="Cover and site analysis">
+        <div class="drawing-stage"><figure class="case-figure drawing-sheet">
+            <img src="assets/building-001.webp" alt="Exterior architectural visualisation of Building 001" width="1448" height="1086" loading="eager" decoding="async" draggable="false">
+        </figure><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/01-site-analysis.webp" alt="Site context and analysis" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>Site context and analysis</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
+            </figure></div>
+        <div class="drawing-controls" hidden>
+            <button type="button" class="drawing-prev" aria-label="Previous image"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
+            <span class="drawing-counter" aria-live="polite">01 / 02</span>
+            <button type="button" class="drawing-next" aria-label="Next image"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+        </div>
+        <div class="drawing-status" role="status"></div>
+    </section><section class="drawing-gallery " aria-label="General drawings">
+        <div class="drawing-stage"><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/02-ground-floor-plan.webp" alt="Ground floor plan" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>Ground floor plan</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
+            </figure><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/03-ground-floor-reflected-ceiling-plan.webp" alt="Ground floor reflected ceiling plan" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>Ground floor reflected ceiling plan</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
+            </figure><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/04-typical-floor-plan.webp" alt="Typical floor plan" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>Typical floor plan</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
+            </figure><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/05-typical-floor-reflected-ceiling-plan.webp" alt="Typical floor reflected ceiling plan" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>Typical floor reflected ceiling plan</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
+            </figure><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/06-structural-plan.webp" alt="Structural plan and precast floor system" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>Structural plan and precast floor system</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
+            </figure><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/07-roof-plan.webp" alt="Roof plan and drainage" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>Roof plan and drainage</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
-                <img src="assets/building-001/08-east-north-elevations.webp" alt="East and north elevations" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
-                <figcaption><span>East and north elevations</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
-                <img src="assets/building-001/09-building-sections.webp" alt="Building sections A-A and B-B" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
-                <figcaption><span>Building sections A-A and B-B</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
-                <img src="assets/building-001/10-facade-panel-schedule.webp" alt="Precast façade panel schedule" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
-                <figcaption><span>Precast façade panel schedule</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
-                <img src="assets/building-001/11-facade-window-details.webp" alt="Façade and window connection details" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
-                <figcaption><span>Façade and window connection details</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
-                <img src="assets/building-001/12-green-roof-foundation-details.webp" alt="Green roof, wall connection and foundation details" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
-                <figcaption><span>Green roof, wall connection and foundation details</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
+            </figure><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/13-amenities-plans.webp" alt="General and accessible toilet amenities plans" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>General and accessible toilet amenities plans</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
+            </figure><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/14-amenities-elevations.webp" alt="Amenities elevations" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>Amenities elevations</span></figcaption>
-            </figure>
-            <figure class="case-figure drawing-sheet">
+            </figure><figure class="case-figure drawing-sheet">
                 <img src="assets/building-001/15-wall-door-schedules.webp" alt="Wall and door schedules" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
                 <figcaption><span>Wall and door schedules</span></figcaption>
-            </figure>
+            </figure></div>
+        <div class="drawing-controls" hidden>
+            <button type="button" class="drawing-prev" aria-label="Previous image"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
+            <span class="drawing-counter" aria-live="polite">01 / 09</span>
+            <button type="button" class="drawing-next" aria-label="Next image"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+        </div>
         <div class="drawing-status" role="status"></div>
-    </section>
+    </section><section class="drawing-gallery " aria-label="Façade drawings">
+        <div class="drawing-stage"><figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/08-east-north-elevations.webp" alt="East and north elevations" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>East and north elevations</span></figcaption>
+            </figure><figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/10-facade-panel-schedule.webp" alt="Precast façade panel schedule" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Precast façade panel schedule</span></figcaption>
+            </figure><figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/09-building-sections.webp" alt="Building sections A-A and B-B" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Building sections A-A and B-B</span></figcaption>
+            </figure><figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/11-facade-window-details.webp" alt="Façade and window connection details" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Façade and window connection details</span></figcaption>
+            </figure><figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/12-green-roof-foundation-details.webp" alt="Green roof, wall connection and foundation details" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Green roof, wall connection and foundation details</span></figcaption>
+            </figure></div>
+        <div class="drawing-controls" hidden>
+            <button type="button" class="drawing-prev" aria-label="Previous image"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
+            <span class="drawing-counter" aria-live="polite">01 / 05</span>
+            <button type="button" class="drawing-next" aria-label="Next image"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+        </div>
+        <div class="drawing-status" role="status"></div>
+    </section></div>
     <!-- 06. PROJECT NAVIGATION -->
     <nav class="case-navigation" aria-label="Project navigation">
-        <a href="garden-house.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg> <span>Previous project: Garden House</span></a>
-        <a href="12-southdowne-close.html"><span>Next project: 12 Southdowne <span class="nav-end">Close <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></span></span></a>
+        <a href="garden-house.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Previous project: Garden House</span></a>
+        <a href="12-southdowne-close.html"><span>Next project: 12 Southdowne Close</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
     </nav>
 </main>
 <!-- 07. SHARED FOOTER -->
@@ -274,8 +296,7 @@
 <!-- 08. TECHNICAL DRAWING GALLERY -->
 <script>
 (() => {
-    const gallery = document.querySelector('.drawing-gallery');
-    if (!gallery) return;
+    document.querySelectorAll('.drawing-gallery').forEach(gallery => {
     const sheets = [...gallery.querySelectorAll('.drawing-sheet')];
     const images = sheets.map(sheet => sheet.querySelector('img'));
     const controls = gallery.querySelector('.drawing-controls');
@@ -331,6 +352,7 @@
     gallery.classList.add('is-enhanced');
     controls.hidden = false;
     prepareNeighbours();
+    });
 })();
 </script>
 </body>

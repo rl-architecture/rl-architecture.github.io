@@ -112,7 +112,18 @@
             .garden-house-project .garden-detail-header { flex-wrap: wrap; }
             .garden-house-project .garden-controls { margin-left: auto; }
         }
-    </style>
+    
+        /* Keep project labels and arrows together. */
+        main.case-study nav.case-navigation { display: flex !important; flex-direction: row !important; flex-wrap: wrap; justify-content: space-between !important; align-items: center; gap: 20px; }
+        main.case-study nav.case-navigation > a { display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px; width: auto !important; max-width: 100%; min-width: 0; white-space: normal; text-align: left; }
+        main.case-study nav.case-navigation > a > svg { display: block !important; flex: 0 0 16px; width: 16px; height: 16px; margin: 0 !important; }
+        main.case-study nav.case-navigation > a > span { min-width: 0; }
+        main.case-study nav.case-navigation > a:last-child { margin-left: auto; }
+        @media (max-width: 650px) {
+            main.case-study nav.case-navigation { flex-direction: column !important; align-items: flex-start !important; gap: 16px; }
+            main.case-study nav.case-navigation > a { margin-left: 0 !important; font-size: 13px; }
+        }
+</style>
 </head>
 <body>
 
@@ -233,88 +244,82 @@
 
             <figure class="case-figure garden-sheet">
                 <img src="assets/garden-house/a103-ground-floor-partition-joinery-furniture.webp"
-                     alt="A103: Ground floor partition, joinery &amp; furniture plan"
+                     alt="Ground floor partition, joinery &amp; furniture plan"
                      width="2048" height="1328"
                      loading="eager" decoding="async" draggable="false">
-                <figcaption><span>A103 &middot; Ground floor partition, joinery &amp; furniture plan</span></figcaption>
+                <figcaption><span>Ground floor partition, joinery &amp; furniture plan</span></figcaption>
             </figure>
 
             <figure class="case-figure garden-sheet">
                 <img src="assets/garden-house/a104-ground-floor-electrical-floor-finishes.webp"
-                     alt="A104: Ground floor electrical &amp; floor finishes plan"
+                     alt="Ground floor electrical &amp; floor finishes plan"
                      width="2048" height="1328"
                      loading="eager" decoding="async" draggable="false">
-                <figcaption><span>A104 &middot; Ground floor electrical &amp; floor finishes plan</span></figcaption>
+                <figcaption><span>Ground floor electrical &amp; floor finishes plan</span></figcaption>
             </figure>
 
             <figure class="case-figure garden-sheet">
                 <img src="assets/garden-house/a105-ground-floor-reflected-ceiling.webp"
-                     alt="A105: Ground floor reflected ceiling plan"
+                     alt="Ground floor reflected ceiling plan"
                      width="2048" height="1328"
                      loading="eager" decoding="async" draggable="false">
-                <figcaption><span>A105 &middot; Ground floor reflected ceiling plan</span></figcaption>
+                <figcaption><span>Ground floor reflected ceiling plan</span></figcaption>
             </figure>
 
             <figure class="case-figure garden-sheet">
                 <img src="assets/garden-house/a107-basement-electrical-floor-finishes.webp"
-                     alt="A107: Basement electrical &amp; floor finishes plan"
+                     alt="Basement electrical &amp; floor finishes plan"
                      width="2048" height="1328"
                      loading="eager" decoding="async" draggable="false">
-                <figcaption><span>A107 &middot; Basement electrical &amp; floor finishes plan</span></figcaption>
+                <figcaption><span>Basement electrical &amp; floor finishes plan</span></figcaption>
             </figure>
 
             <figure class="case-figure garden-sheet">
                 <img src="assets/garden-house/a108-basement-partition-joinery-furniture.webp"
-                     alt="A108: Basement partition, joinery &amp; furniture plan"
+                     alt="Basement partition, joinery &amp; furniture plan"
                      width="2048" height="1328"
                      loading="eager" decoding="async" draggable="false">
-                <figcaption><span>A108 &middot; Basement partition, joinery &amp; furniture plan</span></figcaption>
+                <figcaption><span>Basement partition, joinery &amp; furniture plan</span></figcaption>
             </figure>
 
             <figure class="case-figure garden-sheet">
                 <img src="assets/garden-house/a109-basement-reflected-ceiling.webp"
-                     alt="A109: Basement reflected ceiling plan"
+                     alt="Basement reflected ceiling plan"
                      width="2048" height="1328"
                      loading="eager" decoding="async" draggable="false">
-                <figcaption><span>A109 &middot; Basement reflected ceiling plan</span></figcaption>
+                <figcaption><span>Basement reflected ceiling plan</span></figcaption>
             </figure>
 
             <figure class="case-figure garden-sheet">
                 <img src="assets/garden-house/a110-building-sections.webp"
-                     alt="A110: Building sections"
+                     alt="Building sections"
                      width="2048" height="1328"
                      loading="eager" decoding="async" draggable="false">
-                <figcaption><span>A110 &middot; Building sections</span></figcaption>
+                <figcaption><span>Building sections</span></figcaption>
             </figure>
 
             <figure class="case-figure garden-sheet">
                 <img src="assets/garden-house/a111-interior-elevations.webp"
-                     alt="A111: Interior elevations"
+                     alt="Interior elevations"
                      width="2048" height="1328"
                      loading="eager" decoding="async" draggable="false">
-                <figcaption><span>A111 &middot; Interior elevations</span></figcaption>
+                <figcaption><span>Interior elevations</span></figcaption>
             </figure>
 
             <figure class="case-figure garden-sheet">
                 <img src="assets/garden-house/a112-tree-sculpture-joinery-details.webp"
-                     alt="A112: Tree sculpture and exploded joinery details"
+                     alt="Tree sculpture and exploded joinery details"
                      width="2048" height="1328"
                      loading="eager" decoding="async" draggable="false">
-                <figcaption><span>A112 &middot; Tree sculpture and exploded joinery details</span></figcaption>
+                <figcaption><span>Tree sculpture and exploded joinery details</span></figcaption>
             </figure>
         </section>
     </div>
 
     <!-- 06. PROJECT NAVIGATION -->
     <nav class="case-navigation" aria-label="Project navigation">
-        <a href="fake-authenticity.html">
-            <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg>
-            <span>Previous project: Fake Authenticity</span>
-        </a>
-        <href="building-001.html">
-            <span>Next project: Building 001</span>
-            <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg>
-        </a>
+        <a href="fake-authenticity.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Previous project: Fake Authenticity</span></a>
+        <a href="building-001.html"><span>Next project: Building 001</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
     </nav>
 </main>
 
