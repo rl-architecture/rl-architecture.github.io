@@ -2040,3 +2040,19 @@ img {
 .case-image-link::after {
     display: none !important;
 }
+/* Back to all work arrow alignment */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.5;
+}
+
+.back-link .case-nav-arrow {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+}
