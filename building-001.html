@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- 01. PAGE SETTINGS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Building 001. Educational mid-rise design and construction documentation, 2019.">
+    <title>Building 001 | RL Architecture</title>
+    <link rel="stylesheet" href="style.css?v=36">
+    <script src="script.js?v=20" defer></script>
+    <!-- PROJECT-SPECIFIC DRAWING GALLERY -->
+    <style>
+        .building-project .case-header .case-credit {
+            font-family: 'Manrope', Arial, sans-serif;
+            font-size: var(--project-text-size, 15px);
+            line-height: var(--project-line-height, 1.65);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--muted, #a3a3a3);
+            margin-top: 8px;
+            text-align: left;
+        }
+        .building-project .case-opening { display: block; }
+        .building-project .case-narrative { margin: 0 0 24px; }
+        .building-project .case-figure { margin: 0; min-width: 0; }
+        .building-project .case-figure img {
+            display: block; width: 100%; height: auto; aspect-ratio: auto;
+            object-fit: contain; cursor: default; transform: none !important;
+            scale: none !important; transition: none !important;
+        }
+        .building-project .drawing-gallery { display: block; margin-top: 40px; }
+        .building-project .drawing-header {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+        }
+        .building-project .drawing-controls {
+            display: flex; align-items: center; gap: 10px; margin-left: auto;
+        }
+        .building-project .drawing-controls[hidden],
+        .building-project .drawing-sheet[hidden] { display: none !important; }
+        .building-project .drawing-controls button {
+            display: grid; place-items: center; width: 36px; height: 36px;
+            padding: 8px; border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
+        }
+        .building-project .drawing-controls button:hover:not(:disabled) { background: rgba(255,255,255,.08); }
+        .building-project .drawing-controls button:disabled { opacity: .25; cursor: default; }
+        .building-project .drawing-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+        .building-project .drawing-controls svg { width: 100%; height: 100%; }
+        .building-project .drawing-counter { color: var(--muted,#aaa); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .building-project .case-narrative .case-copy + .case-copy { margin-top: 14px; }
+        .building-project .drawing-controls button { touch-action: manipulation; }
+        .building-project .drawing-sheet + .drawing-sheet { margin-top: 24px; }
+        .building-project .drawing-gallery.is-enhanced .drawing-sheet { margin-top: 0; }
+        .building-project .drawing-sheet figcaption { margin-top: 10px; }
+        .building-project .drawing-status { color: var(--muted,#aaa); font-size: 12px; }
+        .building-project .case-navigation .nav-end { white-space: nowrap; }
+        .building-project .case-navigation .nav-end .case-nav-arrow { display: inline-block; vertical-align: -.18em; }
+        @media (max-width: 650px) {
+            .building-project .case-header .case-credit { font-size: var(--project-text-mobile, 12px); }
+            .building-project .case-narrative { margin-bottom: 18px; }
+            .building-project .drawing-gallery { margin-top: 30px; }
+            .building-project .drawing-header { margin-bottom: 12px; }
+            .building-project .drawing-controls { gap: 6px; }
+            .building-project .case-navigation a { display: block; font-size: 13px; text-align: left; }
+            .building-project .case-navigation .case-nav-arrow { display: inline-block; vertical-align: -.18em; width: 16px; height: 16px; }
+            .building-project .case-navigation .nav-end { white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+<!-- 02. SHARED HEADER -->
+
+<header class="header wrap" id="site-header">
+
+    <a class="brand" href="index.html" aria-label="RL Architecture home">
+        <img src="assets/logo.webp" alt="RL Architecture">
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html" data-nav="home">Home</a>
+
+        <div class="work-nav">
+
+            <a href="index.html#work"
+               data-nav="work"
+               class="section-current">Work</a>
+
+            <details class="work-menu">
+
+                <summary aria-label="Explore work categories">
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                </summary>
+
+                <div class="work-dropdown">
+                    <a href="index.html#work">All Work</a>
+
+                    <a href="architecture.html"
+                       aria-current="page">Architecture</a>
+
+                    <a href="project-management.html">
+                        Project &amp; Building Management
+                    </a>
+
+                    <a href="digital-innovation.html">
+                        AI &amp; Digital Innovation
+                    </a>
+
+                    <a href="creative-work.html">
+                        Creating with Love
+                    </a>
+                </div>
+
+            </details>
+
+        </div>
+
+        <a href="index.html#about" data-nav="about">About</a>
+        <a href="index.html#contact" data-nav="contact">Contact</a>
+
+    </nav>
+
+</header>
+
+
+
+<main class="wrap case-study building-project">
+    <!-- 03. PROJECT TITLE & INFORMATION -->
+    <section class="case-header">
+        <a class="case-breadcrumb" href="architecture.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Architecture</span></a>
+
+        <p class="eyebrow">11 / Technical Documentation</p>
+        <h1>Building 001.</h1>
+        <p class="case-meta case-project-info">Educational Mid-Rise Design &amp; Construction Documentation &middot; 2019</p>
+        <p class="case-meta case-credit">Collaborative project with Justin Chong</p>
+    </section>
+    <!-- 04. PROJECT INTRODUCTION & VISUALISATION -->
+    <section class="case-opening" aria-label="Project introduction and exterior render">
+        <div class="case-narrative">
+            <p class="case-copy">RMIT Building 001 reimagines the experience of architecture students at RMIT, informed by student life in Building 100.</p>
+            <p class="case-copy">The façade draws on the history of the site through its form and colour palette, introducing a contemporary geometric expression. Precast panels wrap around the building, transitioning into human-scale elements at the civic voids to form welcoming entrances and strengthen the relationship with the public realm.</p>
+        </div>
+        <figure class="case-figure">
+            <img src="assets/building-001.webp" alt="Exterior architectural visualisation of Building 001" width="1448" height="1086" decoding="async" draggable="false">
+        </figure>
+    </section>
+    <!-- 05. TECHNICAL DOCUMENTATION -->
+    <section class="case-composition drawing-gallery" aria-label="Technical drawings">
+        <div class="drawing-header">
+            <div class="drawing-controls" hidden>
+                <span class="drawing-counter" aria-live="polite" aria-atomic="true">01 / 15</span>
+                <button type="button" class="drawing-prev" aria-label="Previous drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
+                <button type="button" class="drawing-next" aria-label="Next drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+            </div>
+        </div>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/01-site-analysis.webp" alt="Site context and analysis" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Site context and analysis</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/02-ground-floor-plan.webp" alt="Ground floor plan" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Ground floor plan</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/03-ground-floor-reflected-ceiling-plan.webp" alt="Ground floor reflected ceiling plan" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Ground floor reflected ceiling plan</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/04-typical-floor-plan.webp" alt="Typical floor plan" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Typical floor plan</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/05-typical-floor-reflected-ceiling-plan.webp" alt="Typical floor reflected ceiling plan" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Typical floor reflected ceiling plan</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/06-structural-plan.webp" alt="Structural plan and precast floor system" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Structural plan and precast floor system</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/07-roof-plan.webp" alt="Roof plan and drainage" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Roof plan and drainage</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/08-east-north-elevations.webp" alt="East and north elevations" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>East and north elevations</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/09-building-sections.webp" alt="Building sections A-A and B-B" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Building sections A-A and B-B</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/10-facade-panel-schedule.webp" alt="Precast façade panel schedule" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Precast façade panel schedule</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/11-facade-window-details.webp" alt="Façade and window connection details" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Façade and window connection details</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/12-green-roof-foundation-details.webp" alt="Green roof, wall connection and foundation details" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Green roof, wall connection and foundation details</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/13-amenities-plans.webp" alt="General and accessible toilet amenities plans" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>General and accessible toilet amenities plans</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/14-amenities-elevations.webp" alt="Amenities elevations" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Amenities elevations</span></figcaption>
+            </figure>
+            <figure class="case-figure drawing-sheet">
+                <img src="assets/building-001/15-wall-door-schedules.webp" alt="Wall and door schedules" width="2048" height="1447" loading="eager" decoding="async" draggable="false">
+                <figcaption><span>Wall and door schedules</span></figcaption>
+            </figure>
+        <div class="drawing-status" role="status"></div>
+    </section>
+    <!-- 06. PROJECT NAVIGATION -->
+    <nav class="case-navigation" aria-label="Project navigation">
+        <a href="garden-house.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg> <span>Previous project: Garden House</span></a>
+        <a href="12-southdowne-close.html"><span>Next project: 12 Southdowne <span class="nav-end">Close <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></span></span></a>
+    </nav>
+</main>
+<!-- 07. SHARED FOOTER -->
+
+<footer id="contact" class="footer wrap">
+
+    <p class="eyebrow contact-label">Contact me</p>
+
+    <div class="contact-links">
+
+        <a href="mailto:rachellow.architecture@gmail.com">
+
+            Email
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M5 19L19 5M5 5H19V19"/>
+            </svg>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/racheljhlow/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            LinkedIn
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M5 19L19 5M5 5H19V19"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+    <div class="footnote">
+        &copy; 2026 Rachel Low &middot; Personal portfolio
+    </div>
+
+</footer>
+
+
+<!-- 08. TECHNICAL DRAWING GALLERY -->
+<script>
+(() => {
+    const gallery = document.querySelector('.drawing-gallery');
+    if (!gallery) return;
+    const sheets = [...gallery.querySelectorAll('.drawing-sheet')];
+    const images = sheets.map(sheet => sheet.querySelector('img'));
+    const controls = gallery.querySelector('.drawing-controls');
+    const previous = gallery.querySelector('.drawing-prev');
+    const next = gallery.querySelector('.drawing-next');
+    const counter = gallery.querySelector('.drawing-counter');
+    const status = gallery.querySelector('.drawing-status');
+    if (!sheets.length || images.some(image => !image) || !controls || !previous || !next || !counter || !status) return;
+    let current = 0;
+    let pending = false;
+
+    // Keep the current sheet visible until the requested image has decoded.
+    async function prepareImage(index) {
+        const image = images[index];
+        if (!image) return false;
+        if (typeof image.decode === 'function') {
+            try { await image.decode(); return image.naturalWidth > 0; }
+            catch { return false; }
+        }
+        if (image.complete) return image.naturalWidth > 0;
+        return new Promise(resolve => {
+            image.addEventListener('load', () => resolve(true), { once: true });
+            image.addEventListener('error', () => resolve(false), { once: true });
+        });
+    }
+    function prepareNeighbours() {
+        if (current > 0) void prepareImage(current - 1);
+        if (current < sheets.length - 1) void prepareImage(current + 1);
+    }
+    function render() {
+        sheets.forEach((sheet, index) => { sheet.hidden = index !== current; });
+        counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(sheets.length).padStart(2, '0');
+        previous.disabled = current === 0;
+        next.disabled = current === sheets.length - 1;
+    }
+    async function goTo(index) {
+        if (pending || index < 0 || index >= sheets.length || index === current) return;
+        pending = true;
+        status.textContent = '';
+        try {
+            if (await prepareImage(index)) {
+                current = index;
+                render();
+                prepareNeighbours();
+            } else {
+                status.textContent = 'Drawing could not load. Please try again.';
+            }
+        } finally { pending = false; }
+    }
+    previous.addEventListener('click', () => { void goTo(current - 1); });
+    next.addEventListener('click', () => { void goTo(current + 1); });
+    render();
+    gallery.classList.add('is-enhanced');
+    controls.hidden = false;
+    prepareNeighbours();
+})();
+</script>
+</body>
+</html>
