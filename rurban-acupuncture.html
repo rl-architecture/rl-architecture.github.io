@@ -10,10 +10,90 @@
     <script src="script.js?v=19" defer></script>
     <!-- Page-specific drawing composition -->
     <style>
-        .rurban-project .case-opening { display: block; }
-        .rurban-project .case-opening > .case-figure + .case-figure { margin-top: 24px; }
-        .rurban-group { margin: 42px 0 0; }
-        .rurban-label {
+        .rurban-project .case-opening,
+        .rurban-project .rurban-gallery {
+            display: block;
+        }
+
+        .rurban-project .case-opening > .case-figure + .case-figure {
+            margin-top: 24px;
+        }
+
+        .rurban-project .rurban-gallery {
+            margin-top: 48px;
+        }
+
+        .rurban-gallery-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .rurban-gallery-controls[hidden],
+        .rurban-gallery .rurban-group[hidden] {
+            display: none !important;
+        }
+
+        .rurban-gallery-controls h2 {
+            font-size: clamp(14px, 1.5vw, 18px);
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: 0;
+            margin: 0;
+        }
+
+        .rurban-gallery-navigation {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        #rurban-counter {
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .rurban-gallery-navigation button {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            padding: 8px;
+            background: transparent;
+            color: inherit;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .rurban-gallery-navigation button:hover:not(:disabled) {
+            background: rgba(255,255,255,.08);
+        }
+
+        .rurban-gallery-navigation button:disabled {
+            opacity: .25;
+            cursor: default;
+        }
+
+        .rurban-gallery-navigation svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .rurban-project .rurban-group {
+            margin: 24px 0 0;
+            min-width: 0;
+        }
+
+        .rurban-project .rurban-label {
             font-size: 14px;
             line-height: 1.5;
             font-weight: 400;
@@ -21,17 +101,81 @@
             margin: 0 0 12px;
             letter-spacing: 0;
         }
-        .rurban-grid { display: grid; gap: 24px; align-items: start; }
-        .rurban-grid-1 { grid-template-columns: minmax(0, 1fr); }
-        .rurban-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .rurban-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .rurban-project .case-figure { min-width: 0; margin: 0; }
-        .rurban-project .case-figure img { display: block; width: 100%; height: auto; object-fit: contain; }
+
+        .rurban-project .rurban-grid {
+            display: grid;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .rurban-project .rurban-grid-1 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .rurban-project .rurban-grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .rurban-project .rurban-grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .rurban-project .case-figure {
+            min-width: 0;
+            margin: 0;
+        }
+
+        .rurban-project .case-figure .case-image-link {
+            display: block;
+            width: 100%;
+            overflow: hidden;
+            aspect-ratio: auto;
+        }
+
+        .rurban-project .case-figure img,
+        .rurban-project .case-figure .case-image-link:hover img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            transform: none !important;
+            scale: none !important;
+            transition: none !important;
+        }
+
+        .rurban-project .case-image-link::before,
+        .rurban-project .case-image-link::after {
+            display: none !important;
+        }
+
         @media (max-width: 650px) {
-            .rurban-project .case-opening > .case-figure + .case-figure { margin-top: 8px; }
-            .rurban-group { margin-top: 26px; }
-            .rurban-grid { gap: 6px; }
-            .rurban-label { font-size: 12px; margin-bottom: 8px; }
+            .rurban-project .case-opening > .case-figure + .case-figure {
+                margin-top: 8px;
+            }
+            .rurban-project .rurban-gallery {
+                margin-top: 30px;
+            }
+            .rurban-gallery-controls {
+                gap: 8px;
+                padding-bottom: 12px;
+            }
+            .rurban-gallery-navigation {
+                gap: 6px;
+            }
+            .rurban-gallery-navigation button {
+                width: 34px;
+                height: 34px;
+            }
+            .rurban-project .rurban-group {
+                margin-top: 16px;
+            }
+            .rurban-project .rurban-grid {
+                gap: 6px;
+            }
+            .rurban-project .rurban-label {
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
         }
     </style>
 </head>
@@ -91,7 +235,7 @@
     <section class="case-composition rurban-gallery"
          aria-label="Research and design strategies">
 
-    <div class="rurban-gallery-controls">
+    <div class="rurban-gallery-controls" hidden>
         <h2>Research &amp; design strategies</h2>
 
         <div class="rurban-gallery-navigation">
@@ -165,7 +309,7 @@
         </div>
     </div>
 
-    <!-- TOURISM &AMP; CULTURAL VILLAGE -->
+    <!-- TOURISM & CULTURAL VILLAGE -->
     <div class="rurban-group">
         <h2 class="rurban-label">Tourism &amp; cultural village</h2>
         <div class="rurban-grid rurban-grid-2">
@@ -202,7 +346,7 @@
     <!-- 06. PROJECT NAVIGATION -->
     <nav class="case-navigation" aria-label="Project navigation">
         <a href="re-industrialisation.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Previous project: Re-Industrialisation: Bigness &amp; Network</span></a>
-        <a href="painterly.html"><span>Next project: Painterly</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
+        <a href="architecture.html#painterly"><span>Next project: Painterly</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
     </nav>
 </main>
 <!-- 07. SHARED FOOTER -->
@@ -214,5 +358,43 @@
     </div>
     <div class="footnote">&copy; 2026 Rachel Low · Personal portfolio</div>
 </footer>
+<!-- 08. DESIGN STRATEGY GALLERY -->
+<script>
+(() => {
+    const gallery = document.querySelector('.rurban-gallery');
+    if (!gallery) return;
+
+    const slides = Array.from(gallery.querySelectorAll('.rurban-group'));
+    const controls = gallery.querySelector('.rurban-gallery-controls');
+    const previous = document.getElementById('rurban-prev');
+    const next = document.getElementById('rurban-next');
+    const counter = document.getElementById('rurban-counter');
+
+    if (!slides.length || !controls || !previous || !next || !counter) return;
+
+    let current = 0;
+
+    function showSlide(index) {
+        current = Math.max(0, Math.min(index, slides.length - 1));
+
+        slides.forEach((slide, i) => {
+            slide.hidden = i !== current;
+        });
+
+        counter.textContent =
+            String(current + 1).padStart(2, '0') + ' / ' +
+            String(slides.length).padStart(2, '0');
+
+        previous.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+    }
+
+    previous.addEventListener('click', () => showSlide(current - 1));
+    next.addEventListener('click', () => showSlide(current + 1));
+
+    showSlide(0);
+    controls.hidden = false;
+})();
+</script>
 </body>
 </html>
