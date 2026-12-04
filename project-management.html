@@ -8,11 +8,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
 
+    <meta name="description" content="Professional experience in construction handover, building commissioning, defect investigation and rectification across residential developments.">
     <title>Project &amp; Building Management | RL Architecture</title>
 
-    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="style.css?v=37">
     <script src="script.js?v=20" defer></script>
 
+    <style>
+        .management-portfolio .experience-section { padding: 36px 0; border-bottom: 1px solid var(--line); }
+        .management-portfolio .experience-section h2 { font-size: clamp(20px, 2.5vw, 32px); font-weight: 400; line-height: 1.25; letter-spacing: -.025em; margin: 0 0 24px; }
+        .management-portfolio .experience-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+        .management-portfolio .experience-figure { margin: 0; min-width: 0; }
+        .management-portfolio .experience-figure img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; cursor: default; }
+        .management-portfolio .experience-copy { font-size: 15px; line-height: 1.75; color: var(--muted, #aaa); }
+        .management-portfolio .experience-copy p { margin: 0 0 16px; }
+        .management-portfolio .experience-copy ul { margin: 0; padding-left: 1.2em; }
+        .management-portfolio .experience-copy li + li { margin-top: 6px; }
+        .management-portfolio .experience-notes { padding-top: 22px; }
+        .management-portfolio .back-link { display: inline-flex; align-items: center; gap: 8px; }
+        .management-portfolio .back-link svg { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; }
+        @media (max-width: 650px) {
+            .management-portfolio .experience-layout { grid-template-columns: 1fr; gap: 20px; }
+            .management-portfolio .experience-section { padding: 28px 0; }
+            .management-portfolio .experience-section h2 { margin-bottom: 18px; }
+            .management-portfolio .experience-copy { font-size: 14px; }
+        }
+    </style>
 </head>
 
 <body>
@@ -89,135 +110,69 @@
         <h1>Project &amp; Building Management</h1>
 
         <p class="portfolio-description">
-            Professional experience across residential and mixed-use developments.
+            Professional experience across residential and mixed-use developments, encompassing construction handover, building commissioning, defect rectification and operational management.
         </p>
 
     </section>
 
 
-    <!-- ==============================================
-         04. PROJECT GALLERY
-
-         Desktop: Two columns
-         Mobile: One column
-
-         Each project card links to an individual page.
-         ============================================== -->
-
-    <section class="portfolio-gallery">
-
-        <div class="grid">
-
-
-            <!-- ======================================
-                 04.1 DEFECT INVESTIGATION & RECTIFICATION
-                 ====================================== -->
-
-            <a class="tile project-card"
-               href="defect-investigation.html">
-
-                <div class="art">
-
-                    <img
-                        src="assets/management/defect-investigation.webp"
-                        alt="Illustrative high-rise building render"
-                        draggable="false">
-
-                </div>
-
-                <h3>
-
-                    Defect Investigation &amp; Rectification
-
-                    <svg class="project-arrow"
-                         width="18"
-                         height="18"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.5"
-                         aria-hidden="true">
-
-                        <path d="M5 19L19 5M5 5H19V19"/>
-
-                    </svg>
-
-                </h3>
-
-            </a>
-
-
-            <!-- ======================================
-                 04.2 CONSTRUCTION HANDOVER
-                 & BUILDING COMMISSIONING
-                 ====================================== -->
-
-            <a class="tile project-card"
-               href="construction-handover.html">
-
-                <div class="art">
-
-                    <img
-                        src="assets/management/construction-handover.webp"
-                        alt="Illustrative residential building render"
-                        draggable="false">
-
-                </div>
-
-                <h3>
-
-                    Construction Handover &amp; Building Commissioning
-
-                    <svg class="project-arrow"
-                         width="18"
-                         height="18"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.5"
-                         aria-hidden="true">
-
-                        <path d="M5 19L19 5M5 5H19V19"/>
-
-                    </svg>
-
-                </h3>
-
-            </a>
-
-
+    <!-- 04. CONSTRUCTION HANDOVER & BUILDING COMMISSIONING -->
+    <section class="experience-section" id="construction-handover" aria-labelledby="handover-title">
+        <h2 id="handover-title">Construction Handover &amp; Building Commissioning</h2>
+        <div class="experience-layout">
+            <figure class="experience-figure">
+                <img src="assets/management/construction-handover.webp" alt="Illustrative architectural visualisation of a residential development" decoding="async" draggable="false">
+                <figcaption class="portfolio-note">Architectural visualisation adapted by RL Architecture for illustrative purposes.</figcaption>
+            </figure>
+            <div class="experience-copy">
+                <p>Professional experience in the transition of a residential development from late-stage construction to occupation, involving building services commissioning, defect management, operational readiness, stakeholder coordination and phased handover.</p>
+                <ul>
+                    <li>Construction to occupation coordination</li>
+                    <li>Building services commissioning and operational readiness</li>
+                    <li>Defect management and contractor coordination</li>
+                    <li>Phased settlements and handover</li>
+                    <li>Stakeholder communication</li>
+                </ul>
+            </div>
         </div>
+    </section>
 
+    <!-- 05. DEFECT INVESTIGATION & RECTIFICATION -->
+    <section class="experience-section" id="defect-investigation" aria-labelledby="defect-title">
+        <h2 id="defect-title">Defect Investigation &amp; Rectification</h2>
+        <div class="experience-layout">
+            <figure class="experience-figure">
+                <img src="assets/management/defect-investigation.webp" alt="Illustrative high-rise building visualisation" loading="lazy" decoding="async" draggable="false">
+                <figcaption class="portfolio-note">Architectural visualisation modelled and rendered by RL Architecture for illustrative purposes.</figcaption>
+            </figure>
+            <div class="experience-copy">
+                <p>Professional experience in coordinating defect investigations and rectification works within a high-rise residential development, involving technical assessments, contractor coordination, stakeholder communication and monitoring of remedial works.</p>
+                <ul>
+                    <li>Façade defect investigation and coordination of technical assessments</li>
+                    <li>Remedial works planning and coordination</li>
+                    <li>Contractor and stakeholder liaison</li>
+                    <li>Defect tracking and resolution</li>
+                    <li>Monitoring rectification progress</li>
+                </ul>
+            </div>
+        </div>
+    </section>
 
-        <!-- ==========================================
-             05. BACK NAVIGATION
-             ========================================== -->
-
-        <a class="back-link case-breadcrumb"
-           href="index.html#work">
-
-            <svg class="case-nav-arrow"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.5"
-                 aria-hidden="true">
-
-                <path d="M20 12H4M10 6L4 12L10 18"/>
-
-            </svg>
-
+    <!-- 06. CONFIDENTIALITY & BACK NAVIGATION -->
+    <section class="experience-notes" aria-label="Portfolio notes">
+        <p class="portfolio-note">The visual materials presented are adapted for illustrative purposes, with project-specific technical and operational information omitted to preserve confidentiality. They are intended to communicate the nature and scope of professional experience.</p>
+        <p class="portfolio-note">Further illustrative technical documentation is in development.</p>
+        <a class="back-link case-breadcrumb" href="index.html#work">
+            <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg>
             <span>Back to all work</span>
-
         </a>
-
     </section>
 
 </main>
 
 
 <!-- ==================================================
-     06. SHARED FOOTER
+     07. SHARED FOOTER
      ================================================== -->
 
 <footer id="contact" class="footer wrap">
