@@ -85,7 +85,6 @@
         .industrial-motion-toggle:focus-visible svg {
             background: rgba(40,40,40,.72);
         }
-        .industrial-motion-toggle svg[hidden] { display: none; }
 
         /* 03. FINAL DRAWINGS: MATCHED IMAGE HEIGHTS */
         .industrial-final-grid {
@@ -95,19 +94,6 @@
             align-items: start;
             margin-top: 24px;
         }
-        .industrial-magnifier { position: relative; }
-        .industrial-magnifier-lens {
-            position: absolute;
-            width: min(180px, 82%);
-            aspect-ratio: 1;
-            border: 1px solid rgba(255,255,255,.75);
-            border-radius: 50%;
-            background-repeat: no-repeat;
-            box-shadow: 0 4px 18px rgba(0,0,0,.3);
-            pointer-events: none;
-            z-index: 3;
-        }
-        .industrial-magnifier-lens[hidden] { display: none; }
         .industrial-zoom-label {
             display: flex;
             align-items: center;
@@ -124,13 +110,10 @@
         @media (max-width: 650px) {
             .industrial-research { --media-gap: 6px; }
             .industrial-final-grid { gap: 6px; margin-top: 12px; }
-            .industrial-motion-toggle { bottom: -7px; }
+            .industrial-motion-toggle { bottom: -3px; }
             .industrial-motion-toggle svg { width: 18px; height: 18px; padding: 4px; }
             .industrial-zoom-label { font-size: 10px; margin-top: 8px; }
             .industrial-zoom-label svg { width: 12px; height: 12px; }
-        }
-        @media (hover: none) {
-            .industrial-magnifier-lens { display: none; }
         }
     </style>
 </head>
@@ -207,8 +190,7 @@
                         <source src="assets/re-industrialisation/systems.mp4" type="video/mp4">
                     </video>
                     <button type="button" class="industrial-motion-toggle" aria-label="Play Systems animation">
-                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5L19 12L8 19Z"/></svg>
-                        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><path d="M9 5V19M15 5V19"/></svg>
+                        <svg class="industrial-playback-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg>
                     </button>
                 </figure>
                 <figure class="case-figure industrial-motion-frame">
@@ -216,8 +198,7 @@
                         <source src="assets/re-industrialisation/experiments.mp4" type="video/mp4">
                     </video>
                     <button type="button" class="industrial-motion-toggle" aria-label="Play Experiments animation">
-                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5L19 12L8 19Z"/></svg>
-                        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><path d="M9 5V19M15 5V19"/></svg>
+                        <svg class="industrial-playback-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg>
                     </button>
                 </figure>
                 <figure class="case-figure industrial-motion-frame">
@@ -225,8 +206,7 @@
                         <source src="assets/re-industrialisation/growing-stages.mp4" type="video/mp4">
                     </video>
                     <button type="button" class="industrial-motion-toggle" aria-label="Play Growing Stages animation">
-                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5L19 12L8 19Z"/></svg>
-                        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><path d="M9 5V19M15 5V19"/></svg>
+                        <svg class="industrial-playback-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg>
                     </button>
                 </figure>
             </div>
@@ -243,10 +223,7 @@
             </figure>
             <figure class="case-figure">
                 <a class="case-image-link industrial-zoom-link" href="assets/re-industrialisation/bigness-network.webp" target="_blank" rel="noopener" aria-label="Enlarge Bigness and Network illustration">
-                    <div class="industrial-magnifier">
-                        <img src="assets/re-industrialisation/bigness-network.webp" alt="Architectural sections and perspective illustrating Bigness and Network" width="965" height="2048" loading="lazy" decoding="async" draggable="false">
-                        <span class="industrial-magnifier-lens" aria-hidden="true" hidden></span>
-                    </div>
+                    <img src="assets/re-industrialisation/bigness-network.webp" alt="Architectural sections and perspective illustrating Bigness and Network" width="965" height="2048" loading="lazy" decoding="async" draggable="false">
                     <span class="industrial-zoom-label">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20M7 10H13M10 7V13"/></svg>
                         Zoom
@@ -262,7 +239,6 @@
             <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg>
             <span>Previous project: Reorient The Misplaced</span>
         </a>
-        <!-- Temporary gallery link until the individual Rurban page exists. -->
         <a href="rurban-acupuncture.html">
             <span>Next project: Rurban Acupuncture</span>
             <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg>
@@ -286,24 +262,33 @@
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const videos = [...document.querySelectorAll('.industrial-motion-frame video')];
 
-    /* 09.1 INDIVIDUAL PLAYBACK AND PROPORTIONAL VIDEO CROPPING */
+    /* INDIVIDUAL PLAYBACK AND PROPORTIONAL VIDEO CROPPING */
     videos.forEach(video => {
         const frame = video.closest('.industrial-motion-frame');
         const button = frame.querySelector('.industrial-motion-toggle');
         const name = video.getAttribute('aria-label');
 
+        const iconPath = button.querySelector('svg path');
+
         function updateIcon() {
-            const paused = video.paused || video.ended;
-            button.querySelector('.icon-play').hidden = !paused;
-            button.querySelector('.icon-pause').hidden = paused;
+            const paused = video.paused || video.ended || !!video.error;
+            iconPath.setAttribute('d', paused
+                ? 'M8 5L19 12L8 19Z'
+                : 'M9 5V19M15 5V19');
+            iconPath.setAttribute('fill', paused ? 'currentColor' : 'none');
+            iconPath.setAttribute('stroke', paused ? 'none' : 'currentColor');
+            iconPath.setAttribute('stroke-width', '2');
+            iconPath.setAttribute('stroke-linecap', 'round');
             button.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + name);
+            button.title = button.getAttribute('aria-label');
         }
 
         button.addEventListener('click', () => {
             if (video.paused || video.ended) video.play().catch(updateIcon);
             else video.pause();
+            updateIcon();
         });
-        ['play','playing','pause','ended','loadeddata','error'].forEach(event =>
+        ['play','playing','pause','ended','loadeddata','error','emptied','timeupdate'].forEach(event =>
             video.addEventListener(event, updateIcon));
 
         /* Only trim the known embedded side borders, never the top or bottom. */
@@ -335,31 +320,6 @@
         if (event.matches) videos.forEach(video => video.pause());
     });
 
-    /* 09.2 ILLUSTRATION HOVER MAGNIFIER */
-    const magnifier = document.querySelector('.industrial-magnifier');
-    const image = magnifier.querySelector('img');
-    const lens = magnifier.querySelector('.industrial-magnifier-lens');
-    const magnification = 2.5;
-
-    magnifier.addEventListener('pointermove', event => {
-        if (event.pointerType === 'touch' || !image.complete || !image.naturalWidth) return;
-        const rect = image.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        lens.hidden = false;
-        const radius = lens.offsetWidth / 2;
-        const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
-        const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
-        const sampleX = Math.max(radius / magnification, Math.min(rect.width - radius / magnification, x));
-        const sampleY = Math.max(radius / magnification, Math.min(rect.height - radius / magnification, y));
-        lens.style.left = (x - radius) + 'px';
-        lens.style.top = (y - radius) + 'px';
-        lens.style.backgroundImage = `url("${image.currentSrc || image.src}")`;
-        lens.style.backgroundSize = `${rect.width * magnification}px ${rect.height * magnification}px`;
-        lens.style.backgroundPosition = `${radius - sampleX * magnification}px ${radius - sampleY * magnification}px`;
-    });
-    ['pointerleave','pointercancel'].forEach(event => magnifier.addEventListener(event, () => {
-        lens.hidden = true;
-    }));
 })();
 </script>
 </body>
