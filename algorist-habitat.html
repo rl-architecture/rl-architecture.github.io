@@ -1,15 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <!-- 01. PAGE SETTINGS -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Algorist Habitat explores self-organising algorithms, 3D printing and architectural expression at RMIT Storey Hall, 2017.">
-    <title>Algorist Habitat | RL Architecture</title>
-    <link rel="stylesheet" href="style.css?v=36">
-    <script src="script.js?v=20" defer></script>
-    <!-- PROJECT-SPECIFIC IMAGE COMPOSITION -->
-    <style>
+<!-- 01. PAGE SETTINGS -->
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Algorist Habitat explores self-organising algorithms, 3D printing and architectural expression (2017)." name="description"/>
+<title>Algorist Habitat | RL Architecture</title>
+<link href="style.css?v=36" rel="stylesheet"/>
+<script defer="" src="script.js?v=20"></script>
+<!-- PROJECT-SPECIFIC IMAGE COMPOSITION -->
+<style>
         .algorist-project .case-header .case-credit {
             font-family: 'Manrope', Arial, sans-serif;
             font-size: var(--project-text-size, 15px);
@@ -54,191 +55,145 @@
             .algorist-project .case-navigation .case-nav-arrow { display: inline-block; vertical-align: -.14em; width: 16px; height: 16px; }
             .algorist-project .case-navigation .nav-end { white-space: nowrap; }
         }
-    </style>
+    
+        .algorist-project .algorist-top { grid-column: 1 / -1; }
+        .algorist-project .algorist-gallery.is-enhanced .algorist-stage { aspect-ratio: 2048 / 1368; }
+        .algorist-project .algorist-top.is-enhanced .algorist-stage { aspect-ratio: 2048 / 1228; }
+        .algorist-project .algorist-gallery.is-enhanced .algorist-slide { min-height: 0; height: 100%; display: grid; place-items: center; }
+        .algorist-project .algorist-gallery.is-enhanced .algorist-slide img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+        .algorist-project .case-navigation a:last-child { display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; gap: 8px; }
+        .algorist-project .case-navigation a:last-child > svg { display: block; flex: 0 0 16px; width: 16px; height: 16px; margin: 0; }
+</style>
 </head>
 <body>
 <!-- 02. SHARED HEADER -->
-
 <header class="header wrap" id="site-header">
-
-    <a class="brand" href="index.html" aria-label="RL Architecture home">
-        <img src="assets/logo.webp" alt="RL Architecture">
-    </a>
-
-    <nav aria-label="Main navigation">
-
-        <a href="index.html" data-nav="home">Home</a>
-
-        <div class="work-nav">
-
-            <a href="index.html#work"
-               data-nav="work"
-               class="section-current">Work</a>
-
-            <details class="work-menu">
-
-                <summary aria-label="Explore work categories">
-                    <span class="nav-chevron" aria-hidden="true"></span>
-                </summary>
-
-                <div class="work-dropdown">
-                    <a href="index.html#work">All Work</a>
-
-                    <a href="architecture.html"
-                       aria-current="page">Architecture</a>
-
-                    <a href="project-management.html">
+<a aria-label="RL Architecture home" class="brand" href="index.html">
+<img alt="RL Architecture" src="assets/logo.webp"/>
+</a>
+<nav aria-label="Main navigation">
+<a data-nav="home" href="index.html">Home</a>
+<div class="work-nav">
+<a class="section-current" data-nav="work" href="index.html#work">Work</a>
+<details class="work-menu">
+<summary aria-label="Explore work categories">
+<span aria-hidden="true" class="nav-chevron"></span>
+</summary>
+<div class="work-dropdown">
+<a href="index.html#work">All Work</a>
+<a aria-current="page" href="architecture.html">Architecture</a>
+<a href="project-management.html">
                         Project &amp; Building Management
                     </a>
-
-                    <a href="digital-innovation.html">
+<a href="digital-innovation.html">
                         AI &amp; Digital Innovation
                     </a>
-
-                    <a href="creative-work.html">
+<a href="creative-work.html">
                         Creating with Love
                     </a>
-                </div>
-
-            </details>
-
-        </div>
-
-        <a href="index.html#about" data-nav="about">About</a>
-        <a href="index.html#contact" data-nav="contact">Contact</a>
-
-    </nav>
-
+</div>
+</details>
+</div>
+<a data-nav="about" href="index.html#about">About</a>
+<a data-nav="contact" href="index.html#contact">Contact</a>
+</nav>
 </header>
-
 <main class="wrap case-study algorist-project">
-    <!-- 03. PROJECT TITLE & COLLABORATION CREDIT -->
-    <section class="case-header">
-        <a class="case-breadcrumb" href="architecture.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Architecture</span></a>
-        <p class="eyebrow">14 / Hands-on &amp; Fabrication</p>
-        <h1>Algorist Habitat.</h1>
-        <p class="case-meta case-project-info">RMIT Storey Hall &middot; 2017</p>
-        <p class="case-meta case-credit">Collaborative project with Justin Chong</p>
-    </section>
-    <!-- 04. PROJECT INTRODUCTION & PHYSICAL MODEL -->
-    <section class="case-opening" aria-label="Project introduction and physical model">
-        <div class="case-narrative">
-            <p class="case-copy">This project explores the evocative potential of form in 3D printed architecture. Drawing on the emotive power of art, it considers how architecture can move beyond function to encourage dialogue and experience.</p>
-            <p class="case-copy">The design process combines self-organising algorithms, 3D printing logics and painterly techniques to investigate intricate forms and expand the possibilities of architectural expression.</p>
-        </div>
-        <figure class="case-figure">
-            <img src="assets/algorist-habitat/03-physical-model-axonometric.webp" alt="Physical model in an axonometric view" width="2048" height="1228" fetchpriority="high" decoding="async" draggable="false">
-        </figure>
-    </section>
-    <!-- 05. DESIGN AND PHYSICAL MODEL GALLERIES -->
-    <section class="case-composition algorist-composition" aria-label="Design and physical model galleries">
-        <section class="algorist-gallery" aria-label="Drawings &amp; Digital Renders">
-            <div class="algorist-stage">
-            <figure class="case-figure algorist-slide">
-            <img alt="Generative landscape, site aggregation and component rules" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/01-generative-landscape-and-rules.webp" width="2048"/>
-            </figure>
-            <figure class="case-figure algorist-slide">
-            <img alt="Site section showing the generative forms" decoding="async" draggable="false" height="1233" loading="eager" src="assets/algorist-habitat/05-site-section.webp" width="2048"/>
-            </figure>
-            <figure class="case-figure algorist-slide">
-            <img alt="Site plan showing the component aggregation" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/06-site-plan.webp" width="2048"/>
-            </figure>
-            <figure class="case-figure algorist-slide">
-            <img alt="Digital render of the aggregated forms from ground level" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/07-digital-render-elevation.webp" width="2048"/>
-            </figure>
-            <figure class="case-figure algorist-slide">
-            <img alt="Aerial digital render of the generative landscape" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/08-digital-render-aerial.webp" width="2048"/>
-            </figure>
-            <figure class="case-figure algorist-slide">
-            <img alt="Perspective digital render of the component clusters" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/09-digital-render-perspective.webp" width="2048"/>
-            </figure>
-            </div>
-            <div class="algorist-controls" hidden>
-                <button type="button" data-prev aria-label="Previous image: Drawings &amp; Digital Renders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
-                <span class="algorist-counter" aria-live="polite">01 / 06</span>
-                <button type="button" data-next aria-label="Next image: Drawings &amp; Digital Renders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
-            </div>
-            <p class="algorist-error" role="status" hidden></p>
-        </section>
-        <section class="algorist-gallery" aria-label="Physical Model &amp; Photography">
-            <div class="algorist-stage">
-            <figure class="case-figure algorist-slide">
-            <img alt="Top view of the physical model" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/04-physical-model-top-view.webp" width="2048"/>
-            </figure>
-            <figure class="case-figure algorist-slide">
-            <img alt="Physical model with a scale figure at eye level" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/10-physical-model-eye-level.webp" width="2048"/>
-            </figure>
-            <figure class="case-figure algorist-slide">
-            <img alt="Physical model showing the spatial experience" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/11-physical-model-spatial-view.webp" width="2048"/>
-            </figure>
-            <figure class="case-figure algorist-slide">
-            <img alt="Close-up physical model showing the component assembly and shadows" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/12-physical-model-detail.webp" width="2048"/>
-            </figure>
-            <figure class="case-figure algorist-slide">
-            <img alt="Protective attire concept for visitors" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/02-protective-attire.webp" width="2048"/>
-            </figure>
-            </div>
-            <div class="algorist-controls" hidden>
-                <button type="button" data-prev aria-label="Previous image: Physical Model &amp; Photography"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
-                <span class="algorist-counter" aria-live="polite">01 / 05</span>
-                <button type="button" data-next aria-label="Next image: Physical Model &amp; Photography"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
-            </div>
-            <p class="algorist-error" role="status" hidden></p>
-        </section>
-    </section>
-    <!-- 06. PROJECT NAVIGATION -->
-    <nav class="case-navigation" aria-label="Project navigation">
-        <a href="204-westall-road.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg> <span>Previous project: 204 Westall Road</span></a>
-        <a href="cabin-casting.html"><span>Next project: Cabin <span class="nav-end">Casting <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></span></span></a>
-    </nav>
+<!-- 03. PROJECT TITLE & COLLABORATION CREDIT -->
+<section class="case-header">
+<a class="case-breadcrumb" href="architecture.html"><svg aria-hidden="true" class="case-nav-arrow" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M20 12H4M10 6L4 12L10 18"></path></svg><span>Architecture</span></a>
+<p class="eyebrow">14 / Hands-on &amp; Fabrication</p>
+<h1>Algorist Habitat.</h1>
+<p class="case-meta case-project-info">2017</p>
+<p class="case-meta case-credit">Collaborative project with Justin Chong</p>
+</section>
+<!-- 04. PROJECT INTRODUCTION & PHYSICAL MODEL -->
+<section aria-label="Project introduction and physical model" class="case-opening">
+<div class="case-narrative">
+<p class="case-copy">This project explores the evocative potential of form in 3D printed architecture. Drawing on the emotive power of art, it considers how architecture can move beyond function to encourage dialogue and experience.</p>
+<p class="case-copy">The design process combines self-organising algorithms, 3D printing logics and painterly techniques to investigate intricate forms and expand the possibilities of architectural expression.</p>
+</div>
+
+</section>
+<!-- 05. DESIGN AND PHYSICAL MODEL GALLERIES -->
+<section aria-label="Design and physical model galleries" class="case-composition algorist-composition"><section aria-label="Physical model" class="algorist-gallery algorist-top">
+<div class="algorist-stage"><figure class="case-figure algorist-slide">
+<img alt="Physical model with a scale figure at eye level" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/10-physical-model-eye-level.webp" width="2048"/>
+</figure><figure class="case-figure algorist-slide">
+<img alt="Physical model showing the spatial experience" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/11-physical-model-spatial-view.webp" width="2048"/>
+</figure><figure class="case-figure algorist-slide">
+<img alt="Close-up physical model showing the component assembly and shadows" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/12-physical-model-detail.webp" width="2048"/>
+</figure><figure class="case-figure algorist-slide"><img alt="Physical model in an axonometric view" decoding="async" draggable="false" fetchpriority="high" height="1228" src="assets/algorist-habitat/03-physical-model-axonometric.webp" width="2048"/></figure><figure class="case-figure algorist-slide">
+<img alt="Top view of the physical model" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/04-physical-model-top-view.webp" width="2048"/>
+</figure></div>
+<div class="algorist-controls" hidden="">
+<button aria-label="Previous image: Physical model" data-prev="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M20 12H4M10 6L4 12L10 18"></path></svg></button>
+<span aria-live="polite" class="algorist-counter">01 / 05</span>
+<button aria-label="Next image: Physical model" data-next="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"></path></svg></button>
+</div>
+<p class="algorist-error" hidden="" role="status"></p>
+</section><section aria-label="Drawings and digital renders" class="algorist-gallery">
+<div class="algorist-stage"><figure class="case-figure algorist-slide">
+<img alt="Aerial digital render of the generative landscape" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/08-digital-render-aerial.webp" width="2048"/>
+</figure><figure class="case-figure algorist-slide">
+<img alt="Perspective digital render of the component clusters" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/09-digital-render-perspective.webp" width="2048"/>
+</figure><figure class="case-figure algorist-slide">
+<img alt="Digital render of the aggregated forms from ground level" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/07-digital-render-elevation.webp" width="2048"/>
+</figure><figure class="case-figure algorist-slide">
+<img alt="Generative landscape, site aggregation and component rules" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/01-generative-landscape-and-rules.webp" width="2048">
+</img></figure><figure class="case-figure algorist-slide">
+<img alt="Site section showing the generative forms" decoding="async" draggable="false" height="1233" loading="eager" src="assets/algorist-habitat/05-site-section.webp" width="2048">
+</img></figure><figure class="case-figure algorist-slide">
+<img alt="Site plan showing the component aggregation" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/06-site-plan.webp" width="2048"/>
+</figure></div>
+<div class="algorist-controls" hidden="">
+<button aria-label="Previous image: Drawings and digital renders" data-prev="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M20 12H4M10 6L4 12L10 18"></path></svg></button>
+<span aria-live="polite" class="algorist-counter">01 / 06</span>
+<button aria-label="Next image: Drawings and digital renders" data-next="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"></path></svg></button>
+</div>
+<p class="algorist-error" hidden="" role="status"></p>
+</section><section aria-label="Presentation and protective attire" class="algorist-gallery">
+<div class="algorist-stage"><figure class="case-figure algorist-slide"><img alt="Project presentation with protective attire and design boards" decoding="async" draggable="false" height="1365" loading="eager" src="assets/algorist-habitat/13-project-presentation.webp" width="2048"/></figure><figure class="case-figure algorist-slide">
+<img alt="Protective attire concept for visitors" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/02-protective-attire.webp" width="2048"/>
+</figure></div>
+<div class="algorist-controls" hidden="">
+<button aria-label="Previous image: Presentation and protective attire" data-prev="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M20 12H4M10 6L4 12L10 18"></path></svg></button>
+<span aria-live="polite" class="algorist-counter">01 / 02</span>
+<button aria-label="Next image: Presentation and protective attire" data-next="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"></path></svg></button>
+</div>
+<p class="algorist-error" hidden="" role="status"></p>
+</section></section>
+<!-- 06. PROJECT NAVIGATION -->
+<nav aria-label="Project navigation" class="case-navigation">
+<a href="204-westall-road.html"><svg aria-hidden="true" class="case-nav-arrow" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M20 12H4M10 6L4 12L10 18"></path></svg> <span>Previous project: 204 Westall Road</span></a>
+<a href="cabin-casting.html"><span>Next project: Cabin Casting</span><svg aria-hidden="true" class="case-nav-arrow" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"></path></svg></a>
+</nav>
 </main>
 <!-- 07. SHARED FOOTER -->
-<footer id="contact" class="footer wrap">
-
-    <p class="eyebrow contact-label">Contact me</p>
-
-    <div class="contact-links">
-
-        <a href="mailto:rachellow.architecture@gmail.com">
+<footer class="footer wrap" id="contact">
+<p class="eyebrow contact-label">Contact me</p>
+<div class="contact-links">
+<a href="mailto:rachellow.architecture@gmail.com">
 
             Email
 
-            <svg class="case-nav-arrow"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.5"
-                 aria-hidden="true">
-                <path d="M5 19L19 5M5 5H19V19"/>
-            </svg>
-
-        </a>
-
-        <a href="https://www.linkedin.com/in/racheljhlow/"
-           target="_blank"
-           rel="noopener noreferrer">
+            <svg aria-hidden="true" class="case-nav-arrow" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M5 19L19 5M5 5H19V19"></path>
+</svg>
+</a>
+<a href="https://www.linkedin.com/in/racheljhlow/" rel="noopener noreferrer" target="_blank">
 
             LinkedIn
 
-            <svg class="case-nav-arrow"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.5"
-                 aria-hidden="true">
-                <path d="M5 19L19 5M5 5H19V19"/>
-            </svg>
-
-        </a>
-
+            <svg aria-hidden="true" class="case-nav-arrow" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M5 19L19 5M5 5H19V19"></path>
+</svg>
+</a>
+</div>
+<div class="footnote">
+        © 2026 Rachel Low · Personal portfolio
     </div>
-
-    <div class="footnote">
-        &copy; 2026 Rachel Low &middot; Personal portfolio
-    </div>
-
 </footer>
-
 <!-- 08. INDEPENDENT IMAGE GALLERIES -->
 <script>
 (() => {
@@ -309,6 +264,5 @@
     });
 })();
 </script>
-
 </body>
 </html>
