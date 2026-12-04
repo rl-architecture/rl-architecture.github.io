@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- 01. PAGE SETTINGS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Algorist Habitat explores self-organising algorithms, 3D printing and architectural expression at RMIT Storey Hall, 2017.">
+    <title>Algorist Habitat | RL Architecture</title>
+    <link rel="stylesheet" href="style.css?v=36">
+    <script src="script.js?v=20" defer></script>
+    <!-- PROJECT-SPECIFIC IMAGE COMPOSITION -->
+    <style>
+        .algorist-project .case-header .case-credit {
+            font-family: 'Manrope', Arial, sans-serif;
+            font-size: var(--project-text-size, 15px);
+            line-height: var(--project-line-height, 1.65);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--muted, #a3a3a3);
+            margin-top: 8px;
+            text-align: left;
+        }
+        .algorist-project .case-opening { display: block; }
+        .algorist-project .case-narrative { margin: 0 0 24px; }
+        .algorist-project .case-narrative .case-copy + .case-copy { margin-top: 14px; }
+        .algorist-project .case-figure { margin: 0; min-width: 0; }
+        .algorist-project .case-figure img {
+            display: block; width: 100%; height: auto; aspect-ratio: auto;
+            object-fit: contain; cursor: default;
+            transform: none !important; scale: none !important; transition: none !important;
+        }
+        .algorist-project .algorist-composition {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+            gap: clamp(12px, 2vw, 24px);
+        }
+        .algorist-project .algorist-gallery { display: grid; min-width: 0; gap: 10px; align-content: start; }
+        .algorist-project .algorist-stage { min-width: 0; display: grid; gap: 10px; }
+        .algorist-project .algorist-gallery.is-enhanced .algorist-stage { aspect-ratio: 2048 / 1233; display: grid; align-items: center; gap: 0; }
+        .algorist-project .algorist-gallery [hidden] { display: none !important; }
+        .algorist-project .algorist-controls { display: flex; justify-content: center; align-items: center; gap: 14px; }
+        .algorist-project .algorist-controls button { appearance: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 9px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; }
+        .algorist-project .algorist-controls button:hover:not(:disabled) { background: rgba(255,255,255,.08); }
+        .algorist-project .algorist-controls button:disabled { opacity: .25; cursor: default; }
+        .algorist-project .algorist-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+        .algorist-project .algorist-controls svg { display: block; width: 100%; height: 100%; }
+        .algorist-project .algorist-counter, .algorist-project .algorist-error { margin: 0; color: var(--muted, #aaa); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+        @media (max-width: 650px) {
+            .algorist-project .case-header .case-credit { font-size: var(--project-text-mobile, 12px); }
+            .algorist-project .case-narrative { margin-bottom: 18px; }
+            .algorist-project .algorist-composition { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+            .algorist-project .case-navigation a { display: block; font-size: 13px; text-align: left; white-space: normal; }
+            .algorist-project .case-navigation .case-nav-arrow { display: inline-block; vertical-align: -.14em; width: 16px; height: 16px; }
+            .algorist-project .case-navigation .nav-end { white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+<!-- 02. SHARED HEADER -->
+
+<header class="header wrap" id="site-header">
+
+    <a class="brand" href="index.html" aria-label="RL Architecture home">
+        <img src="assets/logo.webp" alt="RL Architecture">
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html" data-nav="home">Home</a>
+
+        <div class="work-nav">
+
+            <a href="index.html#work"
+               data-nav="work"
+               class="section-current">Work</a>
+
+            <details class="work-menu">
+
+                <summary aria-label="Explore work categories">
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                </summary>
+
+                <div class="work-dropdown">
+                    <a href="index.html#work">All Work</a>
+
+                    <a href="architecture.html"
+                       aria-current="page">Architecture</a>
+
+                    <a href="project-management.html">
+                        Project &amp; Building Management
+                    </a>
+
+                    <a href="digital-innovation.html">
+                        AI &amp; Digital Innovation
+                    </a>
+
+                    <a href="creative-work.html">
+                        Creating with Love
+                    </a>
+                </div>
+
+            </details>
+
+        </div>
+
+        <a href="index.html#about" data-nav="about">About</a>
+        <a href="index.html#contact" data-nav="contact">Contact</a>
+
+    </nav>
+
+</header>
+
+<main class="wrap case-study algorist-project">
+    <!-- 03. PROJECT TITLE & COLLABORATION CREDIT -->
+    <section class="case-header">
+        <a class="case-breadcrumb" href="architecture.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Architecture</span></a>
+        <p class="eyebrow">14 / Hands-on &amp; Fabrication</p>
+        <h1>Algorist Habitat.</h1>
+        <p class="case-meta case-project-info">RMIT Storey Hall &middot; 2017</p>
+        <p class="case-meta case-credit">Collaborative project with Justin Chong</p>
+    </section>
+    <!-- 04. PROJECT INTRODUCTION & PHYSICAL MODEL -->
+    <section class="case-opening" aria-label="Project introduction and physical model">
+        <div class="case-narrative">
+            <p class="case-copy">This project explores the evocative potential of form in 3D printed architecture. Drawing on the emotive power of art, it considers how architecture can move beyond function to encourage dialogue and experience.</p>
+            <p class="case-copy">The design process combines self-organising algorithms, 3D printing logics and painterly techniques to investigate intricate forms and expand the possibilities of architectural expression.</p>
+        </div>
+        <figure class="case-figure">
+            <img src="assets/algorist-habitat/03-physical-model-axonometric.webp" alt="Physical model in an axonometric view" width="2048" height="1228" fetchpriority="high" decoding="async" draggable="false">
+        </figure>
+    </section>
+    <!-- 05. DESIGN AND PHYSICAL MODEL GALLERIES -->
+    <section class="case-composition algorist-composition" aria-label="Design and physical model galleries">
+        <section class="algorist-gallery" aria-label="Drawings &amp; Digital Renders">
+            <div class="algorist-stage">
+            <figure class="case-figure algorist-slide">
+            <img alt="Generative landscape, site aggregation and component rules" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/01-generative-landscape-and-rules.webp" width="2048"/>
+            </figure>
+            <figure class="case-figure algorist-slide">
+            <img alt="Site section showing the generative forms" decoding="async" draggable="false" height="1233" loading="eager" src="assets/algorist-habitat/05-site-section.webp" width="2048"/>
+            </figure>
+            <figure class="case-figure algorist-slide">
+            <img alt="Site plan showing the component aggregation" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/06-site-plan.webp" width="2048"/>
+            </figure>
+            <figure class="case-figure algorist-slide">
+            <img alt="Digital render of the aggregated forms from ground level" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/07-digital-render-elevation.webp" width="2048"/>
+            </figure>
+            <figure class="case-figure algorist-slide">
+            <img alt="Aerial digital render of the generative landscape" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/08-digital-render-aerial.webp" width="2048"/>
+            </figure>
+            <figure class="case-figure algorist-slide">
+            <img alt="Perspective digital render of the component clusters" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/09-digital-render-perspective.webp" width="2048"/>
+            </figure>
+            </div>
+            <div class="algorist-controls" hidden>
+                <button type="button" data-prev aria-label="Previous image: Drawings &amp; Digital Renders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
+                <span class="algorist-counter" aria-live="polite">01 / 06</span>
+                <button type="button" data-next aria-label="Next image: Drawings &amp; Digital Renders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+            </div>
+            <p class="algorist-error" role="status" hidden></p>
+        </section>
+        <section class="algorist-gallery" aria-label="Physical Model &amp; Photography">
+            <div class="algorist-stage">
+            <figure class="case-figure algorist-slide">
+            <img alt="Top view of the physical model" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/04-physical-model-top-view.webp" width="2048"/>
+            </figure>
+            <figure class="case-figure algorist-slide">
+            <img alt="Physical model with a scale figure at eye level" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/10-physical-model-eye-level.webp" width="2048"/>
+            </figure>
+            <figure class="case-figure algorist-slide">
+            <img alt="Physical model showing the spatial experience" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/11-physical-model-spatial-view.webp" width="2048"/>
+            </figure>
+            <figure class="case-figure algorist-slide">
+            <img alt="Close-up physical model showing the component assembly and shadows" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/12-physical-model-detail.webp" width="2048"/>
+            </figure>
+            <figure class="case-figure algorist-slide">
+            <img alt="Protective attire concept for visitors" decoding="async" draggable="false" height="1228" loading="eager" src="assets/algorist-habitat/02-protective-attire.webp" width="2048"/>
+            </figure>
+            </div>
+            <div class="algorist-controls" hidden>
+                <button type="button" data-prev aria-label="Previous image: Physical Model &amp; Photography"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg></button>
+                <span class="algorist-counter" aria-live="polite">01 / 05</span>
+                <button type="button" data-next aria-label="Next image: Physical Model &amp; Photography"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
+            </div>
+            <p class="algorist-error" role="status" hidden></p>
+        </section>
+    </section>
+    <!-- 06. PROJECT NAVIGATION -->
+    <nav class="case-navigation" aria-label="Project navigation">
+        <a href="204-westall-road.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg> <span>Previous project: 204 Westall Road</span></a>
+        <a href="cabin-casting.html"><span>Next project: Cabin <span class="nav-end">Casting <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></span></span></a>
+    </nav>
+</main>
+<!-- 07. SHARED FOOTER -->
+<footer id="contact" class="footer wrap">
+
+    <p class="eyebrow contact-label">Contact me</p>
+
+    <div class="contact-links">
+
+        <a href="mailto:rachellow.architecture@gmail.com">
+
+            Email
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M5 19L19 5M5 5H19V19"/>
+            </svg>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/racheljhlow/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            LinkedIn
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M5 19L19 5M5 5H19V19"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+    <div class="footnote">
+        &copy; 2026 Rachel Low &middot; Personal portfolio
+    </div>
+
+</footer>
+
+<!-- 08. INDEPENDENT IMAGE GALLERIES -->
+<script>
+(() => {
+    document.querySelectorAll('.algorist-gallery').forEach(gallery => {
+        const slides = [...gallery.querySelectorAll('.algorist-slide')];
+        const images = slides.map(slide => slide.querySelector('img'));
+        const controls = gallery.querySelector('.algorist-controls');
+        const previous = gallery.querySelector('[data-prev]');
+        const next = gallery.querySelector('[data-next]');
+        const counter = gallery.querySelector('.algorist-counter');
+        const error = gallery.querySelector('.algorist-error');
+        if (!slides.length || images.some(image => !image)) return;
+        let current = 0;
+        let pending = false;
+        const prepared = new Map();
+
+        // Preload and decode adjacent images before changing the visible slide.
+        function prepare(index) {
+            if (index < 0 || index >= images.length) return Promise.resolve(false);
+            if (prepared.has(index)) return prepared.get(index);
+            const image = images[index];
+            const ready = (async () => {
+                if (typeof image.decode === 'function') {
+                    try { await image.decode(); return image.naturalWidth > 0; }
+                    catch { return false; }
+                }
+                if (image.complete) return image.naturalWidth > 0;
+                return new Promise(resolve => {
+                    image.addEventListener('load', () => resolve(true), { once: true });
+                    image.addEventListener('error', () => resolve(false), { once: true });
+                });
+            })();
+            prepared.set(index, ready);
+            ready.then(ok => { if (!ok) prepared.delete(index); });
+            return ready;
+        }
+        function neighbours() {
+            void prepare(current - 1);
+            void prepare(current + 1);
+        }
+        function render() {
+            slides.forEach((slide, index) => { slide.hidden = index !== current; });
+            counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+            previous.disabled = current === 0;
+            next.disabled = current === slides.length - 1;
+        }
+        async function goTo(index) {
+            if (pending || index < 0 || index >= slides.length || index === current) return;
+            pending = true;
+            error.hidden = true;
+            try {
+                if (await prepare(index)) {
+                    current = index;
+                    render();
+                    neighbours();
+                } else {
+                    error.textContent = 'Image could not load. Please try again.';
+                    error.hidden = false;
+                }
+            } finally { pending = false; }
+        }
+        previous.addEventListener('click', () => { void goTo(current - 1); });
+        next.addEventListener('click', () => { void goTo(current + 1); });
+        render();
+        gallery.classList.add('is-enhanced');
+        controls.hidden = false;
+        neighbours();
+    });
+})();
+</script>
+
+</body>
+</html>
