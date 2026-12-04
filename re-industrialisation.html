@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Re-Industrialisation: Bigness &amp; Network. An architectural exploration of urban manufacturing precincts and industrial ecosystems.">
     <title>Re-Industrialisation: Bigness &amp; Network | RL Architecture</title>
-    <link rel="stylesheet" href="style.css?v=35">
-    <script src="script.js?v=19" defer></script>
+    <link rel="stylesheet" href="style.css?v=36">
+    <script src="script.js?v=20" defer></script>
 
     <!-- Project-specific research and animation layout -->
     <style>
@@ -94,17 +94,8 @@
             align-items: start;
             margin-top: 24px;
         }
-        .industrial-zoom-label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            margin-top: 10px;
-            color: var(--muted);
-            font-size: 12px;
-        }
-        .industrial-zoom-label svg { width: 14px; height: 14px; }
-        .industrial-zoom-link:hover .industrial-zoom-label { color: var(--text); }
+
+
 
         /* 04. MOBILE REFINEMENTS */
         @media (max-width: 650px) {
@@ -112,8 +103,8 @@
             .industrial-final-grid { gap: 6px; margin-top: 12px; }
             .industrial-motion-toggle { bottom: -3px; }
             .industrial-motion-toggle svg { width: 18px; height: 18px; padding: 4px; }
-            .industrial-zoom-label { font-size: 10px; margin-top: 8px; }
-            .industrial-zoom-label svg { width: 12px; height: 12px; }
+
+
         }
     </style>
 </head>
@@ -164,9 +155,9 @@
             <p class="case-copy">The project explores the reintroduction of industrialisation through a new architectural typology for modern urban manufacturing precincts. It brings together the effects of Bigness and Network, identified through a study of the historical evolution of manufacturing.</p>
         </div>
         <figure class="case-figure">
-            <a class="case-image-link" href="assets/re-industrialisation/manufacturing-timeline.webp" target="_blank" rel="noopener" aria-label="Enlarge manufacturing precinct timeline">
+            <div class="case-image-link">
                 <img src="assets/re-industrialisation/manufacturing-timeline.webp" alt="Historical evolution of manufacturing precincts" width="2048" height="1214" decoding="async" draggable="false">
-            </a>
+            </div>
         </figure>
     </section>
 
@@ -180,9 +171,9 @@
         <!-- 05.1 RESEARCH BOARD AND THREE STACKED ANIMATIONS -->
         <div class="industrial-research">
             <figure class="case-figure industrial-research-board">
-                <a class="case-image-link" href="assets/re-industrialisation/design-strategies.webp" target="_blank" rel="noopener" aria-label="Enlarge bottom-up design strategies">
+                <div class="case-image-link">
                     <img src="assets/re-industrialisation/design-strategies.webp" alt="Generators of Diversity, bottom-up design strategies and typological variation" width="1083" height="2047" loading="lazy" decoding="async" draggable="false">
-                </a>
+                </div>
             </figure>
             <div class="industrial-motion-grid">
                 <figure class="case-figure industrial-motion-frame">
@@ -222,13 +213,9 @@
                 <img src="assets/re-industrialisation/precinct-plan.webp" alt="Potential but not definite final scheme of the manufacturing precinct" width="2048" height="1716" loading="lazy" decoding="async" draggable="false">
             </figure>
             <figure class="case-figure">
-                <a class="case-image-link industrial-zoom-link" href="assets/re-industrialisation/bigness-network.webp" target="_blank" rel="noopener" aria-label="Enlarge Bigness and Network illustration">
+                <div class="case-image-link">
                     <img src="assets/re-industrialisation/bigness-network.webp" alt="Architectural sections and perspective illustrating Bigness and Network" width="965" height="2048" loading="lazy" decoding="async" draggable="false">
-                    <span class="industrial-zoom-label">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20M7 10H13M10 7V13"/></svg>
-                        Zoom
-                    </span>
-                </a>
+                </div>
             </figure>
         </div>
     </section>

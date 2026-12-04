@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Reorient The Misplaced, Reviving Mines, Shandong, 2021.">
     <title>Reorient The Misplaced | RL Architecture</title>
-    <link rel="stylesheet" href="style.css?v=31">
-    <script src="script.js?v=19" defer></script>
+    <link rel="stylesheet" href="style.css?v=36">
+    <script src="script.js?v=20" defer></script>
     <!-- 01.1 PORTRAIT SLIDESHOW STYLES (page-specific) -->
     <style>
         .reorient-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
@@ -95,19 +95,19 @@
         <section class="reorient-gallery" aria-label="Reorient architectural drawings">
             <div class="reorient-frame">
                 <figure class="case-figure reorient-slide">
-            <a class="case-image-link" href="assets/reorient-the-misplaced/presentation.webp" target="_blank" rel="noopener" aria-label="Enlarge Architectural perspective of the revived mine">
+            <div class="case-image-link">
                 <img src="assets/reorient-the-misplaced/presentation.webp" alt="Architectural perspective of the revived mine" decoding="async" draggable="false">
-            </a>
+            </div>
         </figure>
 <figure class="case-figure reorient-slide" hidden>
-            <a class="case-image-link" href="assets/reorient-the-misplaced/principle.webp" target="_blank" rel="noopener" aria-label="Enlarge Floating architecture and design principles">
+            <div class="case-image-link">
                 <img src="assets/reorient-the-misplaced/principle.webp" alt="Floating architecture and design principles" decoding="async" draggable="false">
-            </a>
+            </div>
         </figure>
 <figure class="case-figure reorient-slide" hidden>
-            <a class="case-image-link" href="assets/reorient-the-misplaced/positioning.webp" target="_blank" rel="noopener" aria-label="Enlarge Conceptual positioning and narrative">
+            <div class="case-image-link">
                 <img src="assets/reorient-the-misplaced/positioning.webp" alt="Conceptual positioning and narrative" decoding="async" draggable="false">
-            </a>
+            </div>
         </figure>
             </div>
             <div class="case-hero-controls reorient-controls" hidden>
@@ -127,7 +127,7 @@
     <!-- 06. PROJECT NAVIGATION -->
     <nav class="case-navigation" aria-label="Project navigation">
         <a href="extremely-small-but-very-loud.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Previous project: Extremely Small But Very Loud</span></a>
-        <a href="re-industrialisation.html""><span>Next project: Re-Industrialisation: Bigness &amp; Network</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
+        <a href="re-industrialisation.html"><span>Next project: Re-Industrialisation: Bigness &amp; Network</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
     </nav>
 </main>
 <!-- 07. SHARED FOOTER -->
@@ -179,7 +179,7 @@
     gallery.querySelector('.reorient-prev').addEventListener('click', () => { stop(); show(index - 1); });
     gallery.querySelector('.reorient-next').addEventListener('click', () => { stop(); show(index + 1); });
     dots.forEach((dot, i) => dot.addEventListener('click', () => { stop(); show(i); }));
-    slides.forEach(slide => slide.querySelector('a').addEventListener('click', stop));
+    slides.forEach(slide => slide.querySelector('.case-image-link')?.addEventListener('click', stop));
     gallery.addEventListener('focusin', event => { if (event.target !== play) stop(); });
     play.addEventListener('click', () => { if (timer !== null) stop(); else start(); });
     if (motion.addEventListener) motion.addEventListener('change', event => { if (event.matches) stop(); });

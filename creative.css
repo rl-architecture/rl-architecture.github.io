@@ -2,10 +2,10 @@
 .creative-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-bottom:65px}
 .creative-links .art {aspect-ratio:4/3}
 .creative-links .art svg {width:100%;height:100%}
-.creative-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:65px}
-.creative-thumb {display:block;overflow:hidden;background:var(--panel);aspect-ratio:3/4;cursor:zoom-in}
+.creative-gallery {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:65px}
+.creative-thumb {display:block;overflow:hidden;background:var(--panel);aspect-ratio:3/4;cursor:pointer}
 .creative-thumb img {display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s ease}
-.creative-thumb:hover img {transform:scale(1.025)}
+/* No hover enlargement. Click opens the original artwork in Strokes. */
 .creative-lightbox {box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:16px;background:#141414;color:#f2f0ed;overflow:auto}
 .creative-lightbox::backdrop {background:#141414}
 .creative-lightbox[open] {display:flex;flex-direction:column}
