@@ -11,55 +11,56 @@
     <!-- Page-specific drawing composition -->
     <style>
         .rurban-project .case-opening,
-        .rurban-project .rurban-gallery {
-            display: block;
+        .rurban-project .rurban-gallery { display: block; }
+        .rurban-project .case-opening > .case-figure + .case-figure { margin-top: 24px; }
+        .rurban-project .rurban-gallery { margin-top: 48px; }
+        .rurban-project .rurban-gallery [hidden] { display: none !important; }
+        .rurban-project .rurban-tabs {
+            display: flex;
+            align-items: stretch;
+            gap: clamp(12px, 3vw, 36px);
+            border-bottom: 1px solid rgba(255,255,255,.16);
         }
-
-        .rurban-project .case-opening > .case-figure + .case-figure {
-            margin-top: 24px;
+        .rurban-project .rurban-tabs button {
+            appearance: none;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid transparent;
+            border-radius: 0;
+            padding: 0 0 12px;
+            margin: 0 0 -1px;
+            color: var(--muted, #aaa);
+            font: inherit;
+            font-size: clamp(12px, 1.4vw, 16px);
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
         }
-
-        .rurban-project .rurban-gallery {
-            margin-top: 48px;
+        .rurban-project .rurban-tabs button[aria-selected="true"] {
+            color: inherit;
+            border-bottom-color: currentColor;
         }
-
-        .rurban-gallery-controls {
+        .rurban-project .rurban-tabs button:hover { color: inherit; }
+        .rurban-project .rurban-gallery-controls {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid rgba(255,255,255,.12);
+            justify-content: flex-end;
+            gap: 12px;
+            margin: 16px 0;
         }
-
-        .rurban-gallery-controls[hidden],
-        .rurban-gallery .rurban-group[hidden] {
-            display: none !important;
-        }
-
-        .rurban-gallery-controls h2 {
-            font-size: clamp(14px, 1.5vw, 18px);
-            font-weight: 500;
-            line-height: 1.4;
-            letter-spacing: 0;
-            margin: 0;
-        }
-
-        .rurban-gallery-navigation {
+        .rurban-project .rurban-gallery-navigation {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-shrink: 0;
         }
-
         #rurban-counter {
+            color: var(--muted, #aaa);
             font-size: 12px;
-            color: var(--muted);
-            white-space: nowrap;
             font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
-
-        .rurban-gallery-navigation button {
+        .rurban-project .rurban-gallery-navigation button {
             display: grid;
             place-items: center;
             width: 36px;
@@ -70,68 +71,13 @@
             border: 1px solid rgba(255,255,255,.2);
             border-radius: 50%;
             cursor: pointer;
-            transition: background .2s ease;
         }
-
-        .rurban-gallery-navigation button:hover:not(:disabled) {
-            background: rgba(255,255,255,.08);
-        }
-
-        .rurban-gallery-navigation button:disabled {
-            opacity: .25;
-            cursor: default;
-        }
-
-        .rurban-gallery-navigation svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .rurban-project .rurban-group {
-            margin: 24px 0 0;
-            min-width: 0;
-        }
-
-        .rurban-project .rurban-label {
-            font-size: 14px;
-            line-height: 1.5;
-            font-weight: 400;
-            color: var(--muted);
-            margin: 0 0 12px;
-            letter-spacing: 0;
-        }
-
-        .rurban-project .rurban-grid {
-            display: grid;
-            gap: 16px;
-            align-items: start;
-        }
-
-        .rurban-project .rurban-grid-1 {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .rurban-project .rurban-grid-2 {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .rurban-project .rurban-grid-3 {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .rurban-project .case-figure {
-            min-width: 0;
-            margin: 0;
-        }
-
-        .rurban-project .case-figure .case-image-link {
-            display: block;
-            width: 100%;
-            overflow: hidden;
-            aspect-ratio: auto;
-        }
-
+        .rurban-project .rurban-gallery-navigation button:hover:not(:disabled) { background: rgba(255,255,255,.08); }
+        .rurban-project .rurban-gallery-navigation button:disabled { opacity: .25; cursor: default; }
+        .rurban-project .rurban-gallery-navigation svg { display: block; width: 100%; height: 100%; }
+        .rurban-project .rurban-panel { display: block; min-width: 0; }
+        .rurban-project .case-figure { min-width: 0; margin: 0; }
+        .rurban-project .case-figure .case-image-link { display: block; width: 100%; overflow: hidden; aspect-ratio: auto; }
         .rurban-project .case-figure img,
         .rurban-project .case-figure .case-image-link:hover img {
             display: block;
@@ -142,40 +88,16 @@
             scale: none !important;
             transition: none !important;
         }
-
         .rurban-project .case-image-link::before,
-        .rurban-project .case-image-link::after {
-            display: none !important;
-        }
-
+        .rurban-project .case-image-link::after { display: none !important; }
+        .rurban-project .rurban-gallery button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
         @media (max-width: 650px) {
-            .rurban-project .case-opening > .case-figure + .case-figure {
-                margin-top: 8px;
-            }
-            .rurban-project .rurban-gallery {
-                margin-top: 30px;
-            }
-            .rurban-gallery-controls {
-                gap: 8px;
-                padding-bottom: 12px;
-            }
-            .rurban-gallery-navigation {
-                gap: 6px;
-            }
-            .rurban-gallery-navigation button {
-                width: 34px;
-                height: 34px;
-            }
-            .rurban-project .rurban-group {
-                margin-top: 16px;
-            }
-            .rurban-project .rurban-grid {
-                gap: 6px;
-            }
-            .rurban-project .rurban-label {
-                font-size: 12px;
-                margin-bottom: 8px;
-            }
+            .rurban-project .case-opening > .case-figure + .case-figure { margin-top: 8px; }
+            .rurban-project .rurban-gallery { margin-top: 30px; }
+            .rurban-project .rurban-tabs { gap: 18px; }
+            .rurban-project .rurban-gallery-controls { margin: 12px 0; gap: 8px; }
+            .rurban-project .rurban-gallery-navigation { gap: 6px; }
+            .rurban-project .rurban-gallery-navigation button { width: 34px; height: 34px; }
         }
     </style>
 </head>
@@ -232,116 +154,82 @@
         </figure>
     </section>
     <!-- 05. RESEARCH & DESIGN STRATEGIES -->
-    <section class="case-composition rurban-gallery"
-         aria-label="Research and design strategies">
-
-    <div class="rurban-gallery-controls" hidden>
-        <h2>Research &amp; design strategies</h2>
-
-        <div class="rurban-gallery-navigation">
-            <span id="rurban-counter" aria-live="polite">01 / 05</span>
-
-            <button type="button" id="rurban-prev"
-                    aria-label="Previous design strategy">
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.5">
-                    <path d="M20 12H4M10 6L4 12L10 18"/>
-                </svg>
-            </button>
-
-            <button type="button" id="rurban-next"
-                    aria-label="Next design strategy">
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.5">
-                    <path d="M4 12H20M14 6L20 12L14 18"/>
-                </svg>
-            </button>
+    <section class="case-composition rurban-gallery" aria-label="Research and design strategies">
+        <div class="rurban-tabs" role="tablist" aria-label="Design categories" hidden>
+            <button type="button" id="rurban-tab-value" role="tab" aria-controls="rurban-panel-value" aria-selected="true" tabindex="0">Value Adding</button>
+            <button type="button" id="rurban-tab-social" role="tab" aria-controls="rurban-panel-social" aria-selected="false" tabindex="-1">Social Program</button>
+            <button type="button" id="rurban-tab-systems" role="tab" aria-controls="rurban-panel-systems" aria-selected="false" tabindex="-1">Systems</button>
         </div>
-    </div>
-    <!-- VALUE-ADDING STRATEGIES -->
-    <div class="rurban-group">
-        <h2 class="rurban-label">Value-adding strategies</h2>
-        <div class="rurban-grid rurban-grid-2">
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/value-adding-strategies.webp" target="_blank" rel="noopener" aria-label="Enlarge Value-adding strategies">
-                <img src="assets/rurban-acupuncture/value-adding-strategies.webp" alt="Value-adding strategies" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/manufacturing-packaging-logistics.webp" target="_blank" rel="noopener" aria-label="Enlarge Manufacturing, packaging and logistics">
-                <img src="assets/rurban-acupuncture/manufacturing-packaging-logistics.webp" alt="Manufacturing, packaging and logistics" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
+        <div class="rurban-gallery-controls" hidden>
+            <div class="rurban-gallery-navigation">
+                <span id="rurban-counter" aria-live="polite">01 / 03</span>
+                <button type="button" id="rurban-prev" aria-label="Previous drawing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg>
+                </button>
+                <button type="button" id="rurban-next" aria-label="Next drawing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg>
+                </button>
+            </div>
         </div>
-    </div>
-
-    <!-- INFORMAL SCAFFOLDING -->
-    <div class="rurban-group">
-        <h2 class="rurban-label">Informal scaffolding</h2>
-        <div class="rurban-grid rurban-grid-1">
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/informal-scaffolding.webp" target="_blank" rel="noopener" aria-label="Enlarge Informal scaffolding and micro-economic activities">
-                <img src="assets/rurban-acupuncture/informal-scaffolding.webp" alt="Informal scaffolding and micro-economic activities" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
+        <!-- VALUE ADDING -->
+        <div class="rurban-panel" id="rurban-panel-value" role="tabpanel" aria-labelledby="rurban-tab-value">
+            <figure class="case-figure">
+                <a aria-label="Enlarge Value-adding strategies" class="case-image-link" href="assets/rurban-acupuncture/value-adding-strategies.webp" rel="noopener" target="_blank">
+                    <img alt="Value-adding strategies" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/value-adding-strategies.webp" width="2048"/>
+                </a>
+            </figure>
+            <figure class="case-figure">
+                <a aria-label="Enlarge Manufacturing, packaging and logistics" class="case-image-link" href="assets/rurban-acupuncture/manufacturing-packaging-logistics.webp" rel="noopener" target="_blank">
+                    <img alt="Manufacturing, packaging and logistics" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/manufacturing-packaging-logistics.webp" width="2048"/>
+                </a>
+            </figure>
+            <figure class="case-figure">
+                <a aria-label="Enlarge Informal scaffolding and micro-economic activities" class="case-image-link" href="assets/rurban-acupuncture/informal-scaffolding.webp" rel="noopener" target="_blank">
+                    <img alt="Informal scaffolding and micro-economic activities" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/informal-scaffolding.webp" width="2048"/>
+                </a>
+            </figure>
         </div>
-    </div>
-
-    <!-- INFRASTRUCTURE SYSTEMS -->
-    <div class="rurban-group">
-        <h2 class="rurban-label">Infrastructure systems</h2>
-        <div class="rurban-grid rurban-grid-3">
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/logistics-transportation.webp" target="_blank" rel="noopener" aria-label="Enlarge Logistics and transportation">
-                <img src="assets/rurban-acupuncture/logistics-transportation.webp" alt="Logistics and transportation" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/product-flow.webp" target="_blank" rel="noopener" aria-label="Enlarge Product flow">
-                <img src="assets/rurban-acupuncture/product-flow.webp" alt="Product flow" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/people-circulation.webp" target="_blank" rel="noopener" aria-label="Enlarge People circulation">
-                <img src="assets/rurban-acupuncture/people-circulation.webp" alt="People circulation" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
+        <!-- SOCIAL PROGRAM -->
+        <div class="rurban-panel" id="rurban-panel-social" role="tabpanel" aria-labelledby="rurban-tab-social">
+            <figure class="case-figure">
+                <a aria-label="Enlarge Tourism and regional connectivity" class="case-image-link" href="assets/rurban-acupuncture/regional-connectivity.webp" rel="noopener" target="_blank">
+                    <img alt="Tourism and regional connectivity" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/regional-connectivity.webp" width="2048"/>
+                </a>
+            </figure>
+            <figure class="case-figure">
+                <a aria-label="Enlarge Tourism and cultural village" class="case-image-link" href="assets/rurban-acupuncture/cultural-village.webp" rel="noopener" target="_blank">
+                    <img alt="Tourism and cultural village" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/cultural-village.webp" width="2048"/>
+                </a>
+            </figure>
+            <figure class="case-figure">
+                <a aria-label="Enlarge Time-based social programme" class="case-image-link" href="assets/rurban-acupuncture/time-based-strategy.webp" rel="noopener" target="_blank">
+                    <img alt="Time-based social programme" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/time-based-strategy.webp" width="2048"/>
+                </a>
+            </figure>
+            <figure class="case-figure">
+                <a aria-label="Enlarge Social programme and architectural sections" class="case-image-link" href="assets/rurban-acupuncture/social-programme-sections.webp" rel="noopener" target="_blank">
+                    <img alt="Social programme and architectural sections" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/social-programme-sections.webp" width="2048"/>
+                </a>
+            </figure>
         </div>
-    </div>
-
-    <!-- TOURISM & CULTURAL VILLAGE -->
-    <div class="rurban-group">
-        <h2 class="rurban-label">Tourism &amp; cultural village</h2>
-        <div class="rurban-grid rurban-grid-2">
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/regional-connectivity.webp" target="_blank" rel="noopener" aria-label="Enlarge Tourism and regional connectivity">
-                <img src="assets/rurban-acupuncture/regional-connectivity.webp" alt="Tourism and regional connectivity" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/cultural-village.webp" target="_blank" rel="noopener" aria-label="Enlarge Tourism and cultural village">
-                <img src="assets/rurban-acupuncture/cultural-village.webp" alt="Tourism and cultural village" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
+        <!-- SYSTEMS -->
+        <div class="rurban-panel" id="rurban-panel-systems" role="tabpanel" aria-labelledby="rurban-tab-systems">
+            <figure class="case-figure">
+                <a aria-label="Enlarge Logistics and transportation" class="case-image-link" href="assets/rurban-acupuncture/logistics-transportation.webp" rel="noopener" target="_blank">
+                    <img alt="Logistics and transportation" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/logistics-transportation.webp" width="2048"/>
+                </a>
+            </figure>
+            <figure class="case-figure">
+                <a aria-label="Enlarge Product flow" class="case-image-link" href="assets/rurban-acupuncture/product-flow.webp" rel="noopener" target="_blank">
+                    <img alt="Product flow" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/product-flow.webp" width="2048"/>
+                </a>
+            </figure>
+            <figure class="case-figure">
+                <a aria-label="Enlarge People circulation" class="case-image-link" href="assets/rurban-acupuncture/people-circulation.webp" rel="noopener" target="_blank">
+                    <img alt="People circulation" decoding="async" draggable="false" height="1448" loading="lazy" src="assets/rurban-acupuncture/people-circulation.webp" width="2048"/>
+                </a>
+            </figure>
         </div>
-    </div>
-
-    <!-- SOCIAL PROGRAMMES -->
-    <div class="rurban-group">
-        <h2 class="rurban-label">Social programmes</h2>
-        <div class="rurban-grid rurban-grid-2">
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/time-based-strategy.webp" target="_blank" rel="noopener" aria-label="Enlarge Time-based social programme">
-                <img src="assets/rurban-acupuncture/time-based-strategy.webp" alt="Time-based social programme" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
-        <figure class="case-figure">
-            <a class="case-image-link" href="assets/rurban-acupuncture/social-programme-sections.webp" target="_blank" rel="noopener" aria-label="Enlarge Social programme and architectural sections">
-                <img src="assets/rurban-acupuncture/social-programme-sections.webp" alt="Social programme and architectural sections" width="2048" height="1448" loading="lazy" decoding="async" draggable="false">
-            </a>
-        </figure>
-        </div>
-    </div>
     </section>
     <!-- 06. PROJECT NAVIGATION -->
     <nav class="case-navigation" aria-label="Project navigation">
@@ -364,35 +252,64 @@
     const gallery = document.querySelector('.rurban-gallery');
     if (!gallery) return;
 
-    const slides = Array.from(gallery.querySelectorAll('.rurban-group'));
+    const tabs = [...gallery.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const drawings = panels.map(panel => [...panel.querySelectorAll('.case-figure')]);
+    const tabList = gallery.querySelector('.rurban-tabs');
     const controls = gallery.querySelector('.rurban-gallery-controls');
     const previous = document.getElementById('rurban-prev');
     const next = document.getElementById('rurban-next');
     const counter = document.getElementById('rurban-counter');
-
-    if (!slides.length || !controls || !previous || !next || !counter) return;
-
+    let activeTab = 0;
     let current = 0;
 
-    function showSlide(index) {
-        current = Math.max(0, Math.min(index, slides.length - 1));
-
-        slides.forEach((slide, i) => {
-            slide.hidden = i !== current;
+    function render() {
+        tabs.forEach((tab, i) => {
+            const active = i === activeTab;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+            panels[i].hidden = !active;
+            drawings[i].forEach((drawing, j) => {
+                drawing.hidden = !active || j !== current;
+            });
         });
-
-        counter.textContent =
-            String(current + 1).padStart(2, '0') + ' / ' +
-            String(slides.length).padStart(2, '0');
-
+        const slides = drawings[activeTab];
+        counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
         previous.disabled = current === 0;
         next.disabled = current === slides.length - 1;
     }
 
-    previous.addEventListener('click', () => showSlide(current - 1));
-    next.addEventListener('click', () => showSlide(current + 1));
+    function selectTab(index) {
+        if (index === activeTab) return;
+        activeTab = index;
+        current = 0;
+        render();
+    }
 
-    showSlide(0);
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => selectTab(i));
+        tab.addEventListener('keydown', event => {
+            let index;
+            if (event.key === 'ArrowRight') index = (i + 1) % tabs.length;
+            else if (event.key === 'ArrowLeft') index = (i - 1 + tabs.length) % tabs.length;
+            else if (event.key === 'Home') index = 0;
+            else if (event.key === 'End') index = tabs.length - 1;
+            else return;
+            event.preventDefault();
+            selectTab(index);
+            tabs[index].focus();
+        });
+    });
+
+    previous.addEventListener('click', () => {
+        if (current > 0) { current--; render(); }
+    });
+    next.addEventListener('click', () => {
+        if (current < drawings[activeTab].length - 1) { current++; render(); }
+    });
+
+    render();
+    tabList.hidden = false;
     controls.hidden = false;
 })();
 </script>
