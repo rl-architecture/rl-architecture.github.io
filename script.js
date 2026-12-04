@@ -283,6 +283,26 @@ document.querySelectorAll('.portfolio-gallery').forEach(function(gallery) {
 (function () {
     const links = document.querySelectorAll('.case-image-link');
 
+    /* Enable image enlargement only for Re-Industrialisation */
+
+    const allowZoom =
+        window.location.pathname.endsWith('/re-industrialisation.html');
+
+    if (!allowZoom) {
+
+        document.documentElement.classList.add('no-project-zoom');
+
+        links.forEach(link => {
+            link.removeAttribute('href');
+            link.removeAttribute('target');
+            link.removeAttribute('rel');
+            link.removeAttribute('aria-label');
+        });
+
+        return;
+
+    }
+
     if (!links.length || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
 
     const dialog = document.createElement('dialog');
