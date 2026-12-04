@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- 01. PAGE SETTINGS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Painterly explores computational form, painterly techniques and 3D printed architecture.">
+    <title>Painterly | RL Architecture</title>
+    <link rel="stylesheet" href="style.css?v=35">
+    <script src="script.js?v=19" defer></script>
+
+    <!-- PROJECT-SPECIFIC IMAGE COMPOSITION -->
+    <style>
+        .painterly-project .case-opening { display: block; }
+        .painterly-project .case-narrative { margin: 0 0 24px; }
+        .painterly-project .case-narrative .case-copy + .case-copy { margin-top: 14px; }
+        .painterly-project .case-figure { margin: 0; min-width: 0; }
+        .painterly-project .case-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+        .painterly-grid {
+            display: grid;
+            gap: 24px;
+            align-items: start;
+        }
+        /* Equal image heights, calculated from the original image proportions. */
+        .painterly-renders {
+            grid-template-columns: minmax(0, 1.416320885fr) minmax(0, 1.425191371fr);
+        }
+        .painterly-process {
+            grid-template-columns: minmax(0, 0.707376649fr) minmax(0, 1fr);
+            margin-top: 24px;
+        }
+        @media (max-width: 650px) {
+            .painterly-project .case-narrative { margin-bottom: 18px; }
+            .painterly-grid { gap: 6px; }
+            .painterly-process { margin-top: 6px; }
+        }
+    </style>
+</head>
+<body>
+<!-- 02. SHARED HEADER -->
+<header class="header wrap" id="site-header">
+    <a class="brand" href="index.html" aria-label="RL Architecture home">
+        <img src="assets/logo.webp" alt="RL Architecture">
+    </a>
+    <nav aria-label="Main navigation">
+        <a href="index.html" data-nav="home">Home</a>
+        <div class="work-nav">
+            <a href="index.html#work" data-nav="work" class="section-current">Work</a>
+            <details class="work-menu">
+                <summary aria-label="Explore work categories">
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="work-dropdown">
+                    <a href="index.html#work">All Work</a>
+                    <a href="architecture.html" aria-current="page">Architecture</a>
+                    <a href="project-management.html">Project &amp; Building Management</a>
+                    <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
+                    <a href="creative-work.html">Creating with Love</a>
+                </div>
+            </details>
+        </div>
+        <a href="index.html#about" data-nav="about">About</a>
+        <a href="index.html#contact" data-nav="contact">Contact</a>
+    </nav>
+</header>
+
+
+<main class="wrap case-study painterly-project">
+    <!-- 03. PROJECT TITLE & COLLABORATION CREDIT -->
+    <section class="case-header">
+        <a class="case-breadcrumb" href="architecture.html"> <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Architecture</span></a>
+        <h1>Painterly.</h1>
+        <p class="case-meta case-credit">Collaborative project with Justin Chong &amp; Roman Tay</p>
+    </section>
+
+    <!-- 04. PROJECT INTRODUCTION & HERO RENDER -->
+    <section class="case-opening" aria-label="Project introduction and architectural facade">
+        <div class="case-narrative">
+            <p class="case-copy">This project explores the evocative potential of form in 3D printed architecture. Inspired by the emotive power of art, it envisions a future where architecture goes beyond serving a function, becoming a catalyst for dialogue and experience.</p>
+            <p class="case-copy">Utilising a novel design process that integrates self-organising algorithms, 3D printing logics and painterly techniques, this project delves into the creation of intricate forms that push the boundaries of architectural expression.</p>
+        </div>
+        <figure class="case-figure">
+            <a class="case-image-link" href="assets/painterly/facade.webp" target="_blank" rel="noopener" aria-label="Enlarge Architectural facade in its urban context">
+                <img src="assets/painterly/facade.webp" alt="Architectural facade in its urban context" width="2048" height="1434" decoding="async" draggable="false">
+            </a>
+        </figure>
+    </section>
+
+    <!-- 05. SPATIAL EXPRESSION & FORM EXPLORATION -->
+    <section class="case-composition" aria-label="Architectural renders and form exploration">
+        <!-- 05.1 ARCHITECTURAL DETAIL & INTERIOR -->
+        <div class="painterly-grid painterly-renders">
+        <figure class="case-figure">
+            <a class="case-image-link" href="assets/painterly/closeup.webp" target="_blank" rel="noopener" aria-label="Enlarge Close-up of the sculptural architectural facade">
+                <img src="assets/painterly/closeup.webp" alt="Close-up of the sculptural architectural facade" width="2048" height="1446" loading="lazy" decoding="async" draggable="false">
+            </a>
+        </figure>
+        <figure class="case-figure">
+            <a class="case-image-link" href="assets/painterly/interior.webp" target="_blank" rel="noopener" aria-label="Enlarge Interior perspective of the sculptural architectural form">
+                <img src="assets/painterly/interior.webp" alt="Interior perspective of the sculptural architectural form" width="2048" height="1437" loading="lazy" decoding="async" draggable="false">
+            </a>
+        </figure>
+        </div>
+
+        <!-- 05.2 DIGITAL FORM EXPLORATIONS & PHYSICAL MODEL -->
+        <div class="painterly-grid painterly-process">
+        <figure class="case-figure">
+            <a class="case-image-link" href="assets/painterly/form-explorations.webp" target="_blank" rel="noopener" aria-label="Enlarge Catalogue of computational form explorations">
+                <img src="assets/painterly/form-explorations.webp" alt="Catalogue of computational form explorations" width="1448" height="2047" loading="lazy" decoding="async" draggable="false">
+            </a>
+        </figure>
+        <figure class="case-figure">
+            <a class="case-image-link" href="assets/painterly/printed-model.webp" target="_blank" rel="noopener" aria-label="Enlarge Physical 3D printed architectural model">
+                <img src="assets/painterly/printed-model.webp" alt="Physical 3D printed architectural model" width="2048" height="2048" loading="lazy" decoding="async" draggable="false">
+            </a>
+        </figure>
+        </div>
+    </section>
+
+    <!-- 06. PROJECT NAVIGATION -->
+    <nav class="case-navigation" aria-label="Project navigation">
+        <a href="rurban-acupuncture.html"> <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Previous project: Rurban Acupuncture</span></a>
+        <!-- Temporary gallery link until the Roaming page is created. -->
+        <a href="architecture.html#roaming"><span>Next project: Roaming</span><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></a>
+    </nav>
+</main>
+<!-- 07. SHARED FOOTER -->
+<footer id="contact" class="footer wrap">
+    <p class="eyebrow contact-label">Contact me</p>
+    <div class="contact-links">
+        <a href="mailto:rachellow.architecture@gmail.com">Email <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+        <a href="https://www.linkedin.com/in/racheljhlow/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+    </div>
+    <div class="footnote">&copy; 2026 Rachel Low · Personal portfolio</div>
+</footer>
+</body>
+</html>
