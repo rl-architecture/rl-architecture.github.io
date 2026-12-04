@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- 01. PAGE SETTINGS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="A hands-on exploration of furniture making, documented through the chair fabrication process.">
+    <title>Chair Fabrication | RL Architecture</title>
+    <link rel="stylesheet" href="style.css?v=36">
+    <script src="script.js?v=20" defer></script>
+    <style>
+        .fabrication-project .case-opening { display: block; }
+        .fabrication-project .case-narrative { margin: 0 0 24px; }
+        .fabrication-project .fabrication-video {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .fabrication-project .fabrication-video iframe {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+            border: 0;
+            background: #000;
+        }
+        .fabrication-project .fabrication-video figcaption {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted, #aaa);
+        }
+        .fabrication-project .fabrication-video figcaption a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        @media (max-width: 650px) {
+            .fabrication-project .case-narrative { margin-bottom: 18px; }
+            .fabrication-project .case-navigation a {
+                display: block;
+                font-size: 13px;
+                text-align: left;
+                white-space: normal;
+            }
+            .fabrication-project .case-navigation .case-nav-arrow {
+                display: inline-block;
+                vertical-align: -0.14em;
+                width: 1em;
+                height: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 02. SHARED HEADER -->
+
+<header class="header wrap" id="site-header">
+
+    <a class="brand" href="index.html" aria-label="RL Architecture home">
+        <img src="assets/logo.webp" alt="RL Architecture">
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html" data-nav="home">Home</a>
+
+        <div class="work-nav">
+
+            <a href="index.html#work"
+               data-nav="work"
+               class="section-current">Work</a>
+
+            <details class="work-menu">
+
+                <summary aria-label="Explore work categories">
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                </summary>
+
+                <div class="work-dropdown">
+                    <a href="index.html#work">All Work</a>
+
+                    <a href="architecture.html"
+                       aria-current="page">Architecture</a>
+
+                    <a href="project-management.html">
+                        Project &amp; Building Management
+                    </a>
+
+                    <a href="digital-innovation.html">
+                        AI &amp; Digital Innovation
+                    </a>
+
+                    <a href="creative-work.html">
+                        Creating with Love
+                    </a>
+                </div>
+
+            </details>
+
+        </div>
+
+        <a href="index.html#about" data-nav="about">About</a>
+        <a href="index.html#contact" data-nav="contact">Contact</a>
+
+    </nav>
+
+</header>
+
+<main class="wrap case-study fabrication-project">
+    <!-- 03. PROJECT TITLE & INFORMATION -->
+    <section class="case-header">
+        <a class="case-breadcrumb" href="architecture.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Architecture</span></a>
+        <p class="eyebrow">16 / Hands-on &amp; Fabrication</p>
+        <h1>Chair Fabrication.</h1>
+        <p class="case-meta case-project-info">Fabrication Process</p>
+    </section>
+
+    <!-- 04. PROJECT INTRODUCTION & VIDEO -->
+    <section class="case-opening" aria-label="Project introduction and fabrication video">
+        <div class="case-narrative">
+            <p class="case-copy">A hands-on exploration of furniture making, documented through the chair fabrication process.</p>
+        </div>
+        <figure class="fabrication-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/YY2mt1PPH9M?playsinline=1&amp;autoplay=0&amp;loop=0&amp;rel=0"
+                    title="Chair Fabrication fabrication process video"
+                    width="560" height="700"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+            <figcaption><a href="https://youtube.com/shorts/YY2mt1PPH9M" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></figcaption>
+        </figure>
+    </section>
+
+    <!-- 05. PROJECT NAVIGATION -->
+    <nav class="case-navigation" aria-label="Project navigation">
+        <a href="cabin-casting.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg> <span>Previous project: Cabin Casting</span></a>
+        <a href="https://www.instagram.com/p/B7wszixFvrw/?img_index=1" target="_blank" rel="noopener noreferrer"><span>Next project: Timber Co-working</span> <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+    </nav>
+</main>
+
+<!-- 06. SHARED FOOTER -->
+
+<footer id="contact" class="footer wrap">
+
+    <p class="eyebrow contact-label">Contact me</p>
+
+    <div class="contact-links">
+
+        <a href="mailto:rachellow.architecture@gmail.com">
+
+            Email
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M5 19L19 5M5 5H19V19"/>
+            </svg>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/racheljhlow/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            LinkedIn
+
+            <svg class="case-nav-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M5 19L19 5M5 5H19V19"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+    <div class="footnote">
+        &copy; 2026 Rachel Low &middot; Personal portfolio
+    </div>
+
+</footer>
+
+</body>
+</html>
