@@ -19,7 +19,30 @@
         .management-portfolio .experience-section h2 { font-size: clamp(20px, 2.5vw, 32px); font-weight: 400; line-height: 1.25; letter-spacing: -.025em; margin: 0 0 24px; }
         .management-portfolio .experience-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
         .management-portfolio .experience-figure { margin: 0; min-width: 0; }
-        .management-portfolio .experience-figure img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; cursor: default; }
+        .management-portfolio .experience-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    cursor: default;
+}
+
+.management-portfolio .management-diagram {
+    display: block;
+    background: #fff;
+    overflow: hidden;
+}
+
+.management-portfolio .management-diagram img {
+    cursor: pointer;
+    transform: none;
+    transition: none;
+}
+
+.management-portfolio .management-diagram:hover img {
+    transform: none;
+}
         .management-portfolio .experience-copy { font-size: 15px; line-height: 1.75; color: var(--muted, #aaa); }
         .management-portfolio .experience-copy p { margin: 0 0 16px; }
         .management-portfolio .experience-copy ul { margin: 0; padding-left: 1.2em; }
@@ -137,25 +160,53 @@
         </div>
     </section>
 
-    <!-- 05. DEFECT INVESTIGATION & RECTIFICATION -->
-    <section class="experience-section" id="defect-investigation" aria-labelledby="defect-title">
-        <h2 id="defect-title">Defect Investigation &amp; Rectification</h2>
+        <!-- 05. DEFECT INVESTIGATION & RECTIFICATION -->
+
+    <section class="experience-section"
+             id="defect-investigation"
+             aria-labelledby="defect-title">
+
+        <h2 id="defect-title">
+            Defect Investigation &amp; Rectification
+        </h2>
+
         <div class="experience-layout">
+
             <figure class="experience-figure">
-                <img src="assets/management/defect-investigation.webp" alt="Illustrative high-rise building visualisation" loading="lazy" decoding="async" draggable="false">
-                <figcaption class="portfolio-note">Architectural visualisation modelled and rendered by RL Architecture for illustrative purposes.</figcaption>
+
+                <a class="management-diagram"
+                   href="assets/management/Modified%20Facade%20Axo.webp"
+                   target="_blank"
+                   rel="noopener">
+
+                    <img src="assets/management/Modified%20Facade%20Axo.webp"
+                         alt="Exploded axonometric diagram illustrating high-rise façade access, BMU drop identification and maintenance zoning"
+                         loading="lazy"
+                         decoding="async"
+                         draggable="false">
+
+                </a>
+
+                <figcaption class="portfolio-note">
+                    Façade access and works coordination diagram adapted for illustrative purposes.
+                </figcaption>
+
             </figure>
+
             <div class="experience-copy">
-                <p>Professional experience in coordinating defect investigations and rectification works within a high-rise residential development, involving technical assessments, contractor coordination, stakeholder communication and monitoring of remedial works.</p>
-                <ul>
-                    <li>Façade defect investigation and coordination of technical assessments</li>
-                    <li>Remedial works planning and coordination</li>
-                    <li>Contractor and stakeholder liaison</li>
-                    <li>Defect tracking and resolution</li>
-                    <li>Monitoring rectification progress</li>
-                </ul>
+
+                <p>
+                    Coordination of façade defect investigations and rectification works within a high-rise residential development, involving technical assessments, specialist contractor engagement, procurement and remedial works planning.
+                </p>
+
+                <p>
+                    Architectural diagrams and defect registers were developed to support façade access coordination, defect identification, work sequencing and progress tracking, facilitating communication between consultants, contractors and building stakeholders.
+                </p>
+
             </div>
+
         </div>
+
     </section>
 
     <!-- 06. CONFIDENTIALITY & BACK NAVIGATION -->
