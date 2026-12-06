@@ -1,281 +1,134 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-
     <!-- 01. PAGE SETTINGS -->
-
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-
     <meta name="description" content="Professional experience in construction handover, building commissioning, defect investigation and rectification across residential developments.">
     <title>Project &amp; Building Management | RL Architecture</title>
-
     <link rel="stylesheet" href="style.css?v=37">
     <script src="script.js?v=20" defer></script>
-
     <style>
-        .management-portfolio .experience-section { padding: 36px 0; border-bottom: 1px solid var(--line); }
-        .management-portfolio .experience-section h2 { font-size: clamp(20px, 2.5vw, 32px); font-weight: 400; line-height: 1.25; letter-spacing: -.025em; margin: 0 0 24px; }
-        .management-portfolio .experience-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
-        .management-portfolio .experience-figure { margin: 0; min-width: 0; }
-        .management-portfolio .experience-figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: auto;
-    object-fit: contain;
-    cursor: default;
-}
-
-.management-portfolio .management-diagram {
-    display: block;
-    background: #fff;
-    overflow: hidden;
-}
-
-.management-portfolio .management-diagram img {
-    cursor: pointer;
-    transform: none;
-    transition: none;
-}
-
-.management-portfolio .management-diagram:hover img {
-    transform: none;
-}
-        .management-portfolio .experience-copy { font-size: 15px; line-height: 1.75; color: var(--muted, #aaa); }
-        .management-portfolio .experience-copy p { margin: 0 0 16px; }
-        .management-portfolio .experience-copy ul { margin: 0; padding-left: 1.2em; }
-        .management-portfolio .experience-copy li + li { margin-top: 6px; }
+        .management-portfolio .management-gallery {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.6fr);
+            gap: clamp(12px, 2vw, 28px);
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .management-portfolio .management-item { margin: 0; min-width: 0; }
+        .management-portfolio .management-item a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: clamp(240px, 36vw, 480px);
+            background: transparent;
+            overflow: hidden;
+        }
+        .management-portfolio .management-item img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+            object-fit: contain;
+            cursor: pointer;
+            transform: none;
+            transition: none;
+        }
+        .management-portfolio .management-item:hover img { transform: none; }
         .management-portfolio .experience-notes { padding-top: 22px; }
         .management-portfolio .back-link { display: inline-flex; align-items: center; gap: 8px; }
         .management-portfolio .back-link svg { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; }
         @media (max-width: 650px) {
-            .management-portfolio .experience-layout { grid-template-columns: 1fr; gap: 20px; }
-            .management-portfolio .experience-section { padding: 28px 0; }
-            .management-portfolio .experience-section h2 { margin-bottom: 18px; }
-            .management-portfolio .experience-copy { font-size: 14px; }
+            .management-portfolio .management-gallery { gap: 8px; padding: 18px 0; }
+            .management-portfolio .management-item a { height: clamp(120px, 38vw, 240px); }
         }
     </style>
 </head>
-
 <body>
 
-<!-- ==================================================
-     02. SHARED HEADER
-     ================================================== -->
-
+<!-- 02. SHARED HEADER -->
 <header class="header wrap" id="site-header">
-
     <a class="brand" href="index.html" aria-label="RL Architecture home">
         <img src="assets/logo.webp" alt="RL Architecture">
     </a>
-
     <nav aria-label="Main navigation">
-
         <a href="index.html" data-nav="home">Home</a>
-
         <div class="work-nav">
-
-            <a href="index.html#work"
-               data-nav="work"
-               class="section-current">Work</a>
-
+            <a href="index.html#work" data-nav="work" class="section-current">Work</a>
             <details class="work-menu">
-
                 <summary aria-label="Explore work categories">
                     <span class="nav-chevron" aria-hidden="true"></span>
                 </summary>
-
                 <div class="work-dropdown">
-
                     <a href="index.html#work">All Work</a>
-
                     <a href="architecture.html">Architecture</a>
-
-                    <a href="project-management.html"
-                       aria-current="page">Project &amp; Building Management</a>
-
+                    <a href="project-management.html" aria-current="page">Project &amp; Building Management</a>
                     <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
-
                     <a href="creative-work.html">Creating with Love</a>
-
                 </div>
-
             </details>
-
         </div>
-
         <a href="index.html#about" data-nav="about">About</a>
-
         <a href="index.html#contact" data-nav="contact">Contact</a>
-
     </nav>
-
 </header>
 
-
-<!-- ==================================================
-     03. MAIN PORTFOLIO CONTENT
-     ================================================== -->
-
+<!-- 03. MAIN PORTFOLIO CONTENT -->
 <main class="wrap management-portfolio">
-
-
-    <!-- ==============================================
-         03.1 PORTFOLIO INTRODUCTION
-         ============================================== -->
-
     <section class="portfolio-intro">
-
         <p class="eyebrow">RL Architecture / Portfolio</p>
-
         <h1>Project &amp; Building Management</h1>
-
         <p class="portfolio-description">
-            Professional experience across residential and mixed-use developments, encompassing construction handover, building commissioning, defect rectification and operational management.
+            Professional experience in construction handover, building commissioning, façade defect investigation and remedial works coordination, integrating architectural knowledge and technical documentation to support project delivery and stakeholder communication.
         </p>
-
     </section>
 
-
-    <!-- 04. CONSTRUCTION HANDOVER & BUILDING COMMISSIONING -->
-    <section class="experience-section" id="construction-handover" aria-labelledby="handover-title">
-        <h2 id="handover-title">Construction Handover &amp; Building Commissioning</h2>
-        <div class="experience-layout">
-            <figure class="experience-figure">
-                <img src="assets/management/construction-handover.webp" alt="Illustrative architectural visualisation of a residential development" decoding="async" draggable="false">
-                <figcaption class="portfolio-note">Architectural visualisation adapted by RL Architecture for illustrative purposes.</figcaption>
-            </figure>
-            <div class="experience-copy">
-                <p>Professional experience in the transition of a residential development from late-stage construction to occupation, involving building services commissioning, defect management, operational readiness, stakeholder coordination and phased handover.</p>
-                <ul>
-                    <li>Construction to occupation coordination</li>
-                    <li>Building services commissioning and operational readiness</li>
-                    <li>Defect management and contractor coordination</li>
-                    <li>Phased settlements and handover</li>
-                    <li>Stakeholder communication</li>
-                </ul>
-            </div>
-        </div>
+    <!-- 04. PROJECT & BUILDING MANAGEMENT GALLERY -->
+    <section class="management-gallery" aria-label="Project and building management illustrations">
+        <figure class="management-item" id="defect-investigation">
+            <a href="assets/management/defect-investigation.webp" target="_blank" rel="noopener">
+                <img src="assets/management/defect-investigation.webp" alt="High-rise residential development" decoding="async" draggable="false">
+            </a>
+        </figure>
+        <figure class="management-item">
+            <a href="assets/management/Modified20Axo.webp" target="_blank" rel="noopener">
+                <img src="assets/management/Modified20Axo.webp" alt="Façade access and works coordination diagram" loading="lazy" decoding="async" draggable="false">
+            </a>
+        </figure>
+        <figure class="management-item" id="construction-handover">
+            <a href="assets/management/construction-handover.webp" target="_blank" rel="noopener">
+                <img src="assets/management/construction-handover.webp" alt="Construction handover and building commissioning" decoding="async" draggable="false">
+            </a>
+        </figure>
     </section>
 
-        <!-- 05. DEFECT INVESTIGATION & RECTIFICATION -->
-
-    <section class="experience-section"
-             id="defect-investigation"
-             aria-labelledby="defect-title">
-
-        <h2 id="defect-title">
-            Defect Investigation &amp; Rectification
-        </h2>
-
-        <div class="experience-layout">
-
-            <figure class="experience-figure">
-
-                <a class="management-diagram"
-                   href="assets/management/Modified20Axo.webp"
-                   target="_blank"
-                   rel="noopener">
-
-                    <img src="assets/management/Modified20Axo.webp"
-                         alt="Exploded axonometric diagram illustrating high-rise façade access, BMU drop identification and maintenance zoning"
-                         loading="lazy"
-                         decoding="async"
-                         draggable="false">
-
-                </a>
-
-                <figcaption class="portfolio-note">
-                    Façade access and works coordination diagram adapted for illustrative purposes.
-                </figcaption>
-
-            </figure>
-
-            <div class="experience-copy">
-
-                <p>
-                    Coordination of façade defect investigations and rectification works within a high-rise residential development, involving technical assessments, specialist contractor engagement, procurement and remedial works planning.
-                </p>
-
-                <p>
-                    Architectural diagrams and defect registers were developed to support façade access coordination, defect identification, work sequencing and progress tracking, facilitating communication between consultants, contractors and building stakeholders.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- 06. CONFIDENTIALITY & BACK NAVIGATION -->
+    <!-- 05. PORTFOLIO NOTES & BACK NAVIGATION -->
     <section class="experience-notes" aria-label="Portfolio notes">
-        <p class="portfolio-note">The visual materials presented are adapted for illustrative purposes, with project-specific technical and operational information omitted to preserve confidentiality. They are intended to communicate the nature and scope of professional experience.</p>
+        <p class="portfolio-note">The visual materials presented are adapted for illustrative purposes, with selected technical and operational details omitted. They are intended to communicate the nature and scope of professional experience.</p>
         <p class="portfolio-note">Further illustrative technical documentation is in development.</p>
         <a class="back-link case-breadcrumb" href="index.html#work">
             <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg>
             <span>Back to all work</span>
         </a>
     </section>
-
 </main>
 
-
-<!-- ==================================================
-     07. SHARED FOOTER
-     ================================================== -->
-
+<!-- 06. SHARED FOOTER -->
 <footer id="contact" class="footer wrap">
-
     <p class="eyebrow contact-label">Contact me</p>
-
     <div class="contact-links">
-
         <a href="mailto:rachellow.architecture@gmail.com">
-
             Email
-
-            <svg class="case-nav-arrow"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.5"
-                 aria-hidden="true">
-
-                <path d="M5 19L19 5M5 5H19V19"/>
-
-            </svg>
-
+            <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg>
         </a>
-
-        <a href="https://www.linkedin.com/in/racheljhlow/"
-           target="_blank"
-           rel="noopener noreferrer">
-
+        <a href="https://www.linkedin.com/in/racheljhlow/" target="_blank" rel="noopener noreferrer">
             LinkedIn
-
-            <svg class="case-nav-arrow"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.5"
-                 aria-hidden="true">
-
-                <path d="M5 19L19 5M5 5H19V19"/>
-
-            </svg>
-
+            <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg>
         </a>
-
     </div>
-
-    <div class="footnote">
-        &copy; 2026 Rachel Low · Personal portfolio
-    </div>
-
+    <div class="footnote">&copy; 2026 Rachel Low · Personal portfolio</div>
 </footer>
-
 </body>
-
 </html>
