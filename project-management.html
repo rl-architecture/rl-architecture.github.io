@@ -11,38 +11,34 @@
     <style>
         .management-portfolio .management-gallery {
             display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.6fr);
-            gap: clamp(12px, 2vw, 28px);
-            align-items: center;
+            grid-template-columns: var(--management-columns, minmax(0, 1.33fr) minmax(0, .64fr) minmax(0, 1.36fr));
+            gap: clamp(6px, 1vw, 12px);
+            align-items: start;
             padding: 24px 0;
             border-bottom: 1px solid var(--line);
         }
         .management-portfolio .management-item { margin: 0; min-width: 0; }
         .management-portfolio .management-item a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: clamp(240px, 36vw, 480px);
-            background: transparent;
+            display: block;
             overflow: hidden;
         }
+        .management-portfolio .management-item:nth-child(2) a { background: #fff; }
         .management-portfolio .management-item img {
             display: block;
             width: 100%;
-            height: 100%;
+            height: auto;
             aspect-ratio: auto;
             object-fit: contain;
             cursor: pointer;
-            transform: none;
+            transform: none !important;
             transition: none;
         }
-        .management-portfolio .management-item:hover img { transform: none; }
+        .management-portfolio .management-item:hover img { transform: none !important; }
         .management-portfolio .experience-notes { padding-top: 22px; }
         .management-portfolio .back-link { display: inline-flex; align-items: center; gap: 8px; }
         .management-portfolio .back-link svg { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; }
         @media (max-width: 650px) {
             .management-portfolio .management-gallery { gap: 8px; padding: 18px 0; }
-            .management-portfolio .management-item a { height: clamp(120px, 38vw, 240px); }
         }
     </style>
 </head>
@@ -94,7 +90,7 @@
         </figure>
         <figure class="management-item">
             <a href="assets/management/Modified20Axo.webp" target="_blank" rel="noopener">
-                <img src="assets/management/Modified20Axo.webp" alt="Façade access and works coordination diagram" loading="lazy" decoding="async" draggable="false">
+                <img src="assets/management/Modified20Axo.webp" alt="Façade access and works coordination diagram" decoding="async" draggable="false">
             </a>
         </figure>
         <figure class="management-item" id="construction-handover">
@@ -130,5 +126,22 @@
     </div>
     <div class="footnote">&copy; 2026 Rachel Low · Personal portfolio</div>
 </footer>
+<script>
+    // Allocate column widths using the actual image proportions, so all
+    // three images share the same height without cropping or stretching.
+    (() => {
+        const gallery = document.querySelector('.management-gallery');
+        const images = Array.from(gallery.querySelectorAll('img'));
+        const alignImages = () => {
+            if (!images.every(img => img.naturalWidth && img.naturalHeight)) return;
+            const columns = images.map(img =>
+                `minmax(0, ${img.naturalWidth / img.naturalHeight}fr)`
+            ).join(' ');
+            gallery.style.setProperty('--management-columns', columns);
+        };
+        images.forEach(img => img.addEventListener('load', alignImages));
+        alignImages();
+    })();
+</script>
 </body>
 </html>
