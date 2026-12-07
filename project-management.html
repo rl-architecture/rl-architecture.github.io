@@ -1,7 +1,9 @@
 
 <!doctype html>
 <html lang="en">
+
 <head>
+
     <!-- 01. PAGE SETTINGS -->
 
     <meta charset="utf-8">
@@ -16,36 +18,38 @@
 
     <style>
 
-        /* TWO-COLUMN MANAGEMENT GALLERY */
+        /* Portfolio introduction */
+
+        .management-portfolio .portfolio-intro {
+            text-align: right;
+        }
+
+        .management-portfolio .portfolio-intro .eyebrow,
+        .management-portfolio .portfolio-intro h1 {
+            text-align: right;
+        }
+
+        .management-portfolio .portfolio-description {
+            text-align: right;
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+
+        /* Management gallery */
 
         .management-portfolio .management-gallery {
-            --gallery-gap: clamp(6px, 1vw, 12px);
-
             display: grid;
             grid-template-columns: var(
                 --management-columns,
-                minmax(0, 1.2fr) minmax(0, 1fr)
+                minmax(0, 1.33fr)
+                minmax(0, .64fr)
+                minmax(0, 1.36fr)
             );
-
-            gap: var(--gallery-gap);
+            gap: clamp(6px, 1vw, 12px);
             align-items: start;
             padding: 24px 0;
             border-bottom: 1px solid var(--line);
-        }
-
-        /* LEFT COLUMN: STACKED RENDERS */
-
-        .management-portfolio .management-renders {
-            display: flex;
-            flex-direction: column;
-            gap: var(--gallery-gap);
-            min-width: 0;
-        }
-
-        /* RIGHT COLUMN: EXPLODED AXONOMETRIC */
-
-        .management-portfolio .management-axo {
-            min-width: 0;
         }
 
         .management-portfolio .management-item {
@@ -56,14 +60,11 @@
         .management-portfolio .management-item a {
             display: block;
             overflow: hidden;
-            cursor: pointer;
         }
 
-        .management-portfolio .management-axo a {
+        .management-portfolio .management-item:nth-child(2) a {
             background: #fff;
         }
-
-        /* ORIGINAL IMAGE PROPORTIONS */
 
         .management-portfolio .management-item img {
             display: block;
@@ -80,14 +81,8 @@
             transform: none !important;
         }
 
-        /* REMOVE HOVER MAGNIFIER */
 
-        .management-portfolio .case-image-link::before,
-        .management-portfolio .case-image-link::after {
-            display: none !important;
-        }
-
-        /* PORTFOLIO NOTES */
+        /* Portfolio notes and navigation */
 
         .management-portfolio .experience-notes {
             padding-top: 22px;
@@ -106,13 +101,16 @@
             margin: 0;
         }
 
-        /* MOBILE LAYOUT */
+
+        /* Mobile layout */
 
         @media (max-width: 650px) {
+
             .management-portfolio .management-gallery {
-                --gallery-gap: 6px;
+                gap: 8px;
                 padding: 18px 0;
             }
+
         }
 
     </style>
@@ -122,7 +120,9 @@
 <body>
 
 
-<!-- 02. SHARED HEADER -->
+<!-- ==================================================
+     02. SHARED HEADER
+     ================================================== -->
 
 <header class="header wrap" id="site-header">
 
@@ -152,17 +152,12 @@
 
                     <a href="architecture.html">Architecture</a>
 
-                    <a href="project-management.html" aria-current="page">
-                        Project &amp; Building Management
-                    </a>
+                    <a href="project-management.html"
+                       aria-current="page">Project &amp; Building Management</a>
 
-                    <a href="digital-innovation.html">
-                        AI &amp; Digital Innovation
-                    </a>
+                    <a href="digital-innovation.html">AI &amp; Digital Innovation</a>
 
-                    <a href="creative-work.html">
-                        Creating with Love
-                    </a>
+                    <a href="creative-work.html">Creating with Love</a>
 
                 </div>
 
@@ -179,9 +174,14 @@
 </header>
 
 
-<!-- 03. MAIN PORTFOLIO CONTENT -->
+<!-- ==================================================
+     03. MAIN PORTFOLIO CONTENT
+     ================================================== -->
 
 <main class="wrap management-portfolio">
+
+
+    <!-- 03.1 PORTFOLIO INTRODUCTION -->
 
     <section class="portfolio-intro">
 
@@ -196,77 +196,75 @@
     </section>
 
 
-    <!-- 04. TWO-COLUMN MANAGEMENT GALLERY -->
+    <!-- ==================================================
+         04. PROJECT & BUILDING MANAGEMENT GALLERY
+         ================================================== -->
 
     <section class="management-gallery"
              aria-label="Project and building management illustrations">
 
 
-        <!-- LEFT COLUMN -->
+        <!-- 04.1 HIGH-RISE RESIDENTIAL DEVELOPMENT -->
 
-        <div class="management-renders">
+        <figure class="management-item"
+                id="defect-investigation">
 
+            <a href="assets/management/defect-investigation.webp"
+               target="_blank"
+               rel="noopener">
 
-            <!-- TOP: DEFECT INVESTIGATION RENDER -->
+                <img src="assets/management/defect-investigation.webp"
+                     alt="High-rise residential development"
+                     decoding="async"
+                     draggable="false">
 
-            <figure class="management-item" id="defect-investigation">
+            </a>
 
-                <a class="case-image-link"
-                   href="assets/management/defect-investigation.webp">
-
-                    <img src="assets/management/defect-investigation.webp"
-                         alt="High-rise residential development"
-                         decoding="async"
-                         draggable="false">
-
-                </a>
-
-            </figure>
+        </figure>
 
 
-            <!-- BOTTOM: CONSTRUCTION HANDOVER RENDER -->
+        <!-- 04.2 FACADE ACCESS & WORKS COORDINATION -->
 
-            <figure class="management-item" id="construction-handover">
+        <figure class="management-item">
 
-                <a class="case-image-link"
-                   href="assets/management/construction-handover.webp">
+            <a href="assets/management/Modified20Axo.webp"
+               target="_blank"
+               rel="noopener">
 
-                    <img src="assets/management/construction-handover.webp"
-                         alt="Construction handover and building commissioning"
-                         decoding="async"
-                         draggable="false">
+                <img src="assets/management/Modified20Axo.webp"
+                     alt="Façade access and works coordination diagram"
+                     decoding="async"
+                     draggable="false">
 
-                </a>
+            </a>
 
-            </figure>
-
-        </div>
+        </figure>
 
 
-        <!-- RIGHT COLUMN: EXPLODED AXONOMETRIC -->
+        <!-- 04.3 CONSTRUCTION HANDOVER & COMMISSIONING -->
 
-        <div class="management-axo">
+        <figure class="management-item"
+                id="construction-handover">
 
-            <figure class="management-item">
+            <a href="assets/management/construction-handover.webp"
+               target="_blank"
+               rel="noopener">
 
-                <a class="case-image-link"
-                   href="assets/management/Modified20Axo.webp">
+                <img src="assets/management/construction-handover.webp"
+                     alt="Construction handover and building commissioning"
+                     decoding="async"
+                     draggable="false">
 
-                    <img src="assets/management/Modified20Axo.webp"
-                         alt="Façade access and works coordination diagram"
-                         decoding="async"
-                         draggable="false">
+            </a>
 
-                </a>
-
-            </figure>
-
-        </div>
+        </figure>
 
     </section>
 
 
-    <!-- 05. PORTFOLIO NOTES & BACK NAVIGATION -->
+    <!-- ==================================================
+         05. PORTFOLIO NOTES & BACK NAVIGATION
+         ================================================== -->
 
     <section class="experience-notes" aria-label="Portfolio notes">
 
@@ -300,7 +298,9 @@
 </main>
 
 
-<!-- 06. SHARED FOOTER -->
+<!-- ==================================================
+     06. SHARED FOOTER
+     ================================================== -->
 
 <footer id="contact" class="footer wrap">
 
@@ -353,65 +353,34 @@
 </footer>
 
 
-<!-- 07. AUTOMATIC GALLERY ALIGNMENT -->
+<!-- ==================================================
+     07. GALLERY IMAGE ALIGNMENT
+     ================================================== -->
 
 <script>
 
     (() => {
 
         const gallery = document.querySelector('.management-gallery');
-
-        const renders = Array.from(
-            gallery.querySelectorAll('.management-renders img')
-        );
-
-        const axo = gallery.querySelector('.management-axo img');
-
-        const images = [...renders, axo];
+        const images = Array.from(gallery.querySelectorAll('img'));
 
         const alignImages = () => {
 
-            if (!images.every(img =>
-                img.naturalWidth && img.naturalHeight
-            )) return;
+            if (!images.every(img => img.naturalWidth && img.naturalHeight)) {
+                return;
+            }
 
-            const galleryWidth = gallery.clientWidth;
+            const columns = images.map(img =>
+                `minmax(0, ${img.naturalWidth / img.naturalHeight}fr)`
+            ).join(' ');
 
-            const gap = parseFloat(
-                getComputedStyle(gallery).columnGap
-            ) || 0;
-
-            const availableWidth = galleryWidth - gap;
-
-            const renderRatio = renders.reduce(
-                (total, img) =>
-                    total + img.naturalHeight / img.naturalWidth,
-                0
-            );
-
-            const axoRatio =
-                axo.naturalHeight / axo.naturalWidth;
-
-            const leftWidth =
-                (availableWidth * axoRatio - gap) /
-                (renderRatio + axoRatio);
-
-            const rightWidth = availableWidth - leftWidth;
-
-            if (leftWidth <= 0 || rightWidth <= 0) return;
-
-            gallery.style.setProperty(
-                '--management-columns',
-                `minmax(0, ${leftWidth}fr) minmax(0, ${rightWidth}fr)`
-            );
+            gallery.style.setProperty('--management-columns', columns);
 
         };
 
         images.forEach(img =>
             img.addEventListener('load', alignImages)
         );
-
-        window.addEventListener('resize', alignImages);
 
         alignImages();
 
@@ -420,4 +389,5 @@
 </script>
 
 </body>
+
 </html>
