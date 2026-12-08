@@ -21,66 +21,89 @@
         /* Portfolio introduction */
 
         .management-portfolio .portfolio-intro {
-            text-align: right;
+            text-align: left;
         }
 
         .management-portfolio .portfolio-intro .eyebrow,
         .management-portfolio .portfolio-intro h1 {
-            text-align: right;
+            text-align: left;
         }
 
         .management-portfolio .portfolio-description {
-            text-align: right;
-            margin-left: auto;
-            margin-right: 0;
+            text-align: left;
+            margin-left: 0;
+            margin-right: auto;
         }
 
 
-        /* Management gallery */
-
+        /* Two-column management gallery */
         .management-portfolio .management-gallery {
             display: grid;
-            grid-template-columns: var(
-                --management-columns,
-                minmax(0, 1.33fr)
-                minmax(0, .64fr)
-                minmax(0, 1.36fr)
-            );
+            grid-template-columns: var(--management-left, 50%) minmax(0, 1fr);
             gap: clamp(6px, 1vw, 12px);
             align-items: start;
             padding: 24px 0;
             border-bottom: 1px solid var(--line);
         }
-
+        .management-portfolio .management-stack {
+            display: grid;
+            gap: inherit;
+            min-width: 0;
+        }
         .management-portfolio .management-item {
             margin: 0;
             min-width: 0;
         }
-
         .management-portfolio .management-item a {
             display: block;
             overflow: hidden;
         }
-
-        .management-portfolio .management-item:nth-child(2) a {
-            background: #fff;
-        }
-
         .management-portfolio .management-item img {
             display: block;
             width: 100%;
             height: auto;
             aspect-ratio: auto;
             object-fit: contain;
+            cursor: zoom-in;
+            transform: none !important;
+            transition: none !important;
+        }
+        .management-lightbox {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 32px 16px;
+            border: 0;
+            box-sizing: border-box;
+            background: rgba(0,0,0,.94);
+            color: white;
+        }
+        .management-lightbox[open] {
+            display: grid;
+            place-items: center;
+        }
+        .management-lightbox img {
+            max-width: 100%;
+            max-height: calc(100dvh - 64px);
+            object-fit: contain;
+        }
+        .management-lightbox button {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            border: 0;
+            background: #222;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 26px;
             cursor: pointer;
-            transform: none !important;
-            transition: none;
         }
-
-        .management-portfolio .management-item:hover img {
-            transform: none !important;
-        }
-
 
         /* Portfolio notes and navigation */
 
@@ -204,35 +227,17 @@
              aria-label="Project and building management illustrations">
 
 
+        <div class="management-stack">
         <!-- 04.1 HIGH-RISE RESIDENTIAL DEVELOPMENT -->
 
         <figure class="management-item"
                 id="defect-investigation">
 
             <a href="assets/management/defect-investigation.webp"
-               target="_blank"
-               rel="noopener">
+               data-management-image>
 
                 <img src="assets/management/defect-investigation.webp"
                      alt="High-rise residential development"
-                     decoding="async"
-                     draggable="false">
-
-            </a>
-
-        </figure>
-
-
-        <!-- 04.2 FACADE ACCESS & WORKS COORDINATION -->
-
-        <figure class="management-item">
-
-            <a href="assets/management/Modified20Axo.webp"
-               target="_blank"
-               rel="noopener">
-
-                <img src="assets/management/Modified20Axo.webp"
-                     alt="Façade access and works coordination diagram"
                      decoding="async"
                      draggable="false">
 
@@ -247,8 +252,7 @@
                 id="construction-handover">
 
             <a href="assets/management/construction-handover.webp"
-               target="_blank"
-               rel="noopener">
+               data-management-image>
 
                 <img src="assets/management/construction-handover.webp"
                      alt="Construction handover and building commissioning"
@@ -258,6 +262,25 @@
             </a>
 
         </figure>
+
+        </div>
+
+        <!-- 04.2 FACADE ACCESS & WORKS COORDINATION -->
+
+        <figure class="management-item">
+
+            <a href="assets/management/Modified20Axo.webp"
+               data-management-image>
+
+                <img src="assets/management/Modified20Axo.webp"
+                     alt="Façade access and works coordination diagram"
+                     decoding="async"
+                     draggable="false">
+
+            </a>
+
+        </figure>
+
 
     </section>
 
@@ -357,35 +380,47 @@
      07. GALLERY IMAGE ALIGNMENT
      ================================================== -->
 
+<dialog class="management-lightbox" aria-label="Enlarged portfolio image">
+    <button type="button" aria-label="Close image">&times;</button>
+    <img alt="">
+</dialog>
 <script>
-
     (() => {
-
         const gallery = document.querySelector('.management-gallery');
-        const images = Array.from(gallery.querySelectorAll('img'));
-
+        const stack = gallery.querySelector('.management-stack');
+        const [top, bottom] = stack.querySelectorAll('img');
+        const axo = gallery.querySelector(':scope > figure img');
+        const images = [top, bottom, axo];
         const alignImages = () => {
-
-            if (!images.every(img => img.naturalWidth && img.naturalHeight)) {
-                return;
-            }
-
-            const columns = images.map(img =>
-                `minmax(0, ${img.naturalWidth / img.naturalHeight}fr)`
-            ).join(' ');
-
-            gallery.style.setProperty('--management-columns', columns);
-
+            if (!images.every(img => img.naturalWidth && img.naturalHeight)) return;
+            const [r1, r2, r3] = images.map(img => img.naturalWidth / img.naturalHeight);
+            const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+            const width = gallery.clientWidth;
+            const left = (width - gap - r3 * gap) / (1 + r3 * (1/r1 + 1/r2));
+            if (left > 0) gallery.style.setProperty('--management-left', `${left}px`);
         };
-
-        images.forEach(img =>
-            img.addEventListener('load', alignImages)
-        );
-
+        images.forEach(img => img.addEventListener('load', alignImages));
+        if ('ResizeObserver' in window) new ResizeObserver(alignImages).observe(gallery);
+        window.addEventListener('resize', alignImages);
         alignImages();
 
+        const dialog = document.querySelector('.management-lightbox');
+        const enlarged = dialog.querySelector('img');
+        gallery.querySelectorAll('[data-management-image]').forEach(link => {
+            link.addEventListener('click', event => {
+                if (typeof dialog.showModal !== 'function') return;
+                event.preventDefault();
+                event.stopPropagation();
+                enlarged.src = link.href;
+                enlarged.alt = link.querySelector('img').alt;
+                dialog.showModal();
+            });
+        });
+        dialog.querySelector('button').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
     })();
-
 </script>
 
 </body>
