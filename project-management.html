@@ -8,7 +8,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
 
-    <meta name="description" content="Professional experience in construction handover, building commissioning, defect investigation, rectification, emergency evacuation documentation and proposed building modifications across residential developments.">
+    <meta name="description" content="Professional experience in construction handover, building commissioning, defect investigation, rectification, emergency evacuation documentation, swimming pool compliance and proposed building modifications across residential developments.">
 
     <title>Project &amp; Building Management | RL Architecture</title>
 
@@ -37,10 +37,10 @@
         }
 
 
-        /* Two-column management gallery */
+        /* Three-column management gallery */
         .management-portfolio .management-gallery {
             display: grid;
-            grid-template-columns: var(--management-left, 50%) minmax(0, 1fr);
+            grid-template-columns: minmax(0, var(--management-left, 1fr)) minmax(0, var(--management-centre, 1fr)) minmax(0, 1fr);
             gap: clamp(6px, 1vw, 12px);
             align-items: start;
             padding: 24px 0;
@@ -100,18 +100,13 @@
         .management-portfolio .management-caption h2 {
             padding: 0;
         }
-        /* Use the same title height at the bottom of both columns. */
-        .management-portfolio #evacuation-documentation .management-toggle,
-        .management-portfolio #facade-rectification .management-toggle {
-            min-height: var(--management-bottom-title-height, 0px);
-        }
         /* Temporarily measure the collapsed gallery, without animating. */
         .management-portfolio .management-gallery.is-measuring .management-description {
             grid-template-rows: 0fr !important;
             transition: none !important;
         }
 
-        /* Full-width modification studies below the two-column gallery */
+        /* Full-width modification studies below the three-column gallery */
         .management-portfolio .management-item--full {
             grid-column: 1 / -1;
         }
@@ -246,12 +241,13 @@
         @media (max-width: 650px) {
 
             .management-portfolio .management-gallery {
+                grid-template-columns: minmax(0, 1fr);
                 gap: 8px;
                 padding: 18px 0;
             }
             .management-portfolio .management-toggle {
-                font-size: .7rem;
-                padding: 7px 8px;
+                font-size: .85rem;
+                padding: 10px 12px;
                 gap: 5px;
             }
             .management-portfolio .management-toggle svg {
@@ -344,7 +340,7 @@
         <h1>Project &amp; Building Management</h1>
 
         <p class="portfolio-description">
-            Professional experience in construction handover, building commissioning, façade defect investigation, remedial works coordination, emergency evacuation documentation and building modification proposals, integrating architectural knowledge and technical documentation to support project delivery and stakeholder communication.
+            Professional experience in construction handover, building commissioning, façade defect investigation, remedial works coordination, emergency evacuation documentation, swimming pool compliance and building modification proposals, integrating architectural knowledge and technical documentation to support project delivery and stakeholder communication.
         </p>
 
     </section>
@@ -358,128 +354,159 @@
              aria-label="Project and building management illustrations">
 
 
-        <div class="management-stack">
-        <!-- 04.1 HIGH-RISE RESIDENTIAL DEVELOPMENT -->
+        <div class="management-stack management-stack--left">
 
-        <figure class="management-item" data-open="false"
-                id="defect-investigation">
+            <!-- 04.1 ARCHITECTURAL MODELLING & TECHNICAL DOCUMENTATION -->
+            <figure class="management-item" data-open="false"
+                    id="defect-investigation">
 
-            <img src="assets/management/defect-investigation.webp" class="no-zoom"
-                     alt="High-rise residential development"
-                     decoding="async"
-                     draggable="false">
+                <img src="assets/management/defect-investigation.webp" class="no-zoom"
+                         alt="High-rise residential development"
+                         decoding="async"
+                         draggable="false">
 
-            <figcaption class="management-caption">
-                <h2>
-                    <button type="button" class="management-toggle"
-                            aria-expanded="false" aria-controls="modelling-description">
-                        <span>Architectural Modelling &amp; Technical Documentation</span>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                             stroke-width="1.2" aria-hidden="true" focusable="false">
-                            <path d="M2 8h12"/>
-                            <path class="toggle-vertical" d="M8 2v12"/>
-                        </svg>
-                    </button>
-                </h2>
-                <div class="management-description" id="modelling-description">
-                    <div class="management-description-inner">
-                        <p>Developed 3D models, architectural drawings and technical documentation to support asset management, defect investigation, procurement and works coordination.</p>
+                <figcaption class="management-caption">
+                    <h2>
+                        <button type="button" class="management-toggle"
+                                aria-expanded="false" aria-controls="modelling-description">
+                            <span>Architectural Modelling &amp; Technical Documentation</span>
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                 stroke-width="1.2" aria-hidden="true" focusable="false">
+                                <path d="M2 8h12"/>
+                                <path class="toggle-vertical" d="M8 2v12"/>
+                            </svg>
+                        </button>
+                    </h2>
+                    <div class="management-description" id="modelling-description">
+                        <div class="management-description-inner">
+                            <p>Developed 3D models, architectural drawings and technical documentation to support asset management, defect investigation, procurement and works coordination.</p>
+                        </div>
                     </div>
-                </div>
-            </figcaption>
-        </figure>
+                </figcaption>
+            </figure>
 
+            <!-- 04.2 CONSTRUCTION HANDOVER & COMMISSIONING -->
+            <figure class="management-item" data-open="false"
+                    id="construction-handover">
 
-        <!-- 04.3 CONSTRUCTION HANDOVER & COMMISSIONING -->
+                <img src="assets/management/construction-handover.webp" class="no-zoom"
+                         alt="Construction handover and building commissioning"
+                         decoding="async"
+                         draggable="false">
 
-        <figure class="management-item" data-open="false"
-                id="construction-handover">
-
-            <img src="assets/management/construction-handover.webp" class="no-zoom"
-                     alt="Construction handover and building commissioning"
-                     decoding="async"
-                     draggable="false">
-
-            <figcaption class="management-caption">
-                <h2>
-                    <button type="button" class="management-toggle"
-                            aria-expanded="false" aria-controls="handover-description">
-                        <span>Construction Handover &amp; Building Commissioning</span>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                             stroke-width="1.2" aria-hidden="true" focusable="false">
-                            <path d="M2 8h12"/>
-                            <path class="toggle-vertical" d="M8 2v12"/>
-                        </svg>
-                    </button>
-                </h2>
-                <div class="management-description" id="handover-description">
-                    <div class="management-description-inner">
-                        <p>Led the transition of a high-end residential development from late-stage construction into occupation, coordinating building commissioning, phased settlements and operational readiness. Worked closely with the developer, builder, consultants and contractors to facilitate construction completion and the handover of building systems. Established operational procedures, asset documentation and maintenance frameworks.</p>
+                <figcaption class="management-caption">
+                    <h2>
+                        <button type="button" class="management-toggle"
+                                aria-expanded="false" aria-controls="handover-description">
+                            <span>Construction Handover &amp; Building Commissioning</span>
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                 stroke-width="1.2" aria-hidden="true" focusable="false">
+                                <path d="M2 8h12"/>
+                                <path class="toggle-vertical" d="M8 2v12"/>
+                            </svg>
+                        </button>
+                    </h2>
+                    <div class="management-description" id="handover-description">
+                        <div class="management-description-inner">
+                            <p>Led the transition of a high-end residential development from late-stage construction into occupation, coordinating building commissioning, phased settlements and operational readiness. Worked closely with the developer, builder, consultants and contractors to facilitate construction completion and the handover of building systems. Established operational procedures, asset documentation and maintenance frameworks.</p>
+                        </div>
                     </div>
-                </div>
-            </figcaption>
-        </figure>
-
-        <!-- 04.4 EMERGENCY EVACUATION DOCUMENTATION -->
-        <figure class="management-item" data-open="false" id="evacuation-documentation">
-            <img src="assets/management/evacuation-documentation.webp" class="no-zoom"
-                 alt="Overview of nine illustrative emergency evacuation diagrams"
-                 decoding="async"
-                 draggable="false">
-
-            <figcaption class="management-caption">
-                <h2>
-                    <button type="button" class="management-toggle"
-                            aria-expanded="false" aria-controls="evacuation-description">
-                        <span>Emergency Evacuation Compliance Review</span>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                             stroke-width="1.2" aria-hidden="true" focusable="false">
-                            <path d="M2 8h12"/>
-                            <path class="toggle-vertical" d="M8 2v12"/>
-                        </svg>
-                    </button>
-                </h2>
-                <div class="management-description" id="evacuation-description">
-                    <div class="management-description-inner">
-                        <p>Reviewed and revised up to 300 emergency evacuation diagrams across a high-rise mixed-use residential precinct with reference to AS 3745:2010. The review addressed outdated assembly locations, document validity, site identification, diagram orientation, mounting requirements, drawing dimensions, spatial legibility and emergency procedures. Firefighting equipment identification, distribution and accessibility were also assessed to identify potential deficiencies.</p>
-                    </div>
-                </div>
-            </figcaption>
-        </figure>
+                </figcaption>
+            </figure>
 
         </div>
 
-        <!-- 04.2 FACADE ACCESS & WORKS COORDINATION -->
+        <div class="management-stack management-stack--centre">
 
-        <figure class="management-item" data-open="false" id="facade-rectification">
+            <!-- 04.3 FACADE ACCESS & WORKS COORDINATION -->
+            <figure class="management-item" data-open="false" id="facade-rectification">
 
-            <img src="assets/management/Modified20Axo.webp" class="no-zoom"
-                     alt="Façade access and works coordination diagram"
+                <img src="assets/management/Modified20Axo.webp" class="no-zoom"
+                         alt="Façade access and works coordination diagram"
+                         decoding="async"
+                         draggable="false">
+
+                <figcaption class="management-caption">
+                    <h2>
+                        <button type="button" class="management-toggle"
+                                aria-expanded="false" aria-controls="facade-description">
+                            <span>Façade Defect Investigation &amp; Rectification</span>
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                 stroke-width="1.2" aria-hidden="true" focusable="false">
+                                <path d="M2 8h12"/>
+                                <path class="toggle-vertical" d="M8 2v12"/>
+                            </svg>
+                        </button>
+                    </h2>
+                    <div class="management-description" id="facade-description">
+                        <div class="management-description-inner">
+                            <p>Led the investigation and rectification of façade defects across a high-rise mixed-use development, addressing glazing fractures, window mechanism failures and water ingress. Coordinated engineering assessments, site inspections, technical specifications, overseas procurement and specialist contractors. Developed coordination systems incorporating façade access arrangements, BMU drop zones and works sequencing, reducing typical defect resolution timeframes from several months to approximately two weeks.</p>
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
+        </div>
+
+        <div class="management-stack management-stack--right">
+
+            <!-- 04.4 EMERGENCY EVACUATION DOCUMENTATION -->
+            <figure class="management-item" data-open="false" id="evacuation-documentation">
+                <img src="assets/management/evacuation-documentation.webp" class="no-zoom"
+                     alt="Overview of nine illustrative emergency evacuation diagrams"
                      decoding="async"
                      draggable="false">
 
-            <figcaption class="management-caption">
-                <h2>
-                    <button type="button" class="management-toggle"
-                            aria-expanded="false" aria-controls="facade-description">
-                        <span>Façade Defect Investigation &amp; Rectification</span>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                             stroke-width="1.2" aria-hidden="true" focusable="false">
-                            <path d="M2 8h12"/>
-                            <path class="toggle-vertical" d="M8 2v12"/>
-                        </svg>
-                    </button>
-                </h2>
-                <div class="management-description" id="facade-description">
-                    <div class="management-description-inner">
-                        <p>Led the investigation and rectification of façade defects across a high-rise mixed-use development, addressing glazing fractures, window mechanism failures and water ingress. Coordinated engineering assessments, site inspections, technical specifications, overseas procurement and specialist contractors. Developed coordination systems incorporating façade access arrangements, BMU drop zones and works sequencing, reducing typical defect resolution timeframes from several months to approximately two weeks.</p>
+                <figcaption class="management-caption">
+                    <h2>
+                        <button type="button" class="management-toggle"
+                                aria-expanded="false" aria-controls="evacuation-description">
+                            <span>Emergency Evacuation Compliance Review</span>
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                 stroke-width="1.2" aria-hidden="true" focusable="false">
+                                <path d="M2 8h12"/>
+                                <path class="toggle-vertical" d="M8 2v12"/>
+                            </svg>
+                        </button>
+                    </h2>
+                    <div class="management-description" id="evacuation-description">
+                        <div class="management-description-inner">
+                            <p>Reviewed and revised up to 300 emergency evacuation diagrams across a high-rise mixed-use residential precinct with reference to AS 3745:2010. The review addressed outdated assembly locations, document validity, site identification, diagram orientation, mounting requirements, drawing dimensions, spatial legibility and emergency procedures. Firefighting equipment identification, distribution and accessibility were also assessed to identify potential deficiencies.</p>
+                        </div>
                     </div>
-                </div>
-            </figcaption>
-        </figure>
+                </figcaption>
+            </figure>
 
+            <!-- 04.5 SWIMMING POOL COMPLIANCE & RECTIFICATION PLANNING -->
+            <figure class="management-item" data-open="false" id="pool-compliance">
+                <img src="assets/management/pool-compliance.webp" class="no-zoom"
+                     alt="Illustrative swimming pool compliance review and rectification planning report"
+                     decoding="async"
+                     draggable="false">
 
-        <!-- 04.5 BUILDING MODIFICATION VISUALISATION -->
+                <figcaption class="management-caption">
+                    <h2>
+                        <button type="button" class="management-toggle"
+                                aria-expanded="false" aria-controls="pool-description">
+                            <span>Swimming Pool Compliance &amp; Rectification Planning</span>
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                 stroke-width="1.2" aria-hidden="true" focusable="false">
+                                <path d="M2 8h12"/>
+                                <path class="toggle-vertical" d="M8 2v12"/>
+                            </svg>
+                        </button>
+                    </h2>
+                    <div class="management-description" id="pool-description">
+                        <div class="management-description-inner">
+                            <p>Assisted in reviewing swimming pool facilities against relevant Australian Standards. Prepared technical documentation addressing pool barriers, door hardware, self-closing mechanisms and access arrangements to support compliance assessment, rectification planning and contractor works coordination.</p>
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
+        </div>
+
+        <!-- 04.6 BUILDING MODIFICATION VISUALISATION -->
 
         <figure class="management-item management-item--full" data-open="false"
                 id="building-modifications">
@@ -612,51 +639,68 @@
 <script>
     (() => {
         const gallery = document.querySelector('.management-gallery');
-        const stack = gallery.querySelector('.management-stack');
-        const stackImages = [...stack.querySelectorAll('img')];
-        const axo = gallery.querySelector('#facade-rectification img');
-        const images = [...stackImages, axo];
-        const evacuation = stackImages[stackImages.length - 1];
-        const bottomTitles = [evacuation, axo].map(img =>
-            img.closest('figure').querySelector('.management-toggle'));
-        const alignImages = () => {
-            if (!images.every(img => img.naturalWidth && img.naturalHeight)) return;
-            const width = gallery.clientWidth;
-            const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
-            const available = width - gap;
-            if (available <= 0) return;
+        const stacks = [...gallery.querySelectorAll('.management-stack')];
+        const columnImages = stacks.map(stack => [...stack.querySelectorAll('img')]);
+        const images = columnImages.flat();
+        const mobile = window.matchMedia('(max-width: 650px)');
 
-            // Measure actual artwork edges in the collapsed layout, including
-            // wrapped titles above the evacuation image, not estimated heights.
-            gallery.classList.add('is-measuring');
-            gallery.style.removeProperty('--management-bottom-title-height');
-            const measure = left => {
-                gallery.style.setProperty('--management-left', `${left}px`);
-                return evacuation.getBoundingClientRect().bottom - axo.getBoundingClientRect().bottom;
-            };
-            let low = available * .15, high = available * .85;
-            let best = low, error = Infinity;
-            // Keep the best measured fit if a title wraps at a breakpoint.
-            const consider = left => {
-                const delta = measure(left);
-                if (Math.abs(delta) < error) { best = left; error = Math.abs(delta); }
-                return delta;
-            };
-            consider(low);
-            consider(high);
-            for (let i = 0; i < 24; i++) {
-                const mid = (low + high) / 2;
-                if (consider(mid) > 0) high = mid; else low = mid;
+        // Balance the three collapsed columns by adjusting their widths only.
+        // Each image retains its natural aspect ratio, without cropping.
+        const alignImages = () => {
+            if (mobile.matches) {
+                gallery.style.removeProperty('--management-left');
+                gallery.style.removeProperty('--management-centre');
+                return;
             }
-            measure(best);
-            const titleHeight = Math.max(...bottomTitles.map(title => title.getBoundingClientRect().height));
-            gallery.style.setProperty('--management-bottom-title-height', `${titleHeight}px`);
-            gallery.classList.remove('is-measuring');
+            if (!images.every(img => img.naturalWidth && img.naturalHeight)) return;
+            const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+            const available = gallery.clientWidth - 2 * gap;
+            if (available <= 0) return;
+            const ratios = columnImages.map(list => list.reduce((sum, img) =>
+                sum + img.naturalHeight / img.naturalWidth, 0));
+            const minWidth = available * .18;
+            let widths = [available / 3, available / 3, available / 3];
+            let best = widths.slice(), bestError = Infinity;
+            const apply = values => {
+                gallery.style.setProperty('--management-left', `${values[0]}px`);
+                gallery.style.setProperty('--management-centre', `${values[1]}px`);
+            };
+            gallery.classList.add('is-measuring');
+            try {
+                for (let i = 0; i < 12; i++) {
+                    apply(widths);
+                    const heights = stacks.map(stack => stack.getBoundingClientRect().height);
+                    const error = Math.max(...heights) - Math.min(...heights);
+                    if (error < bestError) { bestError = error; best = widths.slice(); }
+                    if (error < 1) break;
+                    const overhead = heights.map((height, j) => height - widths[j] * ratios[j]);
+                    // Solve for a shared height, allowing for wrapped captions and gaps.
+                    let low = 0, high = Math.max(...heights) + available * Math.max(...ratios);
+                    for (let j = 0; j < 30; j++) {
+                        const target = (low + high) / 2;
+                        const sum = ratios.reduce((total, ratio, k) =>
+                            total + Math.max(minWidth, (target - overhead[k]) / ratio), 0);
+                        if (sum > available) high = target; else low = target;
+                    }
+                    const target = (low + high) / 2;
+                    const next = ratios.map((ratio, j) => Math.max(minWidth, (target - overhead[j]) / ratio));
+                    const total = next.reduce((a, b) => a + b, 0);
+                    widths = next.map(value => value * available / total);
+                }
+                apply(best);
+            } finally {
+                gallery.classList.remove('is-measuring');
+            }
         };
         let lastWidth = -1;
         if (document.fonts) document.fonts.ready.then(alignImages);
         images.forEach(img => img.addEventListener('load', alignImages));
-        if ('ResizeObserver' in window) new ResizeObserver(entries => { if (Math.abs(entries[0].contentRect.width - lastWidth) > 0.5) { lastWidth = entries[0].contentRect.width; alignImages(); } }).observe(gallery);
+        if ('ResizeObserver' in window) new ResizeObserver(entries => {
+            if (Math.abs(entries[0].contentRect.width - lastWidth) > .5) {
+                lastWidth = entries[0].contentRect.width;
+                alignImages();
+            }
+        }).observe(gallery);
         window.addEventListener('resize', alignImages);
         alignImages();
 
