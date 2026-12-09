@@ -72,6 +72,11 @@
             pointer-events: none;
         }
 
+        /* Preserve a white canvas behind any transparent axonometric pixels. */
+        .management-portfolio #facade-rectification > img {
+            background-color: #fff;
+        }
+
         /* Keep artwork and its title banner flush, without inherited spacing. */
         .management-portfolio .management-item {
             display: flex;
