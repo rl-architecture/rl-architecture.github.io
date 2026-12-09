@@ -72,6 +72,40 @@
             pointer-events: none;
         }
 
+        /* Keep artwork and its title banner flush, without inherited spacing. */
+        .management-portfolio .management-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding: 0;
+        }
+        .management-portfolio .management-item > img {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0;
+            max-width: 100%;
+            max-height: none;
+            flex: 0 0 auto;
+        }
+        .management-portfolio .management-item > .management-caption {
+            margin: 0 !important;
+            padding: 0;
+            flex: 0 0 auto;
+        }
+        .management-portfolio .management-caption h2 {
+            padding: 0;
+        }
+        /* Use the same title height at the bottom of both columns. */
+        .management-portfolio #evacuation-documentation .management-toggle,
+        .management-portfolio #facade-rectification .management-toggle {
+            min-height: var(--management-bottom-title-height, 0px);
+        }
+        /* Temporarily measure the collapsed gallery, without animating. */
+        .management-portfolio .management-gallery.is-measuring .management-description {
+            grid-template-rows: 0fr !important;
+            transition: none !important;
+        }
+
         /* Full-width modification studies below the two-column gallery */
         .management-portfolio .management-item--full {
             grid-column: 1 / -1;
@@ -482,11 +516,11 @@
     <section class="experience-notes" aria-label="Portfolio notes">
 
         <p class="portfolio-note">
-            The visual materials presented are adapted for illustrative purposes, with selected technical and operational details omitted. They are intended to communicate the nature and scope of professional experience.
+            The original documentation was independently developed by RL Architecture. The visual materials presented on this page have been reconstructed and adapted using hypothetical building configurations and technical parameters to illustrate the nature and scope of professional experience.
         </p>
 
         <p class="portfolio-note">
-            Further illustrative technical documentation is in development.
+            All materials are intended for illustrative purposes only and do not represent approved designs, verified building conditions or operational documentation. Original architectural design authorship remains with the respective designers.
         </p>
 
         <a class="back-link case-breadcrumb" href="index.html#work">
@@ -577,32 +611,42 @@
         const stackImages = [...stack.querySelectorAll('img')];
         const axo = gallery.querySelector('#facade-rectification img');
         const images = [...stackImages, axo];
+        const evacuation = stackImages[stackImages.length - 1];
+        const bottomTitles = [evacuation, axo].map(img =>
+            img.closest('figure').querySelector('.management-toggle'));
         const alignImages = () => {
             if (!images.every(img => img.naturalWidth && img.naturalHeight)) return;
-            const inverseSum = stackImages.reduce((sum, img) => sum + img.naturalHeight / img.naturalWidth, 0);
-            const axoRatio = axo.naturalWidth / axo.naturalHeight;
-            const stackGap = parseFloat(getComputedStyle(stack).rowGap) || 0;
-            const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
             const width = gallery.clientWidth;
-            if (window.innerWidth <= 650) {
-                gallery.style.setProperty('--management-left', '50%');
-                return;
-            }
-            // Match the two columns in their collapsed state, including title banners.
-            // Expanded descriptions do not change image widths.
-            const stackTitles = [...stack.querySelectorAll('.management-toggle')];
-            const axoTitle = axo.closest('figure').querySelector('.management-toggle');
-            let low = width * .2, high = (width - gap) * .8;
-            for (let i = 0; i < 16; i++) {
-                const left = (low + high) / 2;
+            const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+            const available = width - gap;
+            if (available <= 0) return;
+
+            // Measure actual artwork edges in the collapsed layout, including
+            // wrapped titles above the evacuation image, not estimated heights.
+            gallery.classList.add('is-measuring');
+            gallery.style.removeProperty('--management-bottom-title-height');
+            const measure = left => {
                 gallery.style.setProperty('--management-left', `${left}px`);
-                const leftHeight = left * inverseSum + stackGap * (stackImages.length - 1)
-                    + stackTitles.reduce((sum, title) => sum + title.getBoundingClientRect().height, 0);
-                const rightHeight = (width - gap - left) / axoRatio
-                    + axoTitle.getBoundingClientRect().height;
-                if (leftHeight > rightHeight) high = left; else low = left;
+                return evacuation.getBoundingClientRect().bottom - axo.getBoundingClientRect().bottom;
+            };
+            let low = available * .15, high = available * .85;
+            let best = low, error = Infinity;
+            // Keep the best measured fit if a title wraps at a breakpoint.
+            const consider = left => {
+                const delta = measure(left);
+                if (Math.abs(delta) < error) { best = left; error = Math.abs(delta); }
+                return delta;
+            };
+            consider(low);
+            consider(high);
+            for (let i = 0; i < 24; i++) {
+                const mid = (low + high) / 2;
+                if (consider(mid) > 0) high = mid; else low = mid;
             }
-            gallery.style.setProperty('--management-left', `${(low + high) / 2}px`);
+            measure(best);
+            const titleHeight = Math.max(...bottomTitles.map(title => title.getBoundingClientRect().height));
+            gallery.style.setProperty('--management-bottom-title-height', `${titleHeight}px`);
+            gallery.classList.remove('is-measuring');
         };
         let lastWidth = -1;
         if (document.fonts) document.fonts.ready.then(alignImages);
@@ -611,9 +655,8 @@
         window.addEventListener('resize', alignImages);
         alignImages();
 
-        // Hover reveals descriptions on desktop; the title/plus is keyboard operable.
+        // Click or tap the title to toggle. Hover and focus changes do not open or close descriptions.
         const items = [...gallery.querySelectorAll('.management-item')];
-        const desktopHover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 651px)');
         const setOpen = (item, open) => {
             item.dataset.open = String(open);
             item.querySelector('.management-toggle').setAttribute('aria-expanded', String(open));
@@ -627,17 +670,6 @@
         items.forEach(item => {
             const toggle = item.querySelector('.management-toggle');
             setOpen(item, false);
-            item.addEventListener('pointerenter', event => {
-                if (desktopHover.matches && event.pointerType !== 'touch') {
-                    closeOthers(item);
-                    setOpen(item, true);
-                }
-            });
-            item.addEventListener('pointerleave', event => {
-                if (desktopHover.matches && event.pointerType !== 'touch') {
-                    setOpen(item, false);
-                }
-            });
             toggle.addEventListener('click', () => {
                 const open = item.dataset.open !== 'true';
                 closeOthers(item);
@@ -649,12 +681,6 @@
                     toggle.focus();
                 }
             });
-            item.addEventListener('focusout', event => {
-                if (!item.contains(event.relatedTarget) && !item.matches(':hover')) setOpen(item, false);
-            });
-        });
-        desktopHover.addEventListener('change', () => {
-            items.forEach(item => setOpen(item, false));
         });
 
     })();
