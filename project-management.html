@@ -9,7 +9,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
 
-    <meta name="description" content="Professional experience in construction handover, building commissioning, defect investigation and rectification across residential developments.">
+    <meta name="description" content="Professional experience in construction handover, building commissioning, defect investigation, rectification and emergency evacuation documentation across residential developments.">
 
     <title>Project &amp; Building Management | RL Architecture</title>
 
@@ -70,6 +70,23 @@
             transform: none !important;
             transition: none !important;
         }
+        .management-portfolio .management-item img.no-zoom {
+            cursor: default !important;
+            pointer-events: none;
+        }
+
+        .management-portfolio .evacuation-description {
+            margin: 12px 0 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .management-portfolio .evacuation-description h2 {
+            font-size: 1rem;
+            margin: 0 0 8px;
+        }
+
         .management-lightbox {
             position: fixed;
             inset: 0;
@@ -215,7 +232,7 @@
         <h1>Project &amp; Building Management</h1>
 
         <p class="portfolio-description">
-            Professional experience in construction handover, building commissioning, façade defect investigation and remedial works coordination, integrating architectural knowledge and technical documentation to support project delivery and stakeholder communication.
+            Professional experience in construction handover, building commissioning, façade defect investigation, remedial works coordination and emergency evacuation documentation, integrating architectural knowledge and technical documentation to support project delivery and stakeholder communication.
         </p>
 
     </section>
@@ -265,6 +282,15 @@
 
         </figure>
 
+        <!-- 04.4 EMERGENCY EVACUATION DOCUMENTATION -->
+        <figure class="management-item" id="evacuation-documentation">
+            <img src="assets/management/evacuation-documentation.webp"
+                 class="no-zoom"
+                 alt="Overview of nine illustrative emergency evacuation diagrams"
+                 decoding="async"
+                 draggable="false">
+        </figure>
+
         </div>
 
         <!-- 04.2 FACADE ACCESS & WORKS COORDINATION -->
@@ -290,6 +316,11 @@
     <!-- ==================================================
          05. PORTFOLIO NOTES & BACK NAVIGATION
          ================================================== -->
+
+    <section class="evacuation-description" aria-labelledby="evacuation-title">
+        <h2 id="evacuation-title">Emergency Evacuation Documentation &amp; Compliance Review</h2>
+        <p>Reviewed and revised up to 300 emergency evacuation diagrams across a high-rise mixed-use residential precinct with reference to AS 3745:2010. The review addressed outdated assembly areas affected by surrounding construction activities, expired document validity, incomplete site identification, diagram orientation, mounting heights, minimum diagram dimensions, floor plan legibility and the clarity of emergency procedures. Firefighting equipment identification, distribution and accessibility were also assessed to identify potential deficiencies requiring further investigation.</p>
+    </section>
 
     <section class="experience-notes" aria-label="Portfolio notes">
 
@@ -390,15 +421,17 @@
     (() => {
         const gallery = document.querySelector('.management-gallery');
         const stack = gallery.querySelector('.management-stack');
-        const [top, bottom] = stack.querySelectorAll('img');
+        const stackImages = [...stack.querySelectorAll('img')];
         const axo = gallery.querySelector(':scope > figure img');
-        const images = [top, bottom, axo];
+        const images = [...stackImages, axo];
         const alignImages = () => {
             if (!images.every(img => img.naturalWidth && img.naturalHeight)) return;
-            const [r1, r2, r3] = images.map(img => img.naturalWidth / img.naturalHeight);
+            const inverseSum = stackImages.reduce((sum, img) => sum + img.naturalHeight / img.naturalWidth, 0);
+            const axoRatio = axo.naturalWidth / axo.naturalHeight;
+            const stackGap = parseFloat(getComputedStyle(stack).rowGap) || 0;
             const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
             const width = gallery.clientWidth;
-            const left = (width - gap - r3 * gap) / (1 + r3 * (1/r1 + 1/r2));
+            const left = (width - gap - axoRatio * stackGap * (stackImages.length - 1)) / (1 + axoRatio * inverseSum);
             if (left > 0) gallery.style.setProperty('--management-left', `${left}px`);
         };
         images.forEach(img => img.addEventListener('load', alignImages));
