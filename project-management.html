@@ -76,8 +76,8 @@
         }
 
         .management-portfolio .evacuation-description {
-            margin: 12px 0 0;
-            font-size: 0.9rem;
+            margin: 14px 0 0;
+            font-size: 0.85rem;
             line-height: 1.6;
             text-align: left;
         }
@@ -86,6 +86,8 @@
             font-size: 1rem;
             margin: 0 0 8px;
         }
+
+        .management-portfolio .evacuation-description p { margin: 0; }
 
         .management-lightbox {
             position: fixed;
@@ -289,6 +291,10 @@
                  alt="Overview of nine illustrative emergency evacuation diagrams"
                  decoding="async"
                  draggable="false">
+            <figcaption class="evacuation-description" aria-labelledby="evacuation-title">
+        <h2 id="evacuation-title">Emergency Evacuation Compliance Review</h2>
+        <p>Reviewed and revised up to 300 emergency evacuation diagrams across a high-rise mixed-use residential precinct with reference to AS 3745:2010. The review addressed outdated assembly areas affected by surrounding construction activities, expired document validity, incomplete site identification, diagram orientation, mounting heights, minimum diagram dimensions, floor plan legibility and the clarity of emergency procedures. Firefighting equipment identification, distribution and accessibility were also assessed to identify potential deficiencies requiring further investigation.</p>
+    </figcaption>
         </figure>
 
         </div>
@@ -317,10 +323,7 @@
          05. PORTFOLIO NOTES & BACK NAVIGATION
          ================================================== -->
 
-    <section class="evacuation-description" aria-labelledby="evacuation-title">
-        <h2 id="evacuation-title">Emergency Evacuation Documentation &amp; Compliance Review</h2>
-        <p>Reviewed and revised up to 300 emergency evacuation diagrams across a high-rise mixed-use residential precinct with reference to AS 3745:2010. The review addressed outdated assembly areas affected by surrounding construction activities, expired document validity, incomplete site identification, diagram orientation, mounting heights, minimum diagram dimensions, floor plan legibility and the clarity of emergency procedures. Firefighting equipment identification, distribution and accessibility were also assessed to identify potential deficiencies requiring further investigation.</p>
-    </section>
+
 
     <section class="experience-notes" aria-label="Portfolio notes">
 
@@ -431,11 +434,24 @@
             const stackGap = parseFloat(getComputedStyle(stack).rowGap) || 0;
             const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
             const width = gallery.clientWidth;
-            const left = (width - gap - axoRatio * stackGap * (stackImages.length - 1)) / (1 + axoRatio * inverseSum);
-            if (left > 0) gallery.style.setProperty('--management-left', `${left}px`);
+            if (window.innerWidth <= 650) {
+                gallery.style.setProperty('--management-left', '50%');
+                return;
+            }
+            // Solve for equal column heights, including wrapped caption text.
+            let low = width * 0.2, high = (width - gap) * 0.8;
+            for (let i = 0; i < 14; i++) {
+                const left = (low + high) / 2;
+                gallery.style.setProperty('--management-left', `${left}px`);
+                const delta = stack.getBoundingClientRect().height - axo.getBoundingClientRect().height;
+                if (delta > 0) high = left; else low = left;
+            }
+            gallery.style.setProperty('--management-left', `${(low + high) / 2}px`);
         };
+        let lastWidth = -1;
+        if (document.fonts) document.fonts.ready.then(alignImages);
         images.forEach(img => img.addEventListener('load', alignImages));
-        if ('ResizeObserver' in window) new ResizeObserver(alignImages).observe(gallery);
+        if ('ResizeObserver' in window) new ResizeObserver(entries => { if (Math.abs(entries[0].contentRect.width - lastWidth) > 0.5) { lastWidth = entries[0].contentRect.width; alignImages(); } }).observe(gallery);
         window.addEventListener('resize', alignImages);
         alignImages();
 
