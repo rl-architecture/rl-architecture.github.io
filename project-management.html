@@ -8,7 +8,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
 
-    <meta name="description" content="Professional experience in construction handover, building commissioning, defect investigation, rectification and emergency evacuation documentation across residential developments.">
+    <meta name="description" content="Professional experience in construction handover, building commissioning, defect investigation, rectification, emergency evacuation documentation and proposed building modifications across residential developments.">
 
     <title>Project &amp; Building Management | RL Architecture</title>
 
@@ -70,6 +70,11 @@
         .management-portfolio .management-item img.no-zoom {
             cursor: default !important;
             pointer-events: none;
+        }
+
+        /* Full-width modification studies below the two-column gallery */
+        .management-portfolio .management-item--full {
+            grid-column: 1 / -1;
         }
 
         /* Project descriptions: banners below the images */
@@ -300,7 +305,7 @@
         <h1>Project &amp; Building Management</h1>
 
         <p class="portfolio-description">
-            Professional experience in construction handover, building commissioning, façade defect investigation, remedial works coordination and emergency evacuation documentation, integrating architectural knowledge and technical documentation to support project delivery and stakeholder communication.
+            Professional experience in construction handover, building commissioning, façade defect investigation, remedial works coordination, emergency evacuation documentation and building modification proposals, integrating architectural knowledge and technical documentation to support project delivery and stakeholder communication.
         </p>
 
     </section>
@@ -407,7 +412,7 @@
 
         <!-- 04.2 FACADE ACCESS & WORKS COORDINATION -->
 
-        <figure class="management-item" data-open="false">
+        <figure class="management-item" data-open="false" id="facade-rectification">
 
             <img src="assets/management/Modified20Axo.webp" class="no-zoom"
                      alt="Façade access and works coordination diagram"
@@ -434,6 +439,36 @@
             </figcaption>
         </figure>
 
+
+        <!-- 04.5 BUILDING MODIFICATION VISUALISATION -->
+
+        <figure class="management-item management-item--full" data-open="false"
+                id="building-modifications">
+
+            <img src="assets/management/modifications.webp" class="no-zoom"
+                 alt="Existing and proposed bicycle storage layouts, integrated lobby cabinetry and concierge desk modifications"
+                 decoding="async"
+                 draggable="false">
+
+            <figcaption class="management-caption">
+                <h2>
+                    <button type="button" class="management-toggle"
+                            aria-expanded="false" aria-controls="modifications-description">
+                        <span>Building Modification Visualisation</span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                             stroke-width="1.2" aria-hidden="true" focusable="false">
+                            <path d="M2 8h12"/>
+                            <path class="toggle-vertical" d="M8 2v12"/>
+                        </svg>
+                    </button>
+                </h2>
+                <div class="management-description" id="modifications-description">
+                    <div class="management-description-inner">
+                        <p>Developed design proposals for modifications to communal facilities, using architectural drawings and 3D visualisations to assess spatial efficiency, functionality and material integration. Communicated design alternatives to support Owners Corporation decision-making prior to potential implementation.</p>
+                    </div>
+                </div>
+            </figcaption>
+        </figure>
 
     </section>
 
@@ -540,7 +575,7 @@
         const gallery = document.querySelector('.management-gallery');
         const stack = gallery.querySelector('.management-stack');
         const stackImages = [...stack.querySelectorAll('img')];
-        const axo = gallery.querySelector(':scope > figure img');
+        const axo = gallery.querySelector('#facade-rectification img');
         const images = [...stackImages, axo];
         const alignImages = () => {
             if (!images.every(img => img.naturalWidth && img.naturalHeight)) return;
