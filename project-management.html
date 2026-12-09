@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 
@@ -75,19 +74,143 @@
             pointer-events: none;
         }
 
-        .management-portfolio .evacuation-description {
-            margin: 14px 0 0;
-            font-size: 0.85rem;
-            line-height: 1.6;
+        /* Project descriptions: fixed overlay, no gallery reflow */
+        .management-portfolio .management-item {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .management-portfolio .management-caption {
+            position: absolute;
+            inset: auto 0 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            max-height: 100%;
+            margin: 0;
+            background: rgba(20, 20, 20, .84);
+            color: #f2f0ed;
+            transition: background 300ms ease;
+        }
+        .management-portfolio .management-item[data-open="true"] .management-caption {
+            background: rgba(20, 20, 20, .96);
+        }
+        .management-portfolio .management-caption h2 {
+            flex: 0 0 auto;
+            margin: 0;
+            font: inherit;
+        }
+        .management-portfolio .management-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 12px;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            font-size: clamp(.76rem, 1.05vw, .92rem);
+            font-weight: 500;
+            line-height: 1.35;
             text-align: left;
+            cursor: pointer;
         }
-
-        .management-portfolio .evacuation-description h2 {
+        .management-portfolio .management-toggle:focus-visible {
+            outline: 1px solid #f2f0ed;
+            outline-offset: -3px;
+        }
+        .management-portfolio .management-toggle svg {
+            flex: 0 0 14px;
+            width: 14px;
+            height: 14px;
+        }
+        .management-portfolio .management-toggle .toggle-vertical {
+            transition: opacity 250ms ease;
+        }
+        .management-portfolio .management-item[data-open="true"] .toggle-vertical {
+            opacity: 0;
+        }
+        .management-portfolio .management-description {
+            display: grid;
+            grid-template-rows: 0fr;
+            min-height: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: grid-template-rows 300ms ease, opacity 220ms ease,
+                        visibility 0s linear 300ms;
+        }
+        .management-portfolio .management-item[data-open="true"] .management-description {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            visibility: visible;
+            transition: grid-template-rows 300ms ease, opacity 220ms ease,
+                        visibility 0s;
+        }
+        .management-portfolio .management-description-inner {
+            min-height: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+        }
+        .management-portfolio .management-description p {
+            margin: 0;
+            padding: 0 12px 14px;
+            color: #d9d7d4;
+            font-size: clamp(.8rem, 1.05vw, .9rem);
+            font-weight: 400;
+            line-height: 1.6;
+            text-align: justify;
+            hyphens: auto;
+        }
+        /* Touch and compact screens use a readable, in-page details dialog. */
+        .management-details {
+            width: min(440px, calc(100% - 32px));
+            max-height: calc(100dvh - 48px);
+            box-sizing: border-box;
+            padding: 24px;
+            border: 1px solid #414141;
+            background: #1c1c1c;
+            color: #f2f0ed;
+            font: inherit;
+            overflow: auto;
+        }
+        .management-details::backdrop { background: rgba(0,0,0,.72); }
+        .management-details h2 {
+            margin: 0 24px 14px 0;
             font-size: 1rem;
-            margin: 0 0 8px;
+            line-height: 1.4;
+            font-weight: 500;
         }
-
-        .management-portfolio .evacuation-description p { margin: 0; }
+        .management-details p {
+            margin: 0;
+            color: #d9d7d4;
+            font-size: .9rem;
+            line-height: 1.65;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .management-details button {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            color: #f2f0ed;
+            font: inherit;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .management-portfolio .management-caption,
+            .management-portfolio .management-description,
+            .management-portfolio .management-toggle .toggle-vertical {
+                transition: none;
+            }
+        }
 
         .management-lightbox {
             position: fixed;
@@ -154,10 +277,25 @@
                 gap: 8px;
                 padding: 18px 0;
             }
+            .management-portfolio .management-toggle {
+                font-size: .7rem;
+                padding: 7px 8px;
+                gap: 5px;
+            }
+            .management-portfolio .management-toggle svg {
+                width: 12px;
+                height: 12px;
+                flex-basis: 12px;
+            }
 
         }
 
     </style>
+    <noscript><style>
+        .management-portfolio .management-caption { position: static; max-height: none; }
+        .management-portfolio .management-description { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+        .management-portfolio .management-toggle svg { display: none; }
+    </style></noscript>
 
 </head>
 
@@ -251,7 +389,7 @@
         <div class="management-stack">
         <!-- 04.1 HIGH-RISE RESIDENTIAL DEVELOPMENT -->
 
-        <figure class="management-item"
+        <figure class="management-item" data-open="false"
                 id="defect-investigation">
 
             <a href="assets/management/defect-investigation.webp"
@@ -264,12 +402,30 @@
 
             </a>
 
+            <figcaption class="management-caption">
+                <h2>
+                    <button type="button" class="management-toggle"
+                            aria-expanded="false" aria-controls="modelling-description">
+                        <span>Architectural Modelling &amp; Technical Documentation</span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                             stroke-width="1.2" aria-hidden="true" focusable="false">
+                            <path d="M2 8h12"/>
+                            <path class="toggle-vertical" d="M8 2v12"/>
+                        </svg>
+                    </button>
+                </h2>
+                <div class="management-description" id="modelling-description">
+                    <div class="management-description-inner">
+                        <p>Developed 3D models, architectural drawings and technical documentation to support asset management, defect investigation, procurement and works coordination.</p>
+                    </div>
+                </div>
+            </figcaption>
         </figure>
 
 
         <!-- 04.3 CONSTRUCTION HANDOVER & COMMISSIONING -->
 
-        <figure class="management-item"
+        <figure class="management-item" data-open="false"
                 id="construction-handover">
 
             <a href="assets/management/construction-handover.webp"
@@ -282,26 +438,59 @@
 
             </a>
 
+            <figcaption class="management-caption">
+                <h2>
+                    <button type="button" class="management-toggle"
+                            aria-expanded="false" aria-controls="handover-description">
+                        <span>Construction Handover &amp; Building Commissioning</span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                             stroke-width="1.2" aria-hidden="true" focusable="false">
+                            <path d="M2 8h12"/>
+                            <path class="toggle-vertical" d="M8 2v12"/>
+                        </svg>
+                    </button>
+                </h2>
+                <div class="management-description" id="handover-description">
+                    <div class="management-description-inner">
+                        <p>Led the transition of a high-end residential development from late-stage construction into occupation, coordinating building commissioning, phased settlements and operational readiness. Worked closely with the developer, builder, consultants and contractors to facilitate construction completion and the handover of building systems. Established operational procedures, asset documentation and maintenance frameworks.</p>
+                    </div>
+                </div>
+            </figcaption>
         </figure>
 
         <!-- 04.4 EMERGENCY EVACUATION DOCUMENTATION -->
-        <figure class="management-item" id="evacuation-documentation">
+        <figure class="management-item" data-open="false" id="evacuation-documentation">
             <img src="assets/management/evacuation-documentation.webp"
                  class="no-zoom"
                  alt="Overview of nine illustrative emergency evacuation diagrams"
                  decoding="async"
                  draggable="false">
-            <figcaption class="evacuation-description" aria-labelledby="evacuation-title">
-        <h2 id="evacuation-title">Emergency Evacuation Compliance Review</h2>
-        <p>Reviewed and revised up to 300 emergency evacuation diagrams across a high-rise mixed-use residential precinct with reference to AS 3745:2010. The review addressed outdated assembly areas affected by surrounding construction activities, expired document validity, incomplete site identification, diagram orientation, mounting heights, minimum diagram dimensions, floor plan legibility and the clarity of emergency procedures. Firefighting equipment identification, distribution and accessibility were also assessed to identify potential deficiencies requiring further investigation.</p>
-    </figcaption>
+
+            <figcaption class="management-caption">
+                <h2>
+                    <button type="button" class="management-toggle"
+                            aria-expanded="false" aria-controls="evacuation-description">
+                        <span>Emergency Evacuation Compliance Review</span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                             stroke-width="1.2" aria-hidden="true" focusable="false">
+                            <path d="M2 8h12"/>
+                            <path class="toggle-vertical" d="M8 2v12"/>
+                        </svg>
+                    </button>
+                </h2>
+                <div class="management-description" id="evacuation-description">
+                    <div class="management-description-inner">
+                        <p>Reviewed and revised up to 300 emergency evacuation diagrams across a high-rise mixed-use residential precinct with reference to AS 3745:2010. The review addressed outdated assembly locations, document validity, site identification, diagram orientation, mounting requirements, drawing dimensions, spatial legibility and emergency procedures. Firefighting equipment identification, distribution and accessibility were also assessed to identify potential deficiencies.</p>
+                    </div>
+                </div>
+            </figcaption>
         </figure>
 
         </div>
 
         <!-- 04.2 FACADE ACCESS & WORKS COORDINATION -->
 
-        <figure class="management-item">
+        <figure class="management-item" data-open="false">
 
             <a href="assets/management/Modified20Axo.webp"
                data-management-image>
@@ -313,6 +502,24 @@
 
             </a>
 
+            <figcaption class="management-caption">
+                <h2>
+                    <button type="button" class="management-toggle"
+                            aria-expanded="false" aria-controls="facade-description">
+                        <span>Façade Defect Investigation &amp; Rectification</span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                             stroke-width="1.2" aria-hidden="true" focusable="false">
+                            <path d="M2 8h12"/>
+                            <path class="toggle-vertical" d="M8 2v12"/>
+                        </svg>
+                    </button>
+                </h2>
+                <div class="management-description" id="facade-description">
+                    <div class="management-description-inner">
+                        <p>Led the investigation and rectification of façade defects across a high-rise mixed-use development, addressing glazing fractures, window mechanism failures and water ingress. Coordinated engineering assessments, site inspections, technical specifications, overseas procurement and specialist contractors. Developed coordination systems incorporating façade access arrangements, BMU drop zones and works sequencing, reducing typical defect resolution timeframes from several months to approximately two weeks.</p>
+                    </div>
+                </div>
+            </figcaption>
         </figure>
 
 
@@ -420,6 +627,11 @@
     <button type="button" aria-label="Close image">&times;</button>
     <img alt="">
 </dialog>
+<dialog class="management-details" aria-labelledby="management-details-title">
+    <button type="button" aria-label="Close project details" autofocus>&times;</button>
+    <h2 id="management-details-title"></h2>
+    <p></p>
+</dialog>
 <script>
     (() => {
         const gallery = document.querySelector('.management-gallery');
@@ -438,15 +650,10 @@
                 gallery.style.setProperty('--management-left', '50%');
                 return;
             }
-            // Solve for equal column heights, including wrapped caption text.
-            let low = width * 0.2, high = (width - gap) * 0.8;
-            for (let i = 0; i < 14; i++) {
-                const left = (low + high) / 2;
-                gallery.style.setProperty('--management-left', `${left}px`);
-                const delta = stack.getBoundingClientRect().height - axo.getBoundingClientRect().height;
-                if (delta > 0) high = left; else low = left;
-            }
-            gallery.style.setProperty('--management-left', `${(low + high) / 2}px`);
+            // Equal image-column heights; overlays do not affect the calculation.
+            const left = (width - gap - axoRatio * stackGap * (stackImages.length - 1))
+                       / (1 + axoRatio * inverseSum);
+            gallery.style.setProperty('--management-left', `${Math.max(0, left)}px`);
         };
         let lastWidth = -1;
         if (document.fonts) document.fonts.ready.then(alignImages);
@@ -455,6 +662,80 @@
         window.addEventListener('resize', alignImages);
         alignImages();
 
+        // Hover reveals descriptions on desktop; the title/plus is keyboard operable.
+        const items = [...gallery.querySelectorAll('.management-item')];
+        const desktopHover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 651px)');
+        const detailDialog = document.querySelector('.management-details');
+        const detailTitle = detailDialog.querySelector('h2');
+        const detailBody = detailDialog.querySelector('p');
+        let detailTrigger = null;
+        const setOpen = (item, open) => {
+            item.dataset.open = String(open);
+            item.querySelector('.management-toggle').setAttribute('aria-expanded', String(open));
+            const description = item.querySelector('.management-description');
+            description.setAttribute('aria-hidden', String(!open));
+            description.inert = !open;
+        };
+        const closeOthers = item => items.forEach(other => {
+            if (other !== item) setOpen(other, false);
+        });
+        items.forEach(item => {
+            const toggle = item.querySelector('.management-toggle');
+            setOpen(item, false);
+            item.addEventListener('pointerenter', event => {
+                if (desktopHover.matches && event.pointerType !== 'touch') {
+                    closeOthers(item);
+                    setOpen(item, true);
+                }
+            });
+            item.addEventListener('pointerleave', event => {
+                if (desktopHover.matches && event.pointerType !== 'touch') {
+                    setOpen(item, false);
+                }
+            });
+            toggle.addEventListener('click', () => {
+                if (!desktopHover.matches && typeof detailDialog.showModal === 'function') {
+                    detailTitle.textContent = toggle.querySelector('span').textContent;
+                    detailBody.textContent = item.querySelector('.management-description p').textContent;
+                    detailTrigger = toggle;
+                    toggle.setAttribute('aria-expanded', 'true');
+                    detailDialog.showModal();
+                    return;
+                }
+                const open = item.dataset.open !== 'true';
+                closeOthers(item);
+                setOpen(item, open);
+            });
+            item.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && item.dataset.open === 'true') {
+                    setOpen(item, false);
+                    toggle.focus();
+                }
+            });
+            item.addEventListener('focusout', event => {
+                if (!item.contains(event.relatedTarget) && !item.matches(':hover')) setOpen(item, false);
+            });
+        });
+        detailDialog.querySelector('button').addEventListener('click', () => detailDialog.close());
+        detailDialog.addEventListener('click', event => {
+            if (event.target === detailDialog) {
+                const bounds = detailDialog.getBoundingClientRect();
+                if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                    event.clientY < bounds.top || event.clientY > bounds.bottom) detailDialog.close();
+            }
+        });
+        detailDialog.addEventListener('close', () => {
+            if (detailTrigger) {
+                detailTrigger.setAttribute('aria-expanded', 'false');
+                detailTrigger.focus();
+                detailTrigger = null;
+            }
+        });
+        desktopHover.addEventListener('change', () => {
+            items.forEach(item => setOpen(item, false));
+            if (detailDialog.open) detailDialog.close();
+        });
+
         const dialog = document.querySelector('.management-lightbox');
         const enlarged = dialog.querySelector('img');
         gallery.querySelectorAll('[data-management-image]').forEach(link => {
@@ -462,6 +743,7 @@
                 if (typeof dialog.showModal !== 'function') return;
                 event.preventDefault();
                 event.stopPropagation();
+                items.forEach(item => setOpen(item, false));
                 enlarged.src = link.href;
                 enlarged.alt = link.querySelector('img').alt;
                 dialog.showModal();
