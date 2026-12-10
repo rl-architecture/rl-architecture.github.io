@@ -8,17 +8,80 @@
     <link rel="stylesheet" href="style.css?v=36">
     <link rel="stylesheet" href="creative.css?v=4">
     <script src="script.js?v=20" defer></script>
+    <!-- Notes-only styles. Shared stylesheets remain unchanged. -->
+    <style>
+        .notes-grid {
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:clamp(18px,2.6vw,36px);
+            align-items:start;
+        }
+        .notes-grid .notes-track { min-width:0; margin:0; padding:0; border:0; }
+        .notes-media { position:relative; width:100%; aspect-ratio:1/1; background:#222; overflow:hidden; }
+        .notes-cover {
+            display:block; position:absolute; inset:0; width:100%; height:100%;
+            border:0; padding:0; border-radius:0; cursor:pointer;
+            background-color:#222; background-size:cover; background-position:center;
+            color:#fff; -webkit-user-select:none; user-select:none;
+        }
+        .notes-cover[hidden] { display:none; }
+        .notes-cover--video { background-image:url('https://i.ytimg.com/vi/I2TKZYeLTH4/hqdefault.jpg'); }
+        .notes-cover--clown { background-image:url('assets/notes/the-clown.webp'); }
+        .notes-cover--dream { background-image:url('assets/notes/there-was-a-dream.webp'); }
+        .notes-cover:focus-visible, .notes-seek:focus-visible, .notes-video-close:focus-visible {
+            outline:2px solid #f2f0ed; outline-offset:-3px;
+        }
+        .notes-play {
+            position:absolute; left:50%; bottom:12px; transform:translateX(-50%);
+            display:grid; place-items:center; width:34px; height:34px;
+            border-radius:50%; background:rgba(0,0,0,.48);
+            transition:background .2s ease;
+        }
+        .notes-cover:hover .notes-play { background:rgba(0,0,0,.76); }
+        .notes-play svg { width:15px; height:15px; fill:currentColor; }
+        .notes-pause-icon { display:none; }
+        .notes-cover.is-playing .notes-play-icon { display:none; }
+        .notes-cover.is-playing .notes-pause-icon { display:block; }
+        .notes-controls {
+            min-height:34px; display:flex; align-items:center; gap:10px;
+            font-size:11px; color:var(--muted,#aaa); margin:5px 0 12px;
+        }
+        .notes-seek {
+            appearance:none; -webkit-appearance:none; flex:1; min-width:0; margin:0;
+            height:22px; background:transparent; cursor:pointer; accent-color:#e2dfdb;
+        }
+        .notes-seek::-webkit-slider-runnable-track { height:2px; background:#575757; border-radius:2px; }
+        .notes-seek::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:8px; height:8px; border-radius:50%; background:#e2dfdb; margin-top:-3px; }
+        .notes-seek::-moz-range-track { height:2px; background:#575757; border-radius:2px; }
+        .notes-seek::-moz-range-thumb { width:8px; height:8px; border:0; border-radius:50%; background:#e2dfdb; }
+        .notes-time { white-space:nowrap; font-variant-numeric:tabular-nums; }
+        .notes-video-link { margin-left:auto; display:inline-flex; gap:5px; align-items:center; color:inherit; text-decoration:none; }
+        .notes-video-link:hover { color:#f2f0ed; }
+        .notes-video-link svg { width:12px; height:12px; }
+        .notes-grid .notes-track h2 { font-size:clamp(16px,1.45vw,21px); font-weight:500; line-height:1.3; margin:0 0 5px; }
+        .notes-grid .notes-meta { font-size:12px; color:var(--muted,#aaa); line-height:1.5; margin:0; }
+        .notes-grid .notes-dedication { margin-top:15px; }
+        .notes-grid .notes-dedication p { font-size:12px; line-height:1.7; color:var(--muted,#aaa); margin:0 0 5px; }
+        .notes-grid .notes-dedication .song-credit { font-size:11px; margin-top:10px; }
+        .notes-video-frame { position:absolute; top:50%; left:0; transform:translateY(-50%); width:100%; aspect-ratio:16/9; border:0; }
+        .notes-video-close { position:absolute; z-index:2; top:8px; right:8px; width:29px; height:29px; border:0; border-radius:50%; background:#333; color:#fff; font-size:20px; line-height:1; cursor:pointer; }
+        .notes-error { color:var(--muted,#aaa); font-size:11px; margin:0 0 8px; }
+        .notes-copyright { margin:clamp(28px,4vw,48px) 0 0; padding-top:16px; border-top:1px solid #333; font-size:11px; line-height:1.6; color:var(--muted,#aaa); }
+        @media (max-width:760px) {
+            .notes-grid { grid-template-columns:minmax(0,1fr); gap:36px; }
+            .notes-grid .notes-track h2 { font-size:19px; }
+        }
+        @media (prefers-reduced-motion:reduce) { .notes-play { transition:none; } }
+    </style>
 </head>
 <body>
 <!-- 02. SHARED HEADER -->
 <header class="header wrap" id="site-header">
-    <!-- Shared logo and primary navigation -->
     <a class="brand" href="index.html" aria-label="RL Architecture home">
         <img src="assets/logo.webp" alt="RL Architecture">
     </a>
     <nav aria-label="Main navigation">
         <a href="index.html" data-nav="home">Home</a>
-        <!-- Work text navigates; the separate chevron opens the categories. -->
         <div class="work-nav">
             <a href="index.html#work" data-nav="work" class="section-current">Work</a>
             <details class="work-menu">
@@ -39,57 +102,87 @@
     </nav>
 </header>
 
-
 <main class="wrap case-study">
     <!-- 03. TITLE -->
-    <section class="case-header"><a class="case-breadcrumb" href="creative-work.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Creating with Love</span></a><h1>Notes.</h1></section>
+    <section class="case-header">
+        <a class="case-breadcrumb" href="creative-work.html"><svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Creating with Love</span></a>
+        <h1>Notes.</h1>
+    </section>
+
     <!-- 04. ORIGINAL COMPOSITIONS -->
     <section class="case-opening" aria-label="Original compositions">
-        <!-- 04.1 It's You -->
-        <article class="creative-note">
-            <h2>《是您》 / It's You</h2>
-            <p>2015 &middot; Remastered 2026</p>
-            <div class="song-dedication">
-                <p>A re-creation of a song that holds a special place in my heart.</p>
-                <p>Written in 2015 as the theme song for Foon Yew High School Kulai's first Coming-of-Age Ceremony,</p>
-                <p>the first song I ever composed,</p>
-                <p>the song we, S3S1, performed together,</p>
-                <p>and a dedication to my mum. ❤️</p>
-                <p class="song-credit"><em>Composed by Rachel Low &middot; Lyrics by Benjamin Lai</em></p>
-            </div>
-            <!-- Responsive YouTube player; no autoplay -->
-            <div class="case-film" style="margin-top:24px;">
-                <iframe src="https://www.youtube-nocookie.com/embed/I2TKZYeLTH4"
-                        title="It's You | Music video"
-                        loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen></iframe>
-            </div>
-            <div class="case-film-caption" style="justify-content:flex-end;">
-                <a href="https://www.youtube.com/watch?v=I2TKZYeLTH4" target="_blank" rel="noopener">
-                    <span>Watch on YouTube</span>
-                    <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg>
-                </a>
-            </div>
-        </article>
-        <!-- 04.2 The Clown -->
-<article class="creative-note">
+        <div class="notes-grid" id="notes-grid">
+            <!-- 04.1 It's You -->
+            <article class="notes-track">
+                <div class="notes-media" id="notes-video-media">
+                    <button type="button" class="notes-cover notes-cover--video" id="notes-video-play" aria-label="Play It's You music video">
+                        <span class="notes-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                    </button>
+                </div>
+                <div class="notes-controls">
+                    <a class="notes-video-link" href="https://www.youtube.com/watch?v=I2TKZYeLTH4" target="_blank" rel="noopener noreferrer">
+                        <span>Watch on YouTube</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg>
+                    </a>
+                </div>
+                <h2>《是您》 / It's You</h2>
+                <p class="notes-meta">2015 &middot; Remastered 2026</p>
+                <div class="notes-dedication">
+                    <p>A re-creation of a song that holds a special place in my heart.</p>
+                    <p>Written in 2015 as the theme song for Foon Yew High School Kulai's first Coming-of-Age Ceremony,</p>
+                    <p>the first song I ever composed,</p>
+                    <p>the song we, S3S1, performed together,</p>
+                    <p>and a dedication to my mum. ❤️</p>
+                    <p class="song-credit"><em>Composed by Rachel Low &middot; Lyrics by Benjamin Lai</em></p>
+                </div>
+            </article>
 
-    <h2>The Clown</h2>
+            <!-- 04.2 The Clown -->
+            <article class="notes-track" data-audio-track>
+                <div class="notes-media">
+                    <button type="button" class="notes-cover notes-cover--clown" aria-label="Play The Clown" data-title="The Clown">
+                        <span class="notes-play" aria-hidden="true">
+                            <svg class="notes-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg class="notes-pause-icon" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+                        </span>
+                    </button>
+                </div>
+                <div class="notes-controls">
+                    <input class="notes-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek The Clown" disabled>
+                    <span class="notes-time">0:00 / 0:00</span>
+                </div>
+                <p class="notes-error" role="status" hidden></p>
+                <h2>The Clown</h2>
+                <p class="notes-meta">2016 &middot; Original piano composition</p>
+                <audio preload="metadata" src="assets/notes/the-clown-preview.mp3"></audio>
+            </article>
 
-    <p>2016 &middot; Original piano composition</p>
-
-    <p style="margin-top:16px;color:var(--muted);">
-        The final arrangement and recording are in development.
-    </p>
-
-</article>
+            <!-- 04.3 There Was a Dream -->
+            <article class="notes-track" data-audio-track>
+                <div class="notes-media">
+                    <button type="button" class="notes-cover notes-cover--dream" aria-label="Play There Was a Dream" data-title="There Was a Dream">
+                        <span class="notes-play" aria-hidden="true">
+                            <svg class="notes-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg class="notes-pause-icon" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+                        </span>
+                    </button>
+                </div>
+                <div class="notes-controls">
+                    <input class="notes-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek There Was a Dream" disabled>
+                    <span class="notes-time">0:00 / 0:00</span>
+                </div>
+                <p class="notes-error" role="status" hidden></p>
+                <h2>There Was a Dream</h2>
+                <p class="notes-meta">Original piano composition</p>
+                <audio preload="metadata" src="assets/notes/there-was-a-dream-preview.mp3"></audio>
+            </article>
+        </div>
+        <p class="notes-copyright">Audio excerpts for listening only. Unauthorised reproduction, recording or distribution is prohibited except as permitted by law.</p>
     </section>
 </main>
+
 <!-- 05. SHARED FOOTER -->
 <footer id="contact" class="footer wrap">
-    <!-- Shared contact links -->
     <p class="eyebrow contact-label">Contact me</p>
     <div class="contact-links">
         <a href="mailto:rachellow.architecture@gmail.com">Email <svg class="case-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
@@ -98,6 +191,113 @@
     <div class="footnote">&copy; 2026 Rachel Low · Personal portfolio</div>
 </footer>
 
+<!-- 06. NOTES PLAYBACK -->
+<script>
+(() => {
+    const grid = document.getElementById('notes-grid');
+    const tracks = [...grid.querySelectorAll('[data-audio-track]')];
+    const videoMedia = document.getElementById('notes-video-media');
+    const videoPlay = document.getElementById('notes-video-play');
+    let videoFrame = null;
+    let videoClose = null;
+    let playbackRequest = 0;
 
+    const formatTime = seconds => {
+        if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+        const whole = Math.floor(seconds);
+        return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2,'0')}`;
+    };
+
+    function closeVideo(restoreFocus = false) {
+        if (!videoFrame) return;
+        videoFrame.remove();
+        videoClose.remove();
+        videoFrame = null;
+        videoClose = null;
+        videoPlay.hidden = false;
+        if (restoreFocus) videoPlay.focus();
+    }
+
+    videoPlay.addEventListener('click', () => {
+        if (videoFrame) return;
+        playbackRequest++;
+        tracks.forEach(track => track.querySelector('audio').pause());
+        videoFrame = document.createElement('iframe');
+        videoFrame.className = 'notes-video-frame';
+        videoFrame.src = 'https://www.youtube-nocookie.com/embed/I2TKZYeLTH4?autoplay=1&playsinline=1';
+        videoFrame.title = "It's You | Music video";
+        videoFrame.referrerPolicy = 'strict-origin-when-cross-origin';
+        videoFrame.allow = 'autoplay; encrypted-media; fullscreen';
+        videoFrame.allowFullscreen = true;
+        videoClose = document.createElement('button');
+        videoClose.type = 'button';
+        videoClose.className = 'notes-video-close';
+        videoClose.setAttribute('aria-label','Close music video');
+        videoClose.textContent = '×';
+        videoClose.addEventListener('click', () => closeVideo(true));
+        videoPlay.hidden = true;
+        videoMedia.append(videoFrame,videoClose);
+        videoClose.focus();
+    });
+
+    tracks.forEach(track => {
+        const audio = track.querySelector('audio');
+        const cover = track.querySelector('.notes-cover');
+        const seek = track.querySelector('.notes-seek');
+        const time = track.querySelector('.notes-time');
+        const error = track.querySelector('.notes-error');
+        const title = cover.dataset.title;
+
+        function updatePlayback() {
+            const playing = !audio.paused && !audio.ended;
+            cover.classList.toggle('is-playing', playing);
+            cover.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${title}`);
+        }
+
+        function updateTime() {
+            const duration = audio.duration;
+            const valid = Number.isFinite(duration) && duration > 0;
+            seek.disabled = !valid;
+            seek.value = valid ? Math.round(audio.currentTime / duration * 1000) : 0;
+            time.textContent = `${formatTime(audio.currentTime)} / ${formatTime(duration)}`;
+        }
+
+        cover.addEventListener('click', async () => {
+            const request = ++playbackRequest;
+            if (!audio.paused) { audio.pause(); return; }
+            closeVideo();
+            tracks.forEach(other => { if (other !== track) other.querySelector('audio').pause(); });
+            error.hidden = true;
+            try {
+                await audio.play();
+                if (request !== playbackRequest) audio.pause();
+            } catch (err) {
+                if (request !== playbackRequest || err.name === 'AbortError') return;
+                error.textContent = 'Audio is unavailable. Please try again later.';
+                error.hidden = false;
+            }
+        });
+
+        seek.addEventListener('input', () => {
+            if (Number.isFinite(audio.duration)) audio.currentTime = Number(seek.value) / 1000 * audio.duration;
+        });
+        ['play','pause','ended'].forEach(event => audio.addEventListener(event,updatePlayback));
+        ['loadedmetadata','durationchange','timeupdate','ended'].forEach(event => audio.addEventListener(event,updateTime));
+        audio.addEventListener('error', () => {
+            error.textContent = 'Audio is currently unavailable.';
+            error.hidden = false;
+            updatePlayback();
+        });
+        updatePlayback();
+        updateTime();
+    });
+
+    // Discourage casual saving of artwork only; this is not copy protection.
+    grid.querySelectorAll('.notes-cover').forEach(cover => {
+        cover.addEventListener('contextmenu', event => event.preventDefault());
+        cover.addEventListener('dragstart', event => event.preventDefault());
+    });
+})();
+</script>
 </body>
 </html>
