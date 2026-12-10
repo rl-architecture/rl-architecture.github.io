@@ -26,7 +26,7 @@
             background-color:#222; background-size:cover; background-position:center;
             color:#fff; -webkit-user-select:none; user-select:none;
             z-index:1; appearance:none; -webkit-appearance:none;
-            pointer-events:auto; touch-action:manipulation;
+            pointer-events:auto; touch-action:pan-x pan-y;
         }
         .notes-cover[hidden] { display:none; }
         .notes-cover--video { background-image:url('assets/notes/its-you.webp'); }
@@ -109,9 +109,9 @@
             <!-- 04.1 It's You -->
             <article class="notes-track">
                 <div class="notes-media">
-                    <a class="notes-cover notes-cover--video" data-video-id="I2TKZYeLTH4" data-title="It's You" aria-label="Play It's You music video" href="https://www.youtube.com/watch?v=I2TKZYeLTH4" target="_blank" rel="noopener noreferrer">
+                    <button type="button" class="notes-cover notes-cover--video" data-video-id="I2TKZYeLTH4" data-title="It's You" aria-label="Play It's You music video">
                         <span class="notes-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                    </a>
+                    </button>
                 </div>
                 <div class="notes-controls">
                     <a class="notes-video-link" href="https://www.youtube.com/watch?v=I2TKZYeLTH4" target="_blank" rel="noopener noreferrer">
@@ -133,9 +133,9 @@
             <!-- 04.2 The Clown -->
             <article class="notes-track">
                 <div class="notes-media">
-                    <a class="notes-cover notes-cover--clown" data-video-id="Ht2UkDA5-VA" data-video-format="short" data-title="The Clown" aria-label="Play The Clown" href="https://www.youtube.com/shorts/Ht2UkDA5-VA" target="_blank" rel="noopener noreferrer">
+                    <button type="button" class="notes-cover notes-cover--clown" data-video-id="Ht2UkDA5-VA" data-video-format="short" data-title="The Clown" aria-label="Play The Clown">
                         <span class="notes-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                    </a>
+                    </button>
                 </div>
                 <div class="notes-controls">
                     <a class="notes-video-link" href="https://www.youtube.com/shorts/Ht2UkDA5-VA" target="_blank" rel="noopener noreferrer">
@@ -152,9 +152,9 @@
             <!-- 04.3 Once a Dream -->
             <article class="notes-track">
                 <div class="notes-media">
-                    <a class="notes-cover notes-cover--dream" data-video-id="opem6IE2epY" data-video-format="short" data-title="Once a Dream" aria-label="Play Once a Dream" href="https://www.youtube.com/shorts/opem6IE2epY" target="_blank" rel="noopener noreferrer">
+                    <button type="button" class="notes-cover notes-cover--dream" data-video-id="opem6IE2epY" data-video-format="short" data-title="Once a Dream" aria-label="Play Once a Dream">
                         <span class="notes-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                    </a>
+                    </button>
                 </div>
                 <div class="notes-controls">
                     <a class="notes-video-link" href="https://www.youtube.com/shorts/opem6IE2epY" target="_blank" rel="noopener noreferrer">
@@ -187,7 +187,6 @@
 (() => {
     const grid = document.getElementById('notes-grid');
     if (!grid) return;
-    const mobile = window.matchMedia('(any-pointer: coarse), (max-width: 760px)');
     let active = null;
 
     function closeVideo(restoreFocus = false) {
@@ -200,15 +199,11 @@
         if (restoreFocus) cover.focus();
     }
 
-    // On touch devices the cover is a normal YouTube link.
-    // No iframe is loaded on the page, so YouTube cannot receive pinch gestures.
-    // Desktop retains the existing embedded player and one-video-at-a-time behaviour.
+    // Keep static cover art until a visitor requests playback on any device.
+    // YouTube native controls remain available if autoplay is blocked.
+    // Only one embedded player is mounted at a time.
     grid.querySelectorAll('.notes-cover[data-video-id]').forEach(cover => {
         cover.addEventListener('click', event => {
-            if (mobile.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
-                closeVideo();
-                return;
-            }
             event.preventDefault();
             closeVideo();
             const media = cover.closest('.notes-media');
@@ -234,7 +229,7 @@
             cover.hidden = true;
             media.append(frame, close);
             active = { cover, frame, close };
-            close.focus();
+            if (event.detail === 0) close.focus();
         });
         cover.addEventListener('contextmenu', event => event.preventDefault());
         cover.addEventListener('dragstart', event => event.preventDefault());
@@ -245,9 +240,6 @@
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && active) closeVideo(true);
     });
-    const handleModeChange = () => { if (mobile.matches) closeVideo(); };
-    if (mobile.addEventListener) mobile.addEventListener('change', handleModeChange);
-    else if (mobile.addListener) mobile.addListener(handleModeChange);
 })();
 </script>
 </body>
