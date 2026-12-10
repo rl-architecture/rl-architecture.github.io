@@ -23,6 +23,8 @@
             border:0; padding:0; border-radius:0; cursor:pointer;
             background-color:#222; background-size:cover; background-position:center;
             color:#fff; -webkit-user-select:none; user-select:none;
+            z-index:1; appearance:none; -webkit-appearance:none;
+            pointer-events:auto; touch-action:manipulation;
         }
         .notes-cover[hidden] { display:none; }
         .notes-cover--video { background-image:url('assets/notes/its-you.webp'); }
@@ -35,7 +37,7 @@
             position:absolute; left:50%; bottom:12px; transform:translateX(-50%);
             display:grid; place-items:center; width:34px; height:34px;
             border-radius:50%; background:rgba(0,0,0,.48);
-            transition:background .2s ease;
+            transition:background .2s ease; pointer-events:none;
         }
         .notes-cover:hover .notes-play { background:rgba(0,0,0,.76); }
         .notes-play svg { width:15px; height:15px; fill:currentColor; }
@@ -51,13 +53,15 @@
         .notes-grid .notes-dedication { margin-top:15px; }
         .notes-grid .notes-dedication p { font-size:12px; line-height:1.7; color:var(--muted,#aaa); margin:0 0 5px; }
         .notes-grid .notes-dedication .song-credit { font-size:11px; margin-top:10px; }
-        .notes-video-frame { position:absolute; top:50%; left:0; transform:translateY(-50%); width:100%; aspect-ratio:16/9; border:0; }
+        .notes-video-frame { position:absolute; top:50%; left:0; transform:translateY(-50%); width:100%; aspect-ratio:16/9; border:0; z-index:1; display:block; pointer-events:auto; }
         .notes-video-frame--short { top:0; left:0; transform:none; height:100%; aspect-ratio:auto; }
         .notes-video-close { position:absolute; z-index:2; top:8px; right:8px; width:29px; height:29px; border:0; border-radius:50%; background:#333; color:#fff; font-size:20px; line-height:1; cursor:pointer; }
         .notes-copyright { margin:clamp(28px,4vw,48px) 0 0; padding-top:16px; border-top:1px solid #333; font-size:11px; line-height:1.6; color:var(--muted,#aaa); }
         @media (max-width:760px) {
             .notes-grid { grid-template-columns:minmax(0,1fr); gap:36px; }
             .notes-grid .notes-track h2 { font-size:19px; }
+            .notes-video-frame { top:0; left:0; transform:none; height:100%; aspect-ratio:auto; }
+            .notes-video-close { width:40px; height:40px; touch-action:manipulation; }
         }
         @media (prefers-reduced-motion:reduce) { .notes-play { transition:none; } }
     </style>
@@ -194,7 +198,9 @@
     }
 
     grid.querySelectorAll('.notes-cover[data-video-id]').forEach(cover => {
-        cover.addEventListener('click', () => {
+        cover.addEventListener('click', event => {
+            event.preventDefault();
+            event.stopPropagation();
             closeVideo();
             const media = cover.closest('.notes-media');
             const frame = document.createElement('iframe');
@@ -202,7 +208,17 @@
             if (cover.dataset.videoFormat === 'short') {
                 frame.classList.add('notes-video-frame--short');
             }
-            frame.src = `https://www.youtube-nocookie.com/embed/${cover.dataset.videoId}?autoplay=1&playsinline=1`;
+            // Mobile browsers may block scripted playback with sound.
+            // Reveal YouTube's native play button on touch devices instead.
+            const touchDevice = window.matchMedia('(any-pointer: coarse)').matches ||
+                window.matchMedia('(max-width: 760px)').matches;
+            const params = new URLSearchParams({
+                autoplay: touchDevice ? '0' : '1',
+                playsinline: '1',
+                controls: '1',
+                rel: '0'
+            });
+            frame.src = `https://www.youtube-nocookie.com/embed/${cover.dataset.videoId}?${params}`;
             frame.title = `${cover.dataset.title} | Music video`;
             frame.referrerPolicy = 'strict-origin-when-cross-origin';
             frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
@@ -218,8 +234,8 @@
             cover.hidden = true;
             media.append(frame, close);
             active = { cover, frame, close };
-            close.focus();
-        });
+            if (!touchDevice) close.focus();
+        }, { capture: true });
         // Discourage casual saving of artwork; not copy protection.
         cover.addEventListener('contextmenu', event => event.preventDefault());
         cover.addEventListener('dragstart', event => event.preventDefault());
