@@ -1,4 +1,3 @@
-
 /* ==================================================
    RL ARCHITECTURE | MAIN STYLESHEET
    Personal Portfolio Website
@@ -129,7 +128,7 @@ a:focus-visible {
 .brand img {
     width: 72px;
     height: 58px;
-    object-fit: contn;
+    object-fit: contain;
     display: block;
 }
 
@@ -542,7 +541,7 @@ h2 {
     content: "";
 }
 
-.work-menu > summary::-webkit-detls-marker {
+.work-menu > summary::-webkit-details-marker {
     display: none;
 }
 
@@ -1096,7 +1095,7 @@ img {
     list-style: none;
 }
 
-.case-research summary::-webkit-detls-marker {
+.case-research summary::-webkit-details-marker {
     display: none;
 }
 
@@ -2067,4 +2066,26 @@ img {
     .header .brand img {
         transform: scale(1.20);
     }
+}
+/* ==================================================
+   MOBILE IMAGE ZOOM RESTRICTIONS
+   ================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    img,
+    picture,
+    .management-gallery,
+    .notes-media {
+        touch-action: pan-x pan-y;
+    }
+
+    img {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
+        user-select: none;
+        cursor: default !important;
+    }
+
 }
