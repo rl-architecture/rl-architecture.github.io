@@ -2069,9 +2069,30 @@ img {
 }
 
 
-/* Mobile viewport: allow scrolling, restrict pinch and double-tap zoom. */
+/* Mobile touch gestures: include actual images and media surfaces.
+   Preserve normal scrolling and taps. Embedded players remain independent. */
 @media (any-pointer: coarse) {
-    html, body {
-        touch-action: pan-x pan-y;
+    html,
+    body,
+    img,
+    picture,
+    figure,
+    .art,
+    .hero-art,
+    .case-image-link,
+    .case-hero-frame,
+    .creative-thumb,
+    .management-gallery,
+    .management-item,
+    .notes-media,
+    .notes-cover {
+        touch-action: pan-x pan-y !important;
+    }
+
+    /* If a browser or embedded player nevertheless zooms the page,
+       do not trap the visitor at an enlarged scale. */
+    html.is-viewport-zoomed,
+    html.is-viewport-zoomed * {
+        touch-action: auto !important;
     }
 }

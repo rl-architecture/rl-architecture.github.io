@@ -508,7 +508,7 @@ document.querySelectorAll('.case-hero-slider').forEach(function(slider) {
    Prevents image viewers and direct image links from
    opening on touch devices. Desktop artwork viewing,
    project navigation, videos and controls are retained.
-   Browser accessibility zoom is not disabled globally.
+   Browser zoom controls are handled separately in Section 08.
    ================================================== */
 
 (() => {
@@ -542,4 +542,37 @@ document.querySelectorAll('.case-hero-slider').forEach(function(slider) {
             event.stopImmediatePropagation();
         }
     }, true); // Capture before page-specific artwork click handlers.
+})();
+
+
+/* ==================================================
+   08. MOBILE MULTI-TOUCH GESTURES
+   Best-effort protection of the page itself, not cross-origin players.
+   Allow recovery if the browser is already zoomed.
+   ================================================== */
+(() => {
+    const touchDevice = window.matchMedia('(any-pointer: coarse)');
+    const viewport = window.visualViewport;
+    const isZoomed = () => Boolean(viewport && viewport.scale > 1.02);
+    const syncZoomState = () => {
+        document.documentElement.classList.toggle(
+            'is-viewport-zoomed', touchDevice.matches && isZoomed()
+        );
+    };
+    const preventPinch = event => {
+        if (!touchDevice.matches || isZoomed() || !event.cancelable) return;
+        if (event.touches && event.touches.length > 1) event.preventDefault();
+    };
+    const preventSafariGesture = event => {
+        if (touchDevice.matches && !isZoomed() && event.cancelable) {
+            event.preventDefault();
+        }
+    };
+    const options = { capture: true, passive: false };
+    document.addEventListener('touchstart', preventPinch, options);
+    document.addEventListener('touchmove', preventPinch, options);
+    document.addEventListener('gesturestart', preventSafariGesture, options);
+    document.addEventListener('gesturechange', preventSafariGesture, options);
+    viewport?.addEventListener('resize', syncZoomState);
+    syncZoomState();
 })();
