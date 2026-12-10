@@ -2067,3 +2067,11 @@ img {
         transform: scale(1.20);
     }
 }
+
+
+/* Mobile viewport: allow scrolling, restrict pinch and double-tap zoom. */
+@media (any-pointer: coarse) {
+    html, body {
+        touch-action: pan-x pan-y;
+    }
+}
