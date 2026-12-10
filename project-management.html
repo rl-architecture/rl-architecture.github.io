@@ -14,7 +14,18 @@
 
     <link rel="stylesheet" href="style.css?v=37">
     <script src="script.js?v=20" defer></script>
+/* Restrict zoom gestures within management gallery */
+.management-portfolio .management-gallery {
+    touch-action: pan-x pan-y;
+}
 
+.management-portfolio .management-item img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none !important;
+}
     <style>
 
         /* Portfolio introduction */
