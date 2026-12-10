@@ -1,4 +1,3 @@
-
 /* ==================================================
    RL ARCHITECTURE  -  MAIN JAVASCRIPT
    Personal Portfolio Website
@@ -11,6 +10,7 @@
    04. Static Project Images
    05. Project Hero Slideshow
    06. Shared Navigation
+   07. Mobile Image Enlargement Restrictions
 
    EDITING NOTES
    --------------------------------------------------
@@ -500,4 +500,46 @@ document.querySelectorAll('.case-hero-slider').forEach(function(slider) {
         window.addEventListener('hashchange', updateCurrent);
         updateCurrent();
     }
+})();
+
+/* ==================================================
+   07. MOBILE IMAGE ENLARGEMENT RESTRICTIONS
+
+   Prevents image viewers and direct image links from
+   opening on touch devices. Desktop artwork viewing,
+   project navigation, videos and controls are retained.
+   Browser accessibility zoom is not disabled globally.
+   ================================================== */
+
+(() => {
+    const touchDevice = window.matchMedia(
+        '(hover: none) and (pointer: coarse)'
+    );
+
+    document.addEventListener('click', event => {
+        if (!touchDevice.matches || !(event.target instanceof Element)) return;
+
+        const link = event.target.closest('a');
+        if (!link) return;
+
+        // Strokes has its own page-specific artwork viewer.
+        const artworkViewer = link.matches('.creative-thumb') &&
+            Boolean(document.querySelector('#strokes-viewer'));
+
+        // Prevent direct enlargement links without blocking project cards.
+        let directImage = false;
+        if (link.hasAttribute('href')) {
+            try {
+                const url = new URL(link.getAttribute('href'), document.baseURI);
+                directImage = /\.(?:webp|avif|png|jpe?g|gif|svg|bmp|tiff?)$/i.test(url.pathname);
+            } catch (_) {
+                // Ignore malformed URLs.
+            }
+        }
+
+        if (artworkViewer || directImage) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }
+    }, true); // Capture before page-specific artwork click handlers.
 })();
