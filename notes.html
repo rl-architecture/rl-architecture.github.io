@@ -56,8 +56,10 @@
         .notes-grid .notes-dedication p { font-size:12px; line-height:1.7; color:var(--muted,#aaa); margin:0 0 5px; }
         .notes-grid .notes-dedication .song-credit { font-size:11px; margin-top:10px; }
         .notes-video-frame { position:absolute; top:50%; left:0; transform:translateY(-50%); width:100%; aspect-ratio:16/9; border:0; z-index:1; display:block; pointer-events:auto; }
+        .notes-video-frame[hidden], .notes-video-close[hidden], .notes-play-status[hidden] { display:none !important; }
+        .notes-play-status { font-size:11px; color:var(--muted,#aaa); margin:0 0 8px; }
         .notes-video-frame--short { top:0; left:0; transform:none; height:100%; aspect-ratio:auto; }
-        .notes-video-close { position:absolute; z-index:2; top:8px; right:8px; width:29px; height:29px; border:0; border-radius:50%; background:#333; color:#fff; font-size:20px; line-height:1; cursor:pointer; }
+        .notes-video-close { position:static; flex-shrink:0; width:29px; height:29px; border:0; border-radius:50%; background:#333; color:#fff; font-size:20px; line-height:1; cursor:pointer; }
         .notes-copyright { margin:clamp(28px,4vw,48px) 0 0; padding-top:16px; border-top:1px solid #333; font-size:11px; line-height:1.6; color:var(--muted,#aaa); }
         @media (max-width:760px) {
             .notes-grid { grid-template-columns:minmax(0,1fr); gap:36px; }
@@ -182,58 +184,137 @@
     <div class="footnote">&copy; 2026 Rachel Low · Personal portfolio</div>
 </footer>
 
-<!-- 06. NOTES PLAYBACK -->
+<!-- 06. NOTES PLAYBACK: preload, then play on the visitor's tap -->
 <script>
 (() => {
     const grid = document.getElementById('notes-grid');
     if (!grid) return;
     let active = null;
+    const tracks = [];
+
+    function setStatus(track, message = '') {
+        track.status.textContent = message;
+        track.status.hidden = !message;
+    }
 
     function closeVideo(restoreFocus = false) {
         if (!active) return;
-        const { cover, frame, close } = active;
-        frame.remove();
-        close.remove();
-        cover.hidden = false;
+        const track = active;
         active = null;
-        if (restoreFocus) cover.focus();
+        if (track.ready) {
+            try { track.player.stopVideo(); } catch (_) { /* Native controls remain available. */ }
+        } else {
+            track.frame.src = track.frame.src;
+        }
+        track.frame.hidden = true;
+        track.close.hidden = true;
+        track.cover.hidden = false;
+        setStatus(track);
+        if (restoreFocus) track.cover.focus();
     }
 
-    // Keep static cover art until a visitor requests playback on any device.
-    // YouTube native controls remain available if autoplay is blocked.
-    // Only one embedded player is mounted at a time.
-    grid.querySelectorAll('.notes-cover[data-video-id]').forEach(cover => {
+    function requestPlayback(track) {
+        if (active !== track || !track.ready) return;
+        // Call synchronously on the cover click whenever the player is ready.
+        try { track.player.playVideo(); } catch (_) {
+            setStatus(track, 'Tap the YouTube play button to start.');
+        }
+    }
+
+    grid.querySelectorAll('.notes-cover[data-video-id]').forEach((cover, index) => {
+        const media = cover.closest('.notes-media');
+        const article = cover.closest('.notes-track');
+        const frame = document.createElement('iframe');
+        frame.id = `notes-player-${index + 1}`;
+        frame.className = 'notes-video-frame';
+        if (cover.dataset.videoFormat === 'short') {
+            frame.classList.add('notes-video-frame--short');
+        }
+        frame.hidden = true;
+        frame.title = `${cover.dataset.title} | Music video`;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        frame.allowFullscreen = true;
+        const params = new URLSearchParams({
+            enablejsapi: '1', autoplay: '0', playsinline: '1', controls: '1', rel: '0'
+        });
+        if (location.protocol === 'https:' || location.protocol === 'http:') {
+            params.set('origin', location.origin);
+        }
+        frame.src = `https://www.youtube-nocookie.com/embed/${cover.dataset.videoId}?${params}`;
+        media.append(frame);
+
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'notes-video-close';
+        close.setAttribute('aria-label', `Close ${cover.dataset.title} video`);
+        close.textContent = '×';
+        close.hidden = true;
+        const controls = article.querySelector('.notes-controls');
+        controls.prepend(close);
+        const status = document.createElement('p');
+        status.className = 'notes-play-status';
+        status.setAttribute('role', 'status');
+        status.hidden = true;
+        controls.after(status);
+        const track = { cover, frame, close, status, player: null, ready: false };
+        tracks.push(track);
+
+        close.addEventListener('click', () => closeVideo(true));
         cover.addEventListener('click', event => {
             event.preventDefault();
             closeVideo();
-            const media = cover.closest('.notes-media');
-            const frame = document.createElement('iframe');
-            frame.className = 'notes-video-frame';
-            if (cover.dataset.videoFormat === 'short') {
-                frame.classList.add('notes-video-frame--short');
-            }
-            const params = new URLSearchParams({
-                autoplay: '1', playsinline: '1', controls: '1', rel: '0'
-            });
-            frame.title = `${cover.dataset.title} | Music video`;
-            frame.referrerPolicy = 'strict-origin-when-cross-origin';
-            frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-            frame.allowFullscreen = true;
-            frame.src = `https://www.youtube-nocookie.com/embed/${cover.dataset.videoId}?${params}`;
-            const close = document.createElement('button');
-            close.type = 'button';
-            close.className = 'notes-video-close';
-            close.setAttribute('aria-label', `Close ${cover.dataset.title} video`);
-            close.textContent = '×';
-            close.addEventListener('click', () => closeVideo(true));
+            active = track;
             cover.hidden = true;
-            media.append(frame, close);
-            active = { cover, frame, close };
+            frame.hidden = false;
+            close.hidden = false;
+            requestPlayback(track);
             if (event.detail === 0) close.focus();
         });
         cover.addEventListener('contextmenu', event => event.preventDefault());
         cover.addEventListener('dragstart', event => event.preventDefault());
     });
+
+    function initialisePlayers() {
+        tracks.forEach(track => {
+            if (track.player) return;
+            track.player = new YT.Player(track.frame.id, {
+                events: {
+                    onReady: event => {
+                        track.player = event.target;
+                        track.ready = true;
+                        // The iframe already exists, so it can also be played natively.
+                        if (active === track) requestPlayback(track);
+                    },
+                    onStateChange: event => {
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            if (active !== track) event.target.stopVideo();
+                            else setStatus(track);
+                        }
+                    },
+                    onAutoplayBlocked: () => {
+                        if (active === track) setStatus(track, 'Tap the YouTube play button to start.');
+                    },
+                    onError: () => {
+                        if (active === track) setStatus(track, 'Playback unavailable. You can use Watch on YouTube instead.');
+                    }
+                }
+            });
+        });
+    }
+
+    if (window.YT && typeof window.YT.Player === 'function') initialisePlayers();
+    else {
+        window.onYouTubeIframeAPIReady = initialisePlayers;
+        const api = document.createElement('script');
+        api.src = 'https://www.youtube.com/iframe_api';
+        api.async = true;
+        api.addEventListener('error', () => {
+            if (active) setStatus(active, 'Tap the YouTube play button to start.');
+        });
+        document.head.append(api);
+    }
+
     grid.querySelectorAll('.notes-video-link').forEach(link => {
         link.addEventListener('click', () => closeVideo());
     });
