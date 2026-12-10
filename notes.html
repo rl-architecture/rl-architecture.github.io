@@ -5,9 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Notes | RL Architecture</title>
-    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="style.css?v=39">
     <link rel="stylesheet" href="creative.css?v=4">
-    <script src="script.js?v=20" defer></script>
+    <script src="script.js?v=21" defer></script>
+    <link rel="preconnect" href="https://www.youtube-nocookie.com">
+    <link rel="preconnect" href="https://www.youtube.com">
     <!-- Notes-only styles. Shared stylesheets remain unchanged. -->
     <style>
         .notes-grid {
@@ -54,6 +56,7 @@
         .notes-grid .notes-dedication p { font-size:12px; line-height:1.7; color:var(--muted,#aaa); margin:0 0 5px; }
         .notes-grid .notes-dedication .song-credit { font-size:11px; margin-top:10px; }
         .notes-video-frame { position:absolute; top:50%; left:0; transform:translateY(-50%); width:100%; aspect-ratio:16/9; border:0; z-index:1; display:block; pointer-events:auto; }
+        .notes-media--native .notes-video-frame { top:0; left:0; transform:none; height:100%; aspect-ratio:auto; }
         .notes-video-frame--short { top:0; left:0; transform:none; height:100%; aspect-ratio:auto; }
         .notes-video-close { position:absolute; z-index:2; top:8px; right:8px; width:29px; height:29px; border:0; border-radius:50%; background:#333; color:#fff; font-size:20px; line-height:1; cursor:pointer; }
         .notes-copyright { margin:clamp(28px,4vw,48px) 0 0; padding-top:16px; border-top:1px solid #333; font-size:11px; line-height:1.6; color:var(--muted,#aaa); }
@@ -185,7 +188,34 @@
 (() => {
     const grid = document.getElementById('notes-grid');
     if (!grid) return;
+    const covers = [...grid.querySelectorAll('.notes-cover[data-video-id]')];
+    const mobile = window.matchMedia('(any-pointer: coarse), (max-width: 760px)').matches;
+    const nativePlayers = new Map();
     let active = null;
+    let currentNative = null;
+
+    function makeFrame(cover, autoplay, native = false, lazy = false) {
+        const frame = document.createElement('iframe');
+        frame.className = 'notes-video-frame';
+        if (cover.dataset.videoFormat === 'short') {
+            frame.classList.add('notes-video-frame--short');
+        }
+        const params = new URLSearchParams({
+            autoplay: autoplay ? '1' : '0',
+            playsinline: '1', controls: '1', rel: '0'
+        });
+        if (native) {
+            params.set('enablejsapi', '1');
+            if (/^https?:$/.test(location.protocol)) params.set('origin', location.origin);
+        }
+        frame.title = `${cover.dataset.title} | Music video`;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        frame.allowFullscreen = true;
+        if (lazy) frame.loading = 'lazy';
+        frame.src = `https://www.youtube-nocookie.com/embed/${cover.dataset.videoId}?${params}`;
+        return frame;
+    }
 
     function closeVideo(restoreFocus = false) {
         if (!active) return;
@@ -197,54 +227,86 @@
         if (restoreFocus) cover.focus();
     }
 
-    grid.querySelectorAll('.notes-cover[data-video-id]').forEach(cover => {
-        cover.addEventListener('click', event => {
-            event.preventDefault();
-            event.stopPropagation();
-            closeVideo();
-            const media = cover.closest('.notes-media');
-            const frame = document.createElement('iframe');
-            frame.className = 'notes-video-frame';
-            if (cover.dataset.videoFormat === 'short') {
-                frame.classList.add('notes-video-frame--short');
+    function pauseNative(except = null) {
+        nativePlayers.forEach(player => {
+            if (player !== except && typeof player.pauseVideo === 'function') {
+                try { player.pauseVideo(); } catch (_) { /* Player not yet ready. */ }
             }
-            // Mobile browsers may block scripted playback with sound.
-            // Reveal YouTube's native play button on touch devices instead.
-            const touchDevice = window.matchMedia('(any-pointer: coarse)').matches ||
-                window.matchMedia('(max-width: 760px)').matches;
-            const params = new URLSearchParams({
-                autoplay: touchDevice ? '0' : '1',
-                playsinline: '1',
-                controls: '1',
-                rel: '0'
-            });
-            frame.src = `https://www.youtube-nocookie.com/embed/${cover.dataset.videoId}?${params}`;
-            frame.title = `${cover.dataset.title} | Music video`;
-            frame.referrerPolicy = 'strict-origin-when-cross-origin';
-            frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-            frame.allowFullscreen = true;
+        });
+    }
 
-            const close = document.createElement('button');
-            close.type = 'button';
-            close.className = 'notes-video-close';
-            close.setAttribute('aria-label', `Close ${cover.dataset.title} video`);
-            close.textContent = '×';
-            close.addEventListener('click', () => closeVideo(true));
-
+    if (mobile) {
+        // The real YouTube play control is visible from the start on mobile.
+        // Playback begins from a tap inside the iframe, not scripted autoplay.
+        const frames = covers.map((cover, index) => {
+            const media = cover.closest('.notes-media');
+            const frame = makeFrame(cover, false, true, index > 0);
+            media.classList.add('notes-media--native');
             cover.hidden = true;
-            media.append(frame, close);
-            active = { cover, frame, close };
-            if (!touchDevice) close.focus();
-        }, { capture: true });
-        // Discourage casual saving of artwork; not copy protection.
+            media.append(frame);
+            return frame;
+        });
+
+        // Native controls work even if the optional API fails to load.
+        function connectPlayers() {
+            if (!window.YT || typeof window.YT.Player !== 'function') return;
+            frames.forEach(frame => {
+                if (nativePlayers.has(frame)) return;
+                const player = new YT.Player(frame, {
+                    events: {
+                        onReady: event => {
+                            if (currentNative && currentNative !== event.target) {
+                                if (event.target.getPlayerState() === 1) event.target.pauseVideo();
+                            }
+                        },
+                        onStateChange: event => {
+                            if (event.data === YT.PlayerState.PLAYING) {
+                                currentNative = event.target;
+                                pauseNative(event.target);
+                            }
+                        }
+                    }
+                });
+                nativePlayers.set(frame, player);
+            });
+        }
+        if (window.YT && typeof window.YT.Player === 'function') {
+            connectPlayers();
+        } else {
+            window.onYouTubeIframeAPIReady = connectPlayers;
+            const api = document.createElement('script');
+            api.src = 'https://www.youtube.com/iframe_api';
+            api.async = true;
+            document.head.append(api);
+        }
+    } else {
+        // Desktop retains the original album artwork and custom play controls.
+        covers.forEach(cover => {
+            cover.addEventListener('click', () => {
+                closeVideo();
+                const media = cover.closest('.notes-media');
+                const frame = makeFrame(cover, true);
+                const close = document.createElement('button');
+                close.type = 'button';
+                close.className = 'notes-video-close';
+                close.setAttribute('aria-label', `Close ${cover.dataset.title} video`);
+                close.textContent = '×';
+                close.addEventListener('click', () => closeVideo(true));
+                cover.hidden = true;
+                media.append(frame, close);
+                active = { cover, frame, close };
+                close.focus();
+            });
+        });
+    }
+
+    covers.forEach(cover => {
         cover.addEventListener('contextmenu', event => event.preventDefault());
         cover.addEventListener('dragstart', event => event.preventDefault());
     });
-
     grid.querySelectorAll('.notes-video-link').forEach(link => {
-        link.addEventListener('click', () => closeVideo());
+        link.addEventListener('click', () => { closeVideo(); pauseNative(); });
     });
-
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && active) closeVideo(true);
     });

@@ -2067,25 +2067,3 @@ img {
         transform: scale(1.20);
     }
 }
-/* ==================================================
-   MOBILE IMAGE ZOOM RESTRICTIONS
-   ================================================== */
-
-@media (hover: none) and (pointer: coarse) {
-
-    img,
-    picture,
-    .management-gallery,
-    .notes-media {
-        touch-action: pan-x pan-y;
-    }
-
-    img {
-        -webkit-touch-callout: none;
-        -webkit-user-select: none;
-        -webkit-user-drag: none;
-        user-select: none;
-        cursor: default !important;
-    }
-
-}
