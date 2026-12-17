@@ -6,7 +6,7 @@
     <!-- 01. PAGE SETTINGS -->
 
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="description" content="Professional experience across construction handover, building commissioning, technical investigations, compliance reviews and remedial works.">
 
@@ -15,255 +15,72 @@
     <link rel="stylesheet" href="style.css?v=41">
     <script src="script.js?v=22" defer></script>
     <style>
-
-        /* Portfolio introduction */
-
-        .management-portfolio .portfolio-intro {
-            text-align: left;
-        }
-
-        .management-portfolio .portfolio-intro .eyebrow,
-        .management-portfolio .portfolio-intro h1 {
-            text-align: left;
-        }
-
+        /* Page-specific styles only: shared navigation, typography and footer remain unchanged. */
+        .management-portfolio .portfolio-intro,
+        .management-portfolio .portfolio-intro h1,
+        .management-portfolio .portfolio-intro .eyebrow { text-align: left; }
         .management-portfolio .portfolio-intro .portfolio-description {
-            text-align: left;
-            width: 100%;
-            max-width: none;
-            margin-left: 0;
-            margin-right: 0;
+            text-align: left; width: 100%; max-width: 78ch; margin-left: 0; margin-right: 0;
         }
-
-
-        /* Three-column management gallery */
-        .management-portfolio .management-gallery {
-            display: grid;
-            grid-template-columns: minmax(0, var(--management-left, 1fr)) minmax(0, var(--management-centre, 1fr)) minmax(0, 1fr);
-            gap: clamp(12px, 1.25vw, 16px);
-            align-items: start;
-            padding: 28px 0;
-            border-bottom: 1px solid var(--line);
+        .management-portfolio .management-projects { border-top: 1px solid var(--line, #383838); }
+        .management-portfolio .management-case {
+            display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            align-items: center; gap: clamp(26px, 5vw, 70px); padding: clamp(28px, 3.8vw, 48px) 0;
+            border-bottom: 1px solid var(--line, #383838);
         }
-        .management-portfolio .management-stack {
-            display: grid;
-            gap: inherit;
-            min-width: 0;
+        .management-portfolio .management-case-copy { min-width: 0; }
+        .management-portfolio .management-case h2, .management-portfolio .management-capability h3 {
+            font-weight: 500; line-height: 1.25; letter-spacing: -.025em;
+            color: inherit; margin: 0 0 16px; text-align: left;
         }
-        .management-portfolio .management-item {
-            margin: 0;
-            min-width: 0;
+        .management-portfolio .management-case h2 { font-size: clamp(1.6rem, 2.65vw, 2.5rem); max-width: 26ch; }
+        .management-portfolio .management-case p, .management-portfolio .management-capability p {
+            font-size: clamp(.93rem, 1.15vw, 1.06rem); line-height: 1.7; color: #c3c1bf;
+            margin: 0 0 14px; text-align: left; max-width: 70ch; overflow-wrap: break-word;
         }
-        .management-portfolio .management-item img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: auto;
-            object-fit: contain;
-            cursor: default !important;
-            transform: none !important;
-            scale: none !important;
-            transition: none !important;
-            pointer-events: none !important;
+        .management-portfolio .management-visual {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 10px; min-width: 0; margin: 0; padding: 0;
         }
-        .management-portfolio .management-item img.no-zoom {
-            cursor: default !important;
-            pointer-events: none;
+        .management-portfolio .management-visual img {
+            display: block; width: 100%; max-width: 100%; height: auto;
+            object-fit: contain; aspect-ratio: auto; cursor: default !important;
+            transform: none !important; scale: none !important; transition: none !important;
+            pointer-events: none !important; margin: 0; padding: 0; border: 0;
         }
-
-        /* Preserve a white canvas behind any transparent axonometric pixels. */
-        .management-portfolio #facade-rectification > img {
-            background-color: #fff;
+        .management-portfolio .management-visual--facade img {
+            width: auto; max-height: 350px; max-width: 100%; background: #fff;
         }
-
-        /* Keep artwork and its title banner flush, without inherited spacing. */
-        .management-portfolio .management-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            padding: 0;
+        .management-portfolio .management-visual--handover img { max-height: 320px; }
+        .management-portfolio .management-visual figcaption {
+            font-size: .78rem; line-height: 1.45; color: #a8a6a3; text-align: center;
+            position: static; display: block; background: transparent; opacity: 1;
+            visibility: visible; padding: 0; margin: 0; max-height: none;
         }
-        .management-portfolio .management-item > img {
-            margin: 0 !important;
-            padding: 0 !important;
-            border: 0;
-            max-width: 100%;
-            max-height: none;
-            flex: 0 0 auto;
+        .management-portfolio .management-capabilities { padding: clamp(30px, 4.6vw, 58px) 0; border-bottom: 1px solid var(--line, #383838); }
+        .management-portfolio .management-capabilities > h2 {
+            text-align: left; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.25; font-weight: 500; margin: 0 0 8px;
         }
-        .management-portfolio .management-item > .management-caption {
-            margin: 0 !important;
-            padding: 0;
-            flex: 0 0 auto;
+        .management-portfolio .management-capability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(26px, 5vw, 80px); }
+        .management-portfolio .management-capability {
+            min-width: 0; border-top: 1px solid var(--line, #383838); padding: 22px 0 14px;
         }
-        .management-portfolio .management-caption h2 {
-            padding: 0;
+        .management-portfolio .management-capability h3 { font-size: clamp(1.15rem, 1.55vw, 1.4rem); margin-bottom: 10px; }
+        .management-portfolio .management-capability p:last-child { margin-bottom: 0; }
+        .management-portfolio .experience-notes { padding-top: 22px; }
+        .management-portfolio .back-link { display: inline-flex; align-items: center; gap: 8px; }
+        .management-portfolio .back-link svg { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; }
+        @media (max-width: 760px) {
+            .management-portfolio .management-case { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 30px 0; }
+            .management-portfolio .management-case h2 { max-width: none; }
+            .management-portfolio .management-visual { align-items: flex-start; }
+            .management-portfolio .management-visual--facade img { max-height: 300px; }
+            .management-portfolio .management-visual--handover img { max-width: 440px; }
+            .management-portfolio .management-visual figcaption { text-align: left; }
+            .management-portfolio .management-capability-grid { grid-template-columns: minmax(0, 1fr); }
+            .management-portfolio .management-capability { padding: 20px 0; }
         }
-        /* Temporarily measure the collapsed gallery, without animating. */
-        .management-portfolio .management-gallery.is-measuring .management-description {
-            grid-template-rows: 0fr !important;
-            transition: none !important;
-        }
-
-        /* Full-width modification studies below the three-column gallery */
-        .management-portfolio .management-item--full {
-            grid-column: 1 / -1;
-        }
-
-        /* Project descriptions: banners below the images */
-        .management-portfolio .management-item {
-            position: relative;
-            overflow: visible !important;
-            isolation: isolate;
-            cursor: default !important;
-        }
-        .management-portfolio .management-caption {
-            position: static;
-            max-height: none !important;
-            height: auto !important;
-            overflow: visible !important;
-            display: flex;
-            flex-direction: column;
-            margin: 0;
-            background: #222;
-            color: #f2f0ed;
-            transition: background 300ms ease;
-        }
-        .management-portfolio .management-item[data-open="true"] .management-caption {
-            background: #262626;
-        }
-        .management-portfolio .management-caption h2 {
-            flex: 0 0 auto;
-            margin: 0;
-            font: inherit;
-        }
-        .management-portfolio .management-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            width: 100%;
-            padding: 13px 12px;
-            border: 0;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            font-size: clamp(.76rem, 1.05vw, .92rem);
-            font-weight: 500;
-            line-height: 1.35;
-            text-align: left;
-            cursor: pointer;
-        }
-        .management-portfolio .management-toggle:focus-visible {
-            outline: 1px solid #f2f0ed;
-            outline-offset: -3px;
-        }
-        .management-portfolio .management-toggle svg {
-            flex: 0 0 14px;
-            width: 14px;
-            height: 14px;
-        }
-        .management-portfolio .management-toggle .toggle-vertical {
-            transition: opacity 250ms ease;
-        }
-        .management-portfolio .management-item[data-open="true"] .toggle-vertical {
-            opacity: 0;
-        }
-        .management-portfolio .management-description {
-            display: grid;
-            grid-template-rows: 0fr;
-            min-height: 0;
-            max-height: none !important;
-            height: auto !important;
-            overflow: clip !important;
-            opacity: 0;
-            visibility: hidden;
-            transition: grid-template-rows 300ms ease, opacity 220ms ease,
-                        visibility 0s linear 300ms;
-        }
-        .management-portfolio .management-item[data-open="true"] .management-description {
-            grid-template-rows: 1fr;
-            opacity: 1;
-            visibility: visible;
-            transition: grid-template-rows 300ms ease, opacity 220ms ease,
-                        visibility 0s;
-        }
-        .management-portfolio .management-description-inner {
-            min-height: 0;
-            max-height: none !important;
-            overflow: clip !important;
-        }
-        .management-portfolio .management-description p {
-            margin: 0;
-            max-height: none !important;
-            height: auto !important;
-            overflow: visible !important;
-            padding: 0 12px 14px;
-            color: #d9d7d4;
-            font-size: clamp(.8rem, 1.05vw, .9rem);
-            font-weight: 400;
-            line-height: 1.6;
-            text-align: justify;
-            hyphens: none;
-            overflow-wrap: break-word;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .management-portfolio .management-caption,
-            .management-portfolio .management-description,
-            .management-portfolio .management-toggle .toggle-vertical {
-                transition: none;
-            }
-        }
-
-
-        /* Portfolio notes and navigation */
-
-        .management-portfolio .experience-notes {
-            padding-top: 22px;
-        }
-
-        .management-portfolio .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .management-portfolio .back-link svg {
-            width: 16px;
-            height: 16px;
-            flex: 0 0 16px;
-            margin: 0;
-        }
-
-
-        /* Mobile layout */
-
-        @media (max-width: 650px) {
-
-            .management-portfolio .management-gallery {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 12px;
-                padding: 20px 0;
-            }
-            .management-portfolio .management-toggle {
-                font-size: .85rem;
-                padding: 12px 12px;
-                gap: 5px;
-            }
-            .management-portfolio .management-toggle svg {
-                width: 12px;
-                height: 12px;
-                flex-basis: 12px;
-            }
-
-        }
-
     </style>
-    <noscript><style>
-        .management-portfolio .management-caption { position: static; max-height: none; }
-        .management-portfolio .management-description { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
-        .management-portfolio .management-toggle svg { display: none; }
-    </style></noscript>
 
 </head>
 
@@ -346,198 +163,53 @@
     </section>
 
 
-    <!-- ==================================================
-         04. PROJECT & BUILDING MANAGEMENT GALLERY
-         ================================================== -->
-
-    <section class="management-gallery"
-             aria-label="Project and building management illustrations">
-
-
-        <div class="management-stack management-stack--left">
-
-            <!-- 04.1 ARCHITECTURAL MODELLING & TECHNICAL DOCUMENTATION -->
-            <figure class="management-item" data-open="false"
-                    id="defect-investigation">
-
-                <img src="assets/management/defect-investigation.webp" class="no-zoom"
-                         alt="High-rise residential development"
-                         decoding="async"
-                         draggable="false">
-
-                <figcaption class="management-caption">
-                    <h2>
-                        <button type="button" class="management-toggle"
-                                aria-expanded="false" aria-controls="modelling-description">
-                            <span>Architectural Modelling &amp; Technical Documentation</span>
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                                 stroke-width="1.2" aria-hidden="true" focusable="false">
-                                <path d="M2 8h12"/>
-                                <path class="toggle-vertical" d="M8 2v12"/>
-                            </svg>
-                        </button>
-                    </h2>
-                    <div class="management-description" id="modelling-description">
-                        <div class="management-description-inner">
-                            <p>Developed 3D models, architectural drawings and technical documentation to support asset management, defect investigation, procurement and works coordination.</p>
-                        </div>
-                    </div>
-                </figcaption>
+    <!-- Featured project delivery experience -->
+    <section class="management-projects" aria-label="Selected project delivery experience">
+        <article class="management-case" id="facade-rectification">
+            <div class="management-case-copy">
+                <h2>Façade Defect Investigation &amp; Rectification</h2>
+                <p>Led façade defect investigation and rectification across more than 200 apartments, addressing glazing fractures, window mechanism failures and water ingress in a high-rise mixed-use development.</p>
+                <p>Coordinated engineering assessments, technical specifications, overseas procurement, specialist contractors, façade access and works scheduling. Reduced average defect resolution time from 3–12 months to approximately two weeks.</p>
+            </div>
+            <figure class="management-visual management-visual--facade">
+                <img src="assets/management/Modified20Axo.webp" class="no-zoom" alt="Illustrative exploded tower axonometric showing façade access zones and BMU drops" decoding="async" draggable="false">
+                <figcaption>Illustrative façade access and works coordination diagram</figcaption>
             </figure>
-
-            <!-- 04.2 CONSTRUCTION HANDOVER & COMMISSIONING -->
-            <figure class="management-item" data-open="false"
-                    id="construction-handover">
-
-                <img src="assets/management/construction-handover.webp" class="no-zoom"
-                         alt="Construction handover and building commissioning"
-                         decoding="async"
-                         draggable="false">
-
-                <figcaption class="management-caption">
-                    <h2>
-                        <button type="button" class="management-toggle"
-                                aria-expanded="false" aria-controls="handover-description">
-                            <span>Construction Handover &amp; Building Commissioning</span>
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                                 stroke-width="1.2" aria-hidden="true" focusable="false">
-                                <path d="M2 8h12"/>
-                                <path class="toggle-vertical" d="M8 2v12"/>
-                            </svg>
-                        </button>
-                    </h2>
-                    <div class="management-description" id="handover-description">
-                        <div class="management-description-inner">
-                            <p>Led the transition of a high-end residential development from late-stage construction into occupation, coordinating building commissioning, phased settlements and operational readiness. Worked closely with the developer, builder, consultants and contractors to facilitate construction completion and the handover of building systems. Established operational procedures, asset documentation and maintenance frameworks.</p>
-                        </div>
-                    </div>
-                </figcaption>
+        </article>
+        <article class="management-case" id="construction-handover">
+            <div class="management-case-copy">
+                <h2>Construction Handover &amp; Building Commissioning</h2>
+                <p>Led the transition of 41 high-end residences from late-stage construction into occupation, coordinating staged settlements, building services commissioning and operational readiness.</p>
+                <p>Worked with the developer, builder and consultants on defect management, building services handover, operational procedures, asset registers and resident documentation.</p>
+            </div>
+            <figure class="management-visual management-visual--handover">
+                <img src="assets/management/construction-handover.webp" class="no-zoom" alt="Illustrative architectural model of a residential development" decoding="async" loading="lazy" draggable="false">
+                <figcaption>Illustrative residential development model</figcaption>
             </figure>
+        </article>
+    </section>
 
+    <!-- Other professional experience: text remains visible and searchable -->
+    <section class="management-capabilities" aria-labelledby="capabilities-heading">
+        <h2 id="capabilities-heading">Compliance &amp; Technical Coordination</h2>
+        <div class="management-capability-grid">
+            <article class="management-capability" id="evacuation-documentation">
+                <h3>Emergency Evacuation Compliance Review</h3>
+                <p>Reviewed and revised up to 300 evacuation diagrams with reference to AS 3745:2010, addressing assembly locations, diagram legibility, emergency procedures and firefighting equipment identification.</p>
+            </article>
+            <article class="management-capability" id="pool-compliance">
+                <h3>Swimming Pool Compliance &amp; Rectification Planning</h3>
+                <p>Assisted with swimming pool compliance reviews and prepared technical documentation addressing barriers, door hardware, self-closing mechanisms and access arrangements to support rectification planning.</p>
+            </article>
+            <article class="management-capability" id="defect-investigation">
+                <h3>Architectural Modelling &amp; Technical Documentation</h3>
+                <p>Developed 3D models, architectural drawings and technical documentation to support asset management, defect investigation, procurement and works coordination.</p>
+            </article>
+            <article class="management-capability" id="building-modifications">
+                <h3>Building Modification Visualisation</h3>
+                <p>Prepared drawings and 3D visualisations of proposed communal facility modifications to assess functionality, spatial efficiency and material integration, supporting Owners Corporation decision-making.</p>
+            </article>
         </div>
-
-        <div class="management-stack management-stack--centre">
-
-            <!-- 04.3 FACADE ACCESS & WORKS COORDINATION -->
-            <figure class="management-item" data-open="false" id="facade-rectification">
-
-                <img src="assets/management/Modified20Axo.webp" class="no-zoom"
-                         alt="Façade access and works coordination diagram"
-                         decoding="async"
-                         draggable="false">
-
-                <figcaption class="management-caption">
-                    <h2>
-                        <button type="button" class="management-toggle"
-                                aria-expanded="false" aria-controls="facade-description">
-                            <span>Façade Defect Investigation &amp; Rectification</span>
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                                 stroke-width="1.2" aria-hidden="true" focusable="false">
-                                <path d="M2 8h12"/>
-                                <path class="toggle-vertical" d="M8 2v12"/>
-                            </svg>
-                        </button>
-                    </h2>
-                    <div class="management-description" id="facade-description">
-                        <div class="management-description-inner">
-                            <p>Led the investigation and rectification of façade defects across a high-rise mixed-use development, addressing glazing fractures, window mechanism failures and water ingress. Coordinated engineering assessments, site inspections, technical specifications, overseas procurement and specialist contractors. Developed coordination systems incorporating façade access arrangements, BMU drop zones and works sequencing, reducing typical defect resolution timeframes from several months to approximately two weeks.</p>
-                        </div>
-                    </div>
-                </figcaption>
-            </figure>
-
-        </div>
-
-        <div class="management-stack management-stack--right">
-
-            <!-- 04.4 EMERGENCY EVACUATION DOCUMENTATION -->
-            <figure class="management-item" data-open="false" id="evacuation-documentation">
-
-                <img src="assets/management/evacuation-documentation.webp" class="no-zoom"
-                     alt="Overview of nine illustrative emergency evacuation diagrams"
-                     decoding="async"
-                     draggable="false">
-
-                <figcaption class="management-caption">
-                    <h2>
-                        <button type="button" class="management-toggle"
-                                aria-expanded="false" aria-controls="evacuation-description">
-                            <span>Emergency Evacuation Compliance Review</span>
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                                 stroke-width="1.2" aria-hidden="true" focusable="false">
-                                <path d="M2 8h12"/>
-                                <path class="toggle-vertical" d="M8 2v12"/>
-                            </svg>
-                        </button>
-                    </h2>
-                    <div class="management-description" id="evacuation-description">
-                        <div class="management-description-inner">
-                            <p>Reviewed and revised up to 300 emergency evacuation diagrams across a high-rise mixed-use residential precinct with reference to AS 3745:2010. The review addressed outdated assembly locations, document validity, site identification, diagram orientation, mounting requirements, drawing dimensions, spatial legibility and emergency procedures. Firefighting equipment identification, distribution and accessibility were also assessed to identify potential deficiencies.</p>
-                        </div>
-                    </div>
-                </figcaption>
-            </figure>
-
-            <!-- 04.5 SWIMMING POOL COMPLIANCE & RECTIFICATION PLANNING -->
-            <figure class="management-item" data-open="false" id="pool-compliance">
-
-                <img src="assets/management/pool-compliance.webp" class="no-zoom"
-                     alt="Illustrative swimming pool compliance review and rectification planning report"
-                     decoding="async"
-                     draggable="false">
-
-                <figcaption class="management-caption">
-                    <h2>
-                        <button type="button" class="management-toggle"
-                                aria-expanded="false" aria-controls="pool-description">
-                            <span>Swimming Pool Compliance &amp; Rectification Planning</span>
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                                 stroke-width="1.2" aria-hidden="true" focusable="false">
-                                <path d="M2 8h12"/>
-                                <path class="toggle-vertical" d="M8 2v12"/>
-                            </svg>
-                        </button>
-                    </h2>
-                    <div class="management-description" id="pool-description">
-                        <div class="management-description-inner">
-                            <p>Assisted in reviewing swimming pool facilities against relevant Australian Standards. Prepared technical documentation addressing pool barriers, door hardware, self-closing mechanisms and access arrangements to support compliance assessment, rectification planning and contractor works coordination.</p>
-                        </div>
-                    </div>
-                </figcaption>
-            </figure>
-
-        </div>
-
-        <!-- 04.6 BUILDING MODIFICATION VISUALISATION -->
-
-        <figure class="management-item management-item--full" data-open="false"
-                id="building-modifications">
-
-            <img src="assets/management/modifications.webp" class="no-zoom"
-                 alt="Existing and proposed bicycle storage layouts, integrated lobby cabinetry and concierge desk modifications"
-                 decoding="async"
-                 draggable="false">
-
-            <figcaption class="management-caption">
-                <h2>
-                    <button type="button" class="management-toggle"
-                            aria-expanded="false" aria-controls="modifications-description">
-                        <span>Building Modification Visualisation</span>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                             stroke-width="1.2" aria-hidden="true" focusable="false">
-                            <path d="M2 8h12"/>
-                            <path class="toggle-vertical" d="M8 2v12"/>
-                        </svg>
-                    </button>
-                </h2>
-                <div class="management-description" id="modifications-description">
-                    <div class="management-description-inner">
-                        <p>Developed design proposals for modifications to communal facilities, using architectural drawings and 3D visualisations to assess spatial efficiency, functionality and material integration. Communicated design alternatives to support Owners Corporation decision-making prior to potential implementation.</p>
-                    </div>
-                </div>
-            </figcaption>
-        </figure>
-
     </section>
 
 
@@ -634,108 +306,7 @@
 </footer>
 
 
-<!-- ==================================================
-     07. GALLERY IMAGE ALIGNMENT
-     ================================================== -->
 
-<script>
-    (() => {
-        const gallery = document.querySelector('.management-gallery');
-        const stacks = [...gallery.querySelectorAll('.management-stack')];
-        const columnImages = stacks.map(stack => [...stack.querySelectorAll('img')]);
-        const images = columnImages.flat();
-        const mobile = window.matchMedia('(max-width: 650px)');
-
-        // Balance the three collapsed columns by adjusting their widths only.
-        // Each image retains its natural aspect ratio, without cropping.
-        const alignImages = () => {
-            if (mobile.matches) {
-                gallery.style.removeProperty('--management-left');
-                gallery.style.removeProperty('--management-centre');
-                return;
-            }
-            if (!images.every(img => img.naturalWidth && img.naturalHeight)) return;
-            const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
-            const available = gallery.clientWidth - 2 * gap;
-            if (available <= 0) return;
-            const ratios = columnImages.map(list => list.reduce((sum, img) =>
-                sum + img.naturalHeight / img.naturalWidth, 0));
-            const minWidth = available * .18;
-            let widths = [available / 3, available / 3, available / 3];
-            let best = widths.slice(), bestError = Infinity;
-            const apply = values => {
-                gallery.style.setProperty('--management-left', `${values[0]}px`);
-                gallery.style.setProperty('--management-centre', `${values[1]}px`);
-            };
-            gallery.classList.add('is-measuring');
-            try {
-                for (let i = 0; i < 12; i++) {
-                    apply(widths);
-                    const heights = stacks.map(stack => stack.getBoundingClientRect().height);
-                    const error = Math.max(...heights) - Math.min(...heights);
-                    if (error < bestError) { bestError = error; best = widths.slice(); }
-                    if (error < 1) break;
-                    const overhead = heights.map((height, j) => height - widths[j] * ratios[j]);
-                    // Solve for a shared height, allowing for wrapped captions and gaps.
-                    let low = 0, high = Math.max(...heights) + available * Math.max(...ratios);
-                    for (let j = 0; j < 30; j++) {
-                        const target = (low + high) / 2;
-                        const sum = ratios.reduce((total, ratio, k) =>
-                            total + Math.max(minWidth, (target - overhead[k]) / ratio), 0);
-                        if (sum > available) high = target; else low = target;
-                    }
-                    const target = (low + high) / 2;
-                    const next = ratios.map((ratio, j) => Math.max(minWidth, (target - overhead[j]) / ratio));
-                    const total = next.reduce((a, b) => a + b, 0);
-                    widths = next.map(value => value * available / total);
-                }
-                apply(best);
-            } finally {
-                gallery.classList.remove('is-measuring');
-            }
-        };
-        let lastWidth = -1;
-        if (document.fonts) document.fonts.ready.then(alignImages);
-        images.forEach(img => img.addEventListener('load', alignImages));
-        if ('ResizeObserver' in window) new ResizeObserver(entries => {
-            if (Math.abs(entries[0].contentRect.width - lastWidth) > .5) {
-                lastWidth = entries[0].contentRect.width;
-                alignImages();
-            }
-        }).observe(gallery);
-        window.addEventListener('resize', alignImages);
-        alignImages();
-
-        // Click or tap the title to toggle. Hover and focus changes do not open or close descriptions.
-        const items = [...gallery.querySelectorAll('.management-item')];
-        const setOpen = (item, open) => {
-            item.dataset.open = String(open);
-            item.querySelector('.management-toggle').setAttribute('aria-expanded', String(open));
-            const description = item.querySelector('.management-description');
-            description.setAttribute('aria-hidden', String(!open));
-            description.inert = !open;
-        };
-        const closeOthers = item => items.forEach(other => {
-            if (other !== item) setOpen(other, false);
-        });
-        items.forEach(item => {
-            const toggle = item.querySelector('.management-toggle');
-            setOpen(item, false);
-            toggle.addEventListener('click', () => {
-                const open = item.dataset.open !== 'true';
-                closeOthers(item);
-                setOpen(item, open);
-            });
-            item.addEventListener('keydown', event => {
-                if (event.key === 'Escape' && item.dataset.open === 'true') {
-                    setOpen(item, false);
-                    toggle.focus();
-                }
-            });
-        });
-
-    })();
-</script>
 
 </body>
 
