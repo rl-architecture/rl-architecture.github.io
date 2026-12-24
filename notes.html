@@ -13,7 +13,7 @@
     <style>
         .notes-grid {
             display:grid;
-            grid-template-columns:repeat(3,minmax(0,1fr));
+            grid-template-columns:repeat(2,minmax(0,1fr));
             gap:clamp(18px,2.6vw,36px);
             align-items:start;
         }
@@ -35,6 +35,7 @@
         .notes-cover--video { background-image:url('assets/notes/its-you.webp'); }
         .notes-cover--clown { background-image:url('assets/notes/the-clown.webp'); }
         .notes-cover--dream { background-image:url('assets/notes/once-a-dream.webp'); }
+        .notes-cover--dawn { background-image:url('assets/notes/The Dawn Cover.webp'); }
         .notes-cover:focus-visible, .notes-video-close:focus-visible, .notes-video-link:focus-visible {
             outline:2px solid #f2f0ed; outline-offset:-3px;
         }
@@ -166,6 +167,24 @@
                 <h2>Once a Dream</h2>
                 <div class="notes-dedication">
                     <p>Composed by Rachel Low in 2015, reimagined in 2026.</p>
+                </div>
+            </article>
+            <!-- 04.4 The Dawn -->
+            <article class="notes-track">
+                <div class="notes-media">
+                    <button type="button" class="notes-cover notes-cover--dawn" data-video-id="AcaCytGSw_k" data-title="The Dawn" aria-label="Play The Dawn">
+                        <span class="notes-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                    </button>
+                </div>
+                <div class="notes-controls">
+                    <a class="notes-video-link" href="https://youtu.be/AcaCytGSw_k" target="_blank" rel="noopener noreferrer">
+                        <span>Watch on YouTube</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg>
+                    </a>
+                </div>
+                <h2>The Dawn</h2>
+                <div class="notes-dedication">
+                    <p>Composed by Rachel Low in 2026.</p>
                 </div>
             </article>
         </div>
